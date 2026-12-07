@@ -183,6 +183,24 @@ body.ingame .top{display:none}
 .glow{outline:3px solid var(--or);outline-offset:2px;animation:gl 1.2s ease-in-out infinite}
 @keyframes gl{50%{outline-color:transparent}}
 /* jugada del rival */
+.resu{text-align:center}
+.rban{font-family:"Lilita One",Nunito,sans-serif;font-size:30px;line-height:1.05;padding:6px 0 2px}
+.rban.w{color:#e0a400}.rban.l{color:var(--mut)}
+.rcol{border:2px solid color-mix(in srgb,var(--k) 45%,transparent);border-radius:20px;padding:10px 12px;margin-top:10px;text-align:left;background:color-mix(in srgb,var(--k) 9%,var(--bg))}
+.rcol.win{border-color:#e0a400;box-shadow:0 0 0 3px rgba(224,164,0,.22)}
+.rcol .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rcol .rt{font-family:"Lilita One",Nunito,sans-serif;font-size:34px;line-height:1}
+.rcs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rc1{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.5}
+.rc1.on{opacity:1}.rc1.on .card{box-shadow:0 0 0 2px #e0a400,0 0 12px rgba(224,164,0,.55)}
+.rc1.ko .card{filter:grayscale(1)}
+.rc1 i{font-style:normal;font-weight:800;font-size:12px}
+.rprize{display:flex;align-items:center;gap:12px;text-align:left;margin-top:12px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,#e0a400 14%,var(--bg))}
+.msob{width:44px;height:62px;flex:none;border-radius:8px;background:linear-gradient(160deg,#c79bd0,#8a5fa0);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-6deg)}.msob svg{width:26px;height:26px}
+.scene.ph::before{content:'';position:absolute;inset:0;background:var(--pf) center/cover;opacity:.3}
+.scene.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,transparent 45%,color-mix(in srgb,var(--bg) 55%,transparent))}
+.scene .stage{position:relative;z-index:1}
+.rdots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.rdots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mut) 35%,transparent)}.rdots i.on{background:var(--c)}.rdots i.now{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
 .cshow{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--k) 60%,#1a1420),#120e16 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;overflow:hidden;animation:pop .2s ease-out}
 .cshow .who{color:#fff;font-weight:800;opacity:.8;font-size:15px}
 .cshow .cnm{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;font-size:40px;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -1260,10 +1278,10 @@ function renderGame(){if(!G||G.fast)return;const me=P(0),rv=P(1),myTurn=G.turn==
   const dots=p=>`<span class="dts">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i></span>`;
   const rne=rv.pl?effNerv(1,rv.pl):0;
   const slots=Array.from({length:5},(_,k)=>me.bench[k]?ipHTML(0,me.bench[k],60):`<div class="empty"></div>`).join('');
-  $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu" aria-label="Menú">☰</button><span class="plc" id="plc">${G.placa.nom}</span><span class="tn">${ROND?`Ronda ${rondN(me)}/${MAXT/ROND} · ${rondT(me)}/${ROND}`:`${myTurn?'Et toca':'Rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}`}</span></div>
+  $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu" aria-label="Menú">☰</button><span class="plc" id="plc">${G.placa.nom}</span><span class="tn">${ROND?`Ronda ${rondN(me)} · torn ${rondT(me)}/${ROND}<span class="rdots">${Array.from({length:MAXT/ROND},(_,j)=>`<i class="${j<rondN(me)?'on':''} ${j===rondN(me)-1?'now':''}"></i>`).join('')}</span>`:`${myTurn?'Et toca':'Rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}`}</span></div>
   <div class="rvz" id="rvz"><div class="inf"><b class="who">${esc(kr.nom)}</b><div class="row1"><span class="num">${tr.t}</span><span class="mut" style="font-size:12px;font-weight:700;margin-left:-6px">punts</span>${dots(rv)}</div></div>
    <div class="rvc">${rv.pl?`${rne?`<span class="nerv">${rne}</span>`:''}${cardHTML(rv.pl.id,{w:52,uid:'p'+rv.pl.u,col:kr.color,r:'C'})}`:`<div class="empty" style="width:52px"></div>`}</div></div>
-  <div class="scene"><div class="stage">${x?`<div class="inplay">${ne?`<span class="nerv">${ne} nervi${ne>1?'s':''}</span>`:''}${cardHTML(x.id,{mine:1,uid:'p'+x.u,col:km.color,r:best(x.id)})}</div>`:`<div class="empty big">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`}
+  <div class="scene${PFOTOS['pl-'+G.placa.id]?' ph':''}"${PFOTOS['pl-'+G.placa.id]?` style="--pf:url('${PFOTOS['pl-'+G.placa.id].f}')"`:''}><div class="stage">${x?`<div class="inplay">${ne?`<span class="nerv">${ne} nervi${ne>1?'s':''}</span>`:''}${cardHTML(x.id,{mine:1,uid:'p'+x.u,col:km.color,r:best(x.id)})}</div>`:`<div class="empty big">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`}
    <div class="me-info"><span class="mut" style="margin:0">Els teus punts</span><span class="num">${tm.t}</span>${dots(me)}${x?pinyaIcons(0,x):me.carry.length?`<div class="mut">${me.carry.length} pinyes t'esperen</div>`:''}</div></div></div>
   <div class="benchz">${slots}</div>
   <div class="hand" id="hand">${(()=>{const g=[];me.hand.forEach(c=>{const e=C[c.id].k==='energia'&&g.find(x=>x.c.id===c.id);if(e){e.n++;e.nw=e.nw||(G.newU&&G.newU.includes(c.u))}else g.push({c,n:1,nw:G.newU&&G.newU.includes(c.u)})});return g.map(x=>cardHTML(x.c.id,{mine:1,w:78,uid:x.c.u,cnt:x.n>1?x.n:0,cls:x.nw?'new':''})).join('')})()}</div>
@@ -1315,8 +1333,13 @@ function finish(){G.over=true;const a=total(P(0)),b=total(P(1));let w=a.t>b.t?0:
    X.best=Math.max(X.best||0,a.t);X.strk=w===0?(X.strk||0)+1:0;X.bstrk=Math.max(X.bstrk||0,X.strk);X.r=X.r||{desc:0,carr:0,llenya:0,desmuntat:0};X.first=X.first||{};
    for(const sc of me.sc){X.r[sc.r]=(X.r[sc.r]||0)+1;if(sc.r==='desc'){if(!X.first[sc.id])X.first[sc.id]=today();if(!X.bc||C[sc.id].lv>C[X.bc].lv)X.bc=sc.id}}}
   save();renderGame();
-  const ln=(i)=>P(i).sc.map(s=>`${s.id}${s.pil?' (pilar)':''}: ${s.pts}`).join(' · ')||'cap castell';
-  sheet(`<h2>${w===0?'Has guanyat l\'actuació!':w===1?'Ha guanyat el rival':'Empat'}</h2><p><b>Tu: ${a.t}</b>${a.full?'':' (meitat de punts)'}<br><span class="mut">${ln(0)}</span></p>${a.full?'':'<p class="mut" style="font-size:13px">Meitat de punts: per comptar-ho tot cal completar com a mínim 3 castells i 1 pilar (carregats o descarregats).</p>'}<p><b>${esc(G.rival.nom)}: ${b.t}</b>${b.full?'':' (meitat de punts)'}<br><span class="mut">${ln(1)}</span></p>${w===0?'<p>Has guanyat un sobre!</p>':''}<div class="acts"><button class="pri" id="again">Una altra actuació</button><button id="tm">Tornar al menú</button></div>`,'ctr');
+  /* pantalla de resultat: marcador gran, els castells de cada colla i el premi */
+  const cnt=i=>{const p=P(i),cs=p.sc.filter(s=>!s.pil).map(s=>s.pts).sort((x,y)=>y-x).slice(0,3),bp=Math.max(0,...p.sc.filter(s=>s.pil).map(s=>s.pts));const used=[...cs];let pu=false;
+    return p.sc.map(s=>{let on=false;if(s.pil){if(!pu&&s.pts&&s.pts===bp){on=true;pu=true}}else{const j=used.indexOf(s.pts);if(s.pts&&j>=0){on=true;used.splice(j,1)}}return {...s,on}})};
+  const row=i=>{const k=colla(P(i).cid),t=i?b:a,l=cnt(i);return `<div class="rcol ${w===i?'win':''}" style="--k:${k.color}"><div class="rh"><b>${i?esc(k.nom):'La teva colla'}</b><span class="rt">${t.t}</span></div><div class="rcs">${l.length?l.map(s=>`<div class="rc1 ${s.on?'on':''} ${s.pts?'':'ko'}">${cardHTML(s.id,{w:58,col:k.color,r:'C',cro:P(i).cid})}<i>${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desm.':'+'+s.pts}</i></div>`).join(''):'<span class="mut">Cap castell</span>'}</div></div>`};
+  const X=S.sx;sheet(`<div class="resu"><div class="rban ${w===0?'w':w===1?'l':'t'}">${w===0?'Has guanyat l\'actuació!':w===1?'Ha guanyat el rival':'Empat a plaça'}</div><p class="mut" style="margin:2px 0 10px;font-size:13px">${esc(G.placa.nom)} · compten els 3 millors castells i el pilar (els que brillen)</p>${row(0)}${row(1)}${w===0?`<div class="rprize"><div class="msob">${MOC}</div><div><b>Has guanyat un sobre!</b><br><span class="mut">${X.strk>1?`Ratxa de ${X.strk} victòries. `:''}En tens ${S.sob} per obrir.</span></div></div>`:`<p class="mut" style="margin-top:10px">${w===1?'Cap sobre aquesta vegada. La propera diada serà teva.':'Empat: ningú no s\'endú el sobre.'}</p>`}<div class="acts"><button class="pri" id="again">Una altra actuació</button>${w===0?'<button id="rob">Obre el sobre</button>':''}<button id="tm">Tornar al menú</button></div></div>`,'ctr');
+  if(!G.fast){snd(w===0?'top':w===1?'pass':'nou')}
+  {const ro=$('#rob');if(ro)ro.onclick=()=>{closeSheet();G=null;menu();$('#bSobres').click()}}
   $('#again').onclick=()=>{closeSheet();startGame()};$('#tm').onclick=()=>{closeSheet();G=null;menu()}}
 
 
