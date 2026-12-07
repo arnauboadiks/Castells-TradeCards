@@ -575,7 +575,7 @@ function castellArt(c,col,opt={}){
   const pis=c.pis;
   const rowsFor=g=>{const r=[];if(g===1){for(let i=0;i<pis;i++)r.push(1)}else if(g===2){for(let i=0;i<pis-2;i++)r.push(2);r.push(1,1)}else{for(let i=0;i<pis-3;i++)r.push(g);r.push(2,1,1)}return r};
   const nb=(c.sp.includes('F')?1:0)+(c.sp.includes('M')?1:0)+(c.sp.includes('P')?1:0);
-  const top=6,pinH=11,usable=GY-pinH*0.7-top;
+  const top=6,usable=GY-top;
   const scl=k=>1-0.03*k;
   const multi=groups[0]>1;
   let tot=0;for(let k=0;k<pis;k++)tot+=scl(k)*(multi&&k===pis-2?0.55:1);
@@ -603,7 +603,7 @@ function castellArt(c,col,opt={}){
         g+=`<path d="M${x-bw} ${yy} v-${hh*0.5} a${bw} ${bw*0.9} 0 0 1 ${bw*2} 0 v${hh*0.5}z" fill="${f}" stroke="${dark}" stroke-width="${ph*.028}"/><circle cx="${x}" cy="${yy-hh*0.93}" r="${ph*0.17}" fill="${SK}"/><path d="M${x-ph*0.17} ${yy-hh*0.9} a${ph*0.17} ${ph*0.17} 0 0 1 ${ph*0.34} 0 q-${ph*0.17} ${ph*0.12} -${ph*0.34} 0z" fill="${HAIR[q]}"/>`}}
     return g}
   const rowsG=groups.map(rowsFor);
-  const pisY=[];let yy=GY-pinH*0.7;for(let k=0;k<pis;k++){pisY.push(yy);yy-=fh0*scl(k)*(multi&&k===pis-2?0.55:1)}
+  const pisY=[];let yy=GY;for(let k=0;k<pis;k++){pisY.push(yy);yy-=fh0*scl(k)*(multi&&k===pis-2?0.55:1)}
   if(c.suf.includes('a')){const t=pis-3;for(let k=t-1;k>=0;k--){const h=fh0*scl(k)/0.82;s+=person(gc[0],pisY[k],h,{fill:dark}).g}}
   for(let k=pis-1;k>=0;k--){const h=fh0*scl(k)/0.82;const yk=pisY[k];
     groups.forEach((g,gi)=>{const n=rowsG[gi][k];if(!n)return;const pw=gap*scl(k);
@@ -617,14 +617,16 @@ function castellArt(c,col,opt={}){
     })}
   /* de baix a dalt: pinya, a sobre el folre, a sobre les manilles (i puntals); cada pis tapa tot el seu pis de tronc */
   /* una sola fila de gent per pis: pinya a terra, folre a sobre, manilles a sobre del folre */
-  const ph=Math.min(fh0*0.95,13),half=totalW/2;
+  const ph=Math.min(fh0*0.95,13),half=totalW/2,pp=fh0/0.82*1.02;
   const fila=(y,hw,p,seed)=>{let g='';const n=Math.max(3,Math.round(hw*2/(p*0.62)));
     for(let j=0;j<n;j++){const x=50-hw+(j+0.5)*hw*2/n,q=(j*7+seed*5)%6,bw=p*0.31,hh=p*0.7,f=ratl?shirt:shade(base,(q-2.5)*0.035);
       g+=`<path d="M${x-bw} ${y} v-${hh*0.5} a${bw} ${bw*0.9} 0 0 1 ${bw*2} 0 v${hh*0.5}z" fill="${f}" stroke="${dark}" stroke-width="${p*.028}"/><circle cx="${x}" cy="${y-hh*0.93}" r="${p*0.17}" fill="${SK}"/><path d="M${x-p*0.17} ${y-hh*0.9} a${p*0.17} ${p*0.17} 0 0 1 ${p*0.34} 0 q-${p*0.17} ${p*0.12} -${p*0.34} 0z" fill="${HAIR[q]}"/>`}
     return g};
   let bands='';
-  for(let b=nb;b>=1;b--){bands+=fila(pisY[b]+ph*0.12,half+gap*(1.15-b*0.3)+1.5,ph*(1-b*0.06),b)}
-  const pin=fila(GY+2,Math.min(47,half+gap*1.9+7),ph,0);
+  /* folre = pis de segons, manilles = pis de terços, puntals = pis de quarts: cada fila tapa el seu pis de tronc */
+  for(let b=nb;b>=1;b--){bands+=fila(pisY[b]+0.8,half+gap*(1.5-b*0.4)+1.5,fh0*scl(b)/0.82*1.02,b)}
+  /* la pinya tapa el pis dels baixos: és el primer pis, no un pis de més */
+  const pin=fila(GY+1.5,Math.min(47,half+gap*1.9+7),pp,0);
   const defs=`<defs><linearGradient id="${GID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(base,0.9)}"/><stop offset="1" stop-color="${shade(base,0.62)}"/></linearGradient>${ratl?`<pattern id="${PID}" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><rect width="2.4" height="2.4" fill="#fff"/><rect width="1.3" height="2.4" fill="#d42a35"/></pattern>`:''}</defs>`;
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${opt.par||'xMidYMax meet'}">${defs}${opt.nobg?'':bg}${s}${bands}${pin}</svg>`;
 }
