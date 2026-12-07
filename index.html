@@ -207,11 +207,12 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
     <li><button id="bJugar">Som-hi, a plaça!</button></li>
     <li><button id="bSobres"><span>Obre sobres<span id="nSob"></span></span></button></li>
     <li><button id="bAlbum">L'àlbum</button></li>
+    <li><button id="bCredits">Fotos dels cromos</button></li>
     <li><button id="bMazo">La teva baralla</button></li>
     <li><button id="bStats">Estadístiques</button></li>
     <li><button id="bTut">Com es juga</button></li>
     <li><button id="bNormes">Les normes</button></li>
-    <li><button id="bCredits">Crèdits de les fotos</button></li>
+    
     <li><button id="bCanvi">Canvia de colla</button></li>
   </ul>
   <p class="quiet" id="stats"></p>
@@ -521,7 +522,7 @@ function cardHTML(id,o={}){
   const att=o.uid?` data-uid="${o.uid}"`:` data-id="${id}"`,cnt=o.cnt?`<span class="cnt">×${o.cnt}</span>`:'';
   if(c.k==='castell'){
     const dots=Array.from({length:c.pin},()=>'<i class="d"></i>').join('')+c.sp.map(x=>`<i class="s">${x}</i>`).join('');
-    return `<div class="${cls}" style="${st}"${att}>${rb}<div class="band"><span class="nm">${c.nom}</span><span class="pt">${c.lv*10}</span></div><div class="ty">${kco?esc(kco.nom):c.ty.join(' · ')}</div><div class="art">${castellSVG(c,col)}${kco&&foto(id,o.cro)&&!o.miss?`<img loading="lazy" referrerpolicy="no-referrer" alt="${c.nom} de ${esc(kco.nom)}" src="${foto(id,o.cro).f}" onerror="this.remove()">`:''}</div>${o.ncro?`<span class="ncro">${o.ncro}</span>`:''}<div class="ft"><span class="req">${dots}</span><span class="lvl">N${c.lv}<span class="cr"> · carr. ${c.lv*6}</span></span></div>${cnt}</div>`;
+    return `<div class="${cls}" style="${st}"${att}>${rb}<div class="band"><span class="nm">${c.nom}</span><span class="pt">${c.lv*10}</span></div><div class="ty">${kco?esc(kco.nom):c.ty.join(' · ')}</div><div class="art">${castellSVG(c,col)}${kco&&foto(id,o.cro)?`<img loading="lazy" referrerpolicy="no-referrer" alt="${c.nom} de ${esc(kco.nom)}" src="${foto(id,o.cro).f}" onerror="this.remove()">`:''}</div>${o.ncro?`<span class="ncro">${o.ncro}</span>`:''}<div class="ft"><span class="req">${dots}</span><span class="lvl">N${c.lv}<span class="cr"> · carr. ${c.lv*6}</span></span></div>${cnt}</div>`;
   }
   const kc=c.hist?'#8a6a35':c.co?colla(c.co).color:c.k==='placa'?'#8a5a2b':KC[c.k]||col;
   return `<div class="${cls} nc" style="${st};--kc:${kc}"${att}>${rb}<div class="band"><span class="nm">${c.nom}</span></div><div class="ty">${c.hist?'Històrica · ':''}${c.co?esc(colla(c.co).nom):KN[c.k]}</div><div class="art">${iconSVG(c,col)}</div><div class="tx">${c.tx}</div>${cnt}</div>`;
@@ -630,11 +631,12 @@ function cardInfo(id){
 }
 
 const credit=p=>`Foto: ${esc(p.a)} · ${esc(p.l)} · <a href="${esc(p.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
-function cromoInfo(id,co){const k=colla(co),p=foto(id,co),has=S.col[colKey(id,co)];
-  sheet(`<div class="cdet"><div style="max-width:240px;margin:0 auto"><div class="fluid">${cardHTML(id,{cro:co,r:'C'})}</div></div><h3 style="margin-top:12px">${id} · ${esc(k.nom)}</h3><p class="mut">${has?'Tens aquest cromo.':'Encara no tens aquest cromo: surt als sobres.'}</p>${p?`<p style="font-size:13px">${credit(p)}</p>`:'<p class="mut" style="font-size:13px">Dibuix propi (encara no hi ha foto lliure d\'aquest castell).</p>'}</div><div class="acts"><button id="bkC">Tornar al castell</button></div>`);
-  $('#bkC').onclick=()=>cardInfo(id)}
+function cromoInfo(id,co,gal){const k=colla(co),p=foto(id,co),has=S.col[colKey(id,co)];
+  sheet(`<div class="cdet"><div style="max-width:240px;margin:0 auto"><div class="fluid">${cardHTML(id,{cro:co,r:'C'})}</div></div><h3 style="margin-top:12px">${id} · ${esc(k.nom)}</h3><p class="mut">${has?'Tens aquest cromo.':'Encara no tens aquest cromo: surt als sobres.'}</p>${p?`<p style="font-size:13px">${credit(p)}</p>`:'<p class="mut" style="font-size:13px">Dibuix propi (encara no hi ha foto lliure d\'aquest castell).</p>'}</div><div class="acts"><button id="bkC">${gal?'Tancar':'Tornar al castell'}</button></div>`);
+  $('#bkC').onclick=()=>gal?closeSheet():cardInfo(id)}
 function renderCredits(){const ks=Object.keys(FOTOS).sort((a,b)=>{const [ca,ia]=a.split('|'),[cb,ib]=b.split('|');return CURT[ca].localeCompare(CURT[cb],'ca')||C[ia].lv-C[ib].lv});
-  $('#vCredits').innerHTML=`<h2>Crèdits de les fotos</h2><p class="mut">Les fotos dels cromos són de Wikimedia Commons, amb llicència lliure. Cada foto és del seu autor; aquí tens qui l'ha fet, amb quina llicència i l'enllaç a l'original. A les cartes es mostren retallades i en petit, carregades directament de Commons. Els dibuixos són propis.</p><table><thead><tr><th>Cromo</th><th>Autor</th><th>Llicència</th></tr></thead><tbody>${ks.map(k=>{const [co,id]=k.split('|'),p=FOTOS[k];return `<tr><td><a href="${esc(p.u)}" target="_blank" rel="noopener">${id}</a><br><span class="mut">${esc(CURT[co])}</span></td><td>${esc(p.a)}</td><td>${esc(p.l)}</td></tr>`}).join('')}</tbody></table>`}
+  $('#vCredits').innerHTML=`<h2>Fotos dels cromos</h2><p class="mut">${ks.length} cromos tenen foto de Wikimedia Commons, amb llicència lliure. Toca'n una per veure-la en gran, amb l'autor, la llicència i l'enllaç a l'original. Si una foto no és del castell o de la colla que diu, avisa i la traiem. Els dibuixos són propis.</p><div class="grid" id="fotoGrid">${ks.map(k=>{const [co,id]=k.split('|');return `<div class="fluid" data-k="${k}">${cardHTML(id,{cro:co,r:'C'})}</div>`}).join('')}</div>`;
+  $('#fotoGrid').onclick=e=>{const t=e.target.closest('[data-k]');if(t){const [co,id]=t.dataset.k.split('|');cromoInfo(id,co,1)}}}
 
 /* ---------- MAZO ---------- */
 const deckN=d=>Object.values(d).reduce((a,b)=>a+b,0);
