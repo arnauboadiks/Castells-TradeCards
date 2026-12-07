@@ -544,7 +544,7 @@ let S={};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
   S.col=S.col||{};S.sob=S.sob??3;S.deck=S.deck||{...STARTER};S.st=S.st||{w:0,l:0,t:0};S.hd=S.hd||[];
-  if(S.day!==today()){if(S.day)S.sob+=2;S.day=today()}save()}
+  if(S.day!==today()){if(S.day)S.sob+=2;S.day=today()}if(!S.g14){S.g14=1;S.sob+=5}save()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const colla=id=>COLLES.find(c=>c.id===id);
 const best=id=>{const o=S.col[id]||{};for(const r of['G','D','H','R','C'])if(o[r])return r;return C[id].hist?'H':'C'};
@@ -1265,7 +1265,12 @@ function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
 /* ---------- INICI ---------- */
 load();applyColor();if(S.colla)menu();else{renderColles();show('vColla')}
 window.__castells={C,castellArt,get G(){return G},S:()=>S,cpuDeck,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
-if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* per provar: cinc tocs seguits al logo regalen 10 sobres */
+{let n=0,t=0;$('.logo').addEventListener('click',()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;S.sob+=10;save();$('#nSob').innerHTML=`<span class="n">${S.sob}</span>`;snd('rar');toast('Mode de prova: +10 sobres')}})}
+/* la versió nova s'aplica sola: es comprova en obrir i en tornar a la pestanya */
+if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}
 }
 </script>
 </body>
