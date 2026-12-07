@@ -543,9 +543,9 @@ for(const k of [...Object.keys(FOTOS),...SENSEFOTO]){const [co,id]=k.split('|');
 const cromosOf=id=>Object.keys(CROMOS).filter(k=>CROMOS[k].includes(id));
 const NCROMOS=Object.values(CROMOS).reduce((a,l)=>a+l.length,0);
 const HIST=Object.values(C).filter(c=>c.hist).map(c=>c.id);
-const STARTER={'3de7':2,'3de8':2,'3de9f':1,'4de7':2,'4de8':1,'4de9f':1,'2de6':1,'2de7':1,'Pde5':2,'Pde6':1,'5de7':1,'pinya':15,'folre':2,'baixos':1,'segons':1,'enxaneta':1,'assaig':1,'crida':1,'aigua':1,'toc':1,'vent':1};
+const STARTER={'3de7':2,'3de8':2,'3de9f':1,'4de7':2,'4de8':1,'4de9f':1,'2de6':1,'2de7':1,'Pde5':2,'Pde6':1,'5de7':1,'pinya':13,'folre':4,'baixos':1,'segons':1,'enxaneta':1,'assaig':1,'crida':1,'aigua':1,'toc':1,'vent':1};
 const RN={C:'Comuna',R:'Rara',D:'Daurada',H:'Històrica',G:'Gamma extra'};
-const RULES=Object.assign({keep:false,maxt:18,rond:3},window.__rules||{});let MAXT=RULES.maxt;
+const RULES=Object.assign({keep:false,maxt:18,rond:3,stay:true},window.__rules||{});let MAXT=RULES.maxt;
 /* rondes: cada colla té ROND torns per preparar-se i només pot tirar el castell a l'últim torn de la ronda */
 const ROND=RULES.rond||0,win=p=>!ROND||(p.turns%ROND===0&&p.tr!==p.turns),rondN=p=>ROND?Math.ceil(Math.max(1,Math.min(p.turns,MAXT))/ROND):0,rondT=p=>ROND?(Math.max(1,Math.min(p.turns,MAXT))-1)%ROND+1:0;
 
@@ -555,7 +555,9 @@ let S={};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
   S.col=S.col||{};S.sob=S.sob??3;S.deck=S.deck||{...STARTER};S.st=S.st||{w:0,l:0,t:0};S.hd=S.hd||[];
-  if(S.day!==today()){if(S.day)S.sob+=2;S.day=today()}if(!S.g14){S.g14=1;S.sob+=5}save()}
+  if(S.day!==today()){if(S.day)S.sob+=2;S.day=today()}if(!S.g14){S.g14=1;S.sob+=5}
+  /* baralles antigues: 2 pinyes passen a ser 2 folres més */
+  if(!S.g31){S.g31=1;if((S.deck.folre||0)<=2&&(S.deck.pinya||0)>=12){S.deck.pinya-=2;S.deck.folre=(S.deck.folre||0)+2}}save()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const colla=id=>COLLES.find(c=>c.id===id);
 const best=id=>{const o=S.col[id]||{};for(const r of['G','D','H','R','C'])if(o[r])return r;return C[id].hist?'H':'C'};
@@ -949,7 +951,7 @@ function log(t){G.log.unshift(t);if(G.log.length>40)G.log.pop()}
 const pinyaOf=x=>x.att.reduce((a,c)=>a+(c.id==='pinya'?1:c.id==='gala'?2:0),0);
 const hasSp=(x,s)=>x.att.some(c=>C[c.id].e===s);
 const isPilar=x=>C[x.id].ty.includes('Pilar');
-const intentOk=(p,x)=>isPilar(x)?p.pi>0:p.ci>0;
+const intentOk=(p,x)=>!x.fet&&(isPilar(x)?p.pi>0:p.ci>0);
 function total(p){const cs=p.sc.filter(s=>!s.pil).map(s=>s.pts).sort((a,b)=>b-a),ps=p.sc.filter(s=>s.pil).map(s=>s.pts);
   const t=cs.slice(0,3).reduce((a,b)=>a+b,0)+(ps.length?Math.max(...ps):0);
   const ok=!RULES.half||cs.filter(x=>x>0).length>=3&&ps.some(x=>x>0);return {t:ok?t:Math.floor(t/2),full:ok,raw:t}}
@@ -1014,7 +1016,7 @@ function status(i,x){
   let can=null;if(intentOk(p,x)&&!miss.length&&win(p)){if(h>=n)can='desc';else if(h>=1&&(h>=n-1||(opo&&h>=n-2)))can='carr'}
   return {n,h,miss,can,intent:intentOk(p,x)};
 }
-function statusText(i,x){const s=status(i,x),p0=P(i);if(!s.intent)return isPilar(x)?'Ja has fet el pilar':'Ja no et queden intents de castell';
+function statusText(i,x){const s=status(i,x),p0=P(i);if(x.fet)return 'Ja descarregat: puja\'l de pis per tornar-lo a tirar';if(!s.intent)return isPilar(x)?'Ja has fet el pilar':'Ja no et queden intents de castell';
   const f=[];if(s.h<s.n)f.push(`${s.n-s.h} pinya`);s.miss.forEach(m=>f.push(({F:'folre',M:'manilles',P:'puntals'})[m]));
   const np=needParts(i,x).w,why=np.length?` (normalment ${C[x.id].pin}; ${np.join(', ')})`:'';
   return f.length?`Pinya ${s.h}/${s.n}${why} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n}${why} · a punt per descarregar${ROND&&!win(p0)?(p0.tr===p0.turns?' (ja has tirat aquesta ronda)':' (al 3r torn de la ronda)'):''}`}
@@ -1038,7 +1040,7 @@ function posTargets(i,card){const p=P(i),pe=C[card.id].pe;return [p.pl,...p.benc
 function removeHand(p,card){p.hand=p.hand.filter(c=>c.u!==card.u)}
 /* accions; retornen text o null si no es pot */
 function actPlace(i,card){G.lc=card.id;const p=P(i);removeHand(p,card);const x=inplay(card);if(!p.pl){toPlaca(i,x);log(`${short(i)}: ${card.id} a plaça.`)}else{p.bench.push(x);log(`${short(i)}: ${card.id} als assajats.`)}}
-function actEvo(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
+function actEvo(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;x.fet=false;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
 function actEnergy(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.att.push(card);p.energy++;log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`)}
 function actPos(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.pos.push(card);log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`);if(C[card.id].hist)histPlayed(i)}
 function histPlayed(i){const p=P(i);if(p.cid==='vella'){p.hb+=10;log(`${short(i)}: la Vella suma +10 al proper castell per la Històrica.`)}}
@@ -1094,7 +1096,8 @@ async function attempt(i){
   if(res==='desc'){const dz=x.pos.some(q=>q.id==='desafiant')&&(en>0||placaAgainst(i,x));if(ROND){O(i).pendN=(O(i).pendN||0)+(dz?2:1);log(`${short(1-i)}: la pressió del ${x.id} es notarà a la ronda següent.`)}else addNerv(1-i,dz?2:1,dz?'El Desafiant':'pressió');
     if(p.cid==='minyons'&&!pil&&c.lv>=3){draw(p,1);log(`${short(i)}: festa! Roba 1 carta.`)}
     const dr=posSum(i,x,'dr');if(dr){draw(p,dr);log(`${short(i)}: els rengles fan robar ${dr} carta${dr>1?'es':''}.`)}}
-  if(RULES.keep){p.carry.push(...x.att);p.vest.push(...x.pos,{u:x.u,id:x.id})}else p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts};
+  if(RULES.stay&&res==='desc'&&p.bench.length<5&&Object.values(C).some(t=>canEvo(c,t))){p.vest.push(...x.att,...x.pos);x.att=[];x.pos=[];x.nerv=0;x.sab=0;x.tossut=false;x.fet=true;p.pl=null;p.bench.push(x);log(`${short(i)}: el ${x.id} queda assajat; es pot pujar de pis.`)}
+  else{if(RULES.keep){p.carry.push(...x.att);p.vest.push(...x.pos,{u:x.u,id:x.id})}else p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null}G.lastRes={i,res,id:x.id,pts};
 }
 function desmuntar(i){const p=P(i),x=p.pl;G.lc=x&&x.id;if(!x||!intentOk(p,x)||!win(p))return;if(isPilar(x))p.pi--;else p.ci--;p.tr=p.turns;
   p.sc.push({id:x.id,pts:0,pil:isPilar(x),r:'desmuntat'});x.nerv=0;x.sab=0;
@@ -1213,7 +1216,7 @@ function santsPeek(p){return new Promise(res=>{const top=p.deck.slice(0,3),ord=[
   sheet('','ctr');draw_()})}
 function attHTML(i,x){const col=colla(P(i).cid).color;return `<div class="att">${x.att.map(a=>`<span class="${C[a.id].e==='pinya'||C[a.id].e==='gala'?'p':''}" style="--cc:${col}">${C[a.id].e==='gala'?'Gala':C[a.id].e==='pinya'?'Pinya':C[a.id].nom}</span>`).join('')}${x.pos.map(a=>`<span style="background:#6d6875">${C[a.id].nom}</span>`).join('')}</div>`}
 function ipHTML(i,x,w){const p=P(i),n=x.att.length+x.pos.length;
-  return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)} nervi${effNerv(i,x)===1?'':'s'}</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:colla(p.cid).color,r:i===0?best(x.id):'C'})}${w&&w<90&&n?`<span class="cnt" style="bottom:4px;right:4px;font-size:10px">${pinyaOf(x)}P</span>`:''}</div>`}
+  return `<div class="inplay">${x.fet?'<span class="nerv" style="background:#2e8b57;left:4px;right:auto">Fet ✓</span>':''}${x.nerv?`<span class="nerv">${effNerv(i,x)} nervi${effNerv(i,x)===1?'':'s'}</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:colla(p.cid).color,r:i===0?best(x.id):'C'})}${w&&w<90&&n?`<span class="cnt" style="bottom:4px;right:4px;font-size:10px">${pinyaOf(x)}P</span>`:''}</div>`}
 const intsHTML=p=>`<div class="ints">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i>&nbsp;${p.ci} castell${p.ci===1?'':'s'} + ${p.pi} pilar</div>`;
 const scsHTML=p=>p.sc.length?`<div class="scs">${p.sc.map(s=>`<span class="${s.pts?'':'x'}"><b>${s.id}</b> ${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desmuntat':s.pts+' punts'}</span>`).join('')}</div>`:'';
 function pinyaIcons(i,x){const s=status(i,x),c=C[x.id],h=Math.min(s.h,s.n),ex=Math.max(0,s.h-s.n);
@@ -1291,7 +1294,7 @@ function tutSteps(){const k=colla(S.colla)||COLLES[0],cw=96;const cc=id=>cardHTM
  {t:'La carta de castell',h:`<div class="tv">${cardHTML('3de9f',{w:150,r:'C',col:k.color})}</div><ul><li><b>N10</b>: el nivell (el subgrup de la taula del concurs).</li><li>Els <b>punts</b> de sota: descarregat / carregat (100 / 60).</li><li>Les <b>boletes</b>: quantes cartes de pinya necessita.</li><li>La <b>F</b> vol dir que també necessita Folre (M = manilles, P = puntals).</li></ul>`},
  {t:'La pinya',h:`<div class="tv">${cc('pinya')}${cc('folre')}</div><p>A cada torn pots unir <b>1 sola carta de pinya</b> (o folre, manilles o puntals) a un castell teu, a plaça o assajat.</p><p>Toca la carta a la mà i tria a quin castell la uneixes.</p>`},
  {t:'Pujar de pis',h:`<div class="tv">${cc('3de7')}<span class="ar">→</span>${cc('3de8')}<span class="ar">→</span>${cc('3de9f')}</div><p>Si tens a la mà el castell següent de la mateixa família, pots <b>pujar de pis</b> un castell que ja era en joc el torn anterior.</p><p>La pinya que ja tenia <b>s'hi queda</b>, i el castell val més punts.</p>`},
- {t:'Rondes de 3 torns',h:`<p>L'actuació té <b>6 rondes</b>: 5 de castells i 1 de pilar, en l'ordre que vulguis. Cada ronda són <b>3 torns</b> per a cada colla.</p><p>Els dos primers torns serveixen per preparar-te. Al <b>tercer torn</b> tires el castell que tinguis a punt, i la colla rival fa el mateix.</p><p>Si al tercer torn no tens res a punt, la ronda queda en blanc.</p>`},
+ {t:'Rondes de 3 torns',h:`<p>L'actuació té <b>6 rondes</b>: 5 de castells i 1 de pilar, en l'ordre que vulguis. Cada ronda són <b>3 torns</b> per a cada colla.</p><p>Els dos primers torns serveixen per preparar-te. Al <b>tercer torn</b> tires el castell que tinguis a punt, i la colla rival fa el mateix.</p><p>Si al tercer torn no tens res a punt, la ronda queda en blanc.</p><p>Un castell <b>descarregat</b> es queda als assajats: a les rondes següents el pots <b>pujar de pis</b> i anar a més.</p>`},
  {t:'Descarregar o carregar',h:`<p>Al tercer torn de la ronda, si el castell a plaça té tota la pinya que demana, toca <b>Descarregar</b>: sumes els punts de descarregat.</p><p>Si només li falta <b>1 pinya</b>, el pots <b>Carregar</b>: sumes menys punts, però no perds l'intent.</p><p>Si toques el castell, el pots <b>desmuntar</b>: gasta l'intent sense puntuar i perds la meitat de la pinya.</p><p>Després tries un castell assajat i el portes a plaça. <b>La pinya marxa amb el castell</b>: per al següent n'hi hauràs de tornar a posar.</p>`},
  {t:'Els nervis',h:`<p>Cada cop que <b>descarregues</b>, el castell rival a plaça rep <b>1 nervi</b>: necessita 1 pinya més.</p><p>Al rival li passa el mateix amb tu. Pots treure nervis amb el <b>Toc de castells</b>, i els <b>Baixos sòlids</b> n'ignoren un.</p>`},
  {t:'La moneda de risc',h:`${coinHTML()}<p>Els castells de <b>9 i 10</b> (nivell 10 o més) tiren una moneda per descarregar.</p><ul><li><b>Cara</b>: descarregat.</li><li><b>Creu</b>: només carregat.</li><li><b>Creu amb algun nervi</b>: fa <b>llenya</b>, 0 punts.</li></ul><p>Decidir quan arriscar-te és la gràcia del joc.</p>`},
@@ -1328,7 +1331,7 @@ function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
 <h3>El teu torn</h3><ul><li>Robes 1 carta de la pila (la veuràs arribar a la mà, marcada en daurat). Si no tens cap castell per assajar, la colla en busca un de bàsic a la pila.</li><li>Poses castells bàsics a plaça o als assajats (fins a 5).</li><li>Uneixes <b>1 carta de pinya</b> (o folre, manilles, puntals) a un castell.</li><li>Puges de pis un castell que ja era en joc abans d'aquest torn. La pinya s'hi queda.</li><li>Uneixes posicions i jugues 1 cap de colla, el material i les cartes de colla que vulguis, i 1 carta de plaça.</li><li>Si el castell a plaça té tota la pinya, el pots <b>descarregar</b>. Si li falta 1 pinya, el pots <b>carregar</b>. Cada intent gasta un dels teus intents.</li></ul>
 <h3>Punts</h3><p>Cada castell val segons el seu nivell (subgrup de la taula del concurs): descarregat = nivell × 10, carregat = nivell × 6.</p>
 <h3>Nervis i risc</h3><ul><li>Quan descarregues, la colla rival rep 1 nervi a la ronda següent: el seu castell a plaça necessita 1 pinya més.</li><li>Els castells de 9 i 10 (grups 5, 6 i 7) tiren una moneda per descarregar. Creu: només es carrega. Creu amb algun nervi: llenya (0 punts).</li><li>Desmuntar gasta l'intent, no puntua i perd la meitat de la pinya.</li><li>Quan descarregues o carregues un castell, <b>la pinya se'n va amb ell</b> al vestidor. El castell següent comença sense pinya.</li></ul>
-<h3>Altres normes d'aquest prototip</h3><ul><li>L'actuació dura ${MAXT} torns per colla: 6 rondes de 3 torns.</li><li>A l'últim torn de la ronda pots canviar el castell de plaça per un d'assajat que ja estigui a punt.</li><li>Si el castell a plaça ja no es pot intentar (per exemple, ja has fet el pilar), el pots retirar.</li><li>Les rareses i els <b>cromos de colla</b> només canvien el dibuix. Cada castell té un cromo de cada colla que l'ha fet de veritat.</li><li>Algunes places són <b>a casa</b> per a alguna colla: suma +5 per castell descarregat i no pateix les normes en contra.</li></ul>
+<h3>Altres normes d'aquest prototip</h3><ul><li>L'actuació dura ${MAXT} torns per colla: 6 rondes de 3 torns.</li><li>Quan <b>descarregues</b> un castell, la carta torna als assajats sense pinya (marcada «Fet»). No el pots repetir, però el pots <b>pujar de pis</b> a les rondes següents: 3de7, després 3de8, després 3de9f.</li><li>A l'últim torn de la ronda pots canviar el castell de plaça per un d'assajat que ja estigui a punt.</li><li>Si el castell a plaça ja no es pot intentar (per exemple, ja has fet el pilar), el pots retirar.</li><li>Les rareses i els <b>cromos de colla</b> només canvien el dibuix. Cada castell té un cromo de cada colla que l'ha fet de veritat.</li><li>Algunes places són <b>a casa</b> per a alguna colla: suma +5 per castell descarregat i no pateix les normes en contra.</li></ul>
 <h3>Taula de nivells</h3><table><thead><tr><th>Nivell</th><th>Castells</th><th>Pinya</th><th>Desc./Carr.</th></tr></thead><tbody>${Array.from({length:17},(_,k)=>k+1).map(l=>`<tr><td>${l}</td><td>${Object.keys(LV).filter(n=>LV[n]===l).join(', ')}</td><td>${PINYA(l)}</td><td>${l*10}/${l*6}</td></tr>`).join('')}</tbody></table>`}
 
 /* ---------- INICI ---------- */
