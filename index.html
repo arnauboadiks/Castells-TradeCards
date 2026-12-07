@@ -291,6 +291,8 @@ body.norit{overflow:hidden}.rit img{pointer-events:none;-webkit-user-drag:none}
 .cdet .card{touch-action:none;transition:transform .18s ease-out;will-change:transform}
 .cdet .card::before{background:radial-gradient(circle at calc(var(--mx,25)*1%) calc(var(--my,15)*1%),rgba(255,255,255,.42),transparent 50%)}
 /* vista dels sobres */
+.sobre{container-type:inline-size}
+.sbody b.sfx{background:#17151a;color:#fff;font:400 12.5cqw/1 Bungee,"Lilita One",sans-serif;width:118%;flex:none;transform:rotate(-4deg);padding:.2em 0 .16em;display:flex;justify-content:center;align-items:center;text-shadow:none;letter-spacing:0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .ptag{display:block;width:max-content;margin:-11px auto 0;position:relative;z-index:3;background:var(--faixa);color:#fff;border-radius:99px;font:800 12px Nunito,sans-serif;padding:2px 10px;box-shadow:0 2px 0 rgba(0,0,0,.25)}.ptag.nou{background:linear-gradient(180deg,#ffe27a,#f2b417);color:#3b2a00}
 #sobBig{display:flex;justify-content:center;padding:26px 0 18px;position:relative}
 #sobBig .sobre{width:min(46vw,180px)}#sobBig .saura{background:radial-gradient(circle,var(--c) 0,transparent 62%);opacity:.3}
@@ -727,7 +729,8 @@ function rollPack(){
 const colKey=(id,co)=>co?id+'@'+co:id;
 let packQ=[];
 const EMB=()=>`<div class="semb">${castellArt(C['3de8']||Object.values(C)[0],S.c||'#b07aa8',{nobg:1,par:'xMidYMax meet'})}</div>`;
-function sobreHTML(){return `<div class="sobre"><div class="saura"></div><div class="sbody">${EMB()}<b>Pinyamón</b><i>${NSOB} cartes</i><div class="sgl"></div></div><div class="stop"></div><div class="sline"></div><div class="scurl"></div></div>`}
+const MOC='<svg class="lmoc" viewBox="0 -26 62 88" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#c8202f"/><circle cx="18" cy="20" r="3.4" fill="#fff"/><circle cx="34" cy="14" r="3.4" fill="#fff"/><circle cx="46" cy="26" r="3.4" fill="#fff"/><circle cx="22" cy="36" r="3.4" fill="#fff"/><circle cx="38" cy="34" r="3.4" fill="#fff"/><circle cx="30" cy="48" r="3.4" fill="#fff"/><circle cx="46" cy="44" r="3.4" fill="#fff"/><circle cx="14" cy="46" r="3.4" fill="#fff"/><path d="M34 -12 l12 -12" stroke="#c8202f" stroke-width="9" stroke-linecap="round"/></svg>';
+function sobreHTML(){return `<div class="sobre"><div class="saura"></div><div class="sbody">${EMB()}<b class="sfx">PINYAM${MOC}N</b><i>${NSOB} cartes</i><div class="sgl"></div></div><div class="stop"></div><div class="sline"></div><div class="scurl"></div></div>`}
 function packTag(e){return `<span class="ptag ${e[3]?'nou':''}">${e[3]?'Nova!':'Repetida ×'+e[4]}</span>`}
 function packGrid(){$('#pack').innerHTML=packQ.map((e,i)=>`<div class="fluid">${cardHTML(e[0],{r:e[1],cro:e[2]})}${packTag(e)}</div>`).join('')}
 function openSobre(){
