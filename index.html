@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Castells: joc de cartes</title>
+<title>Pinyamón: el joc de cartes de castells</title>
 <meta name="theme-color" content="#1b1a20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -314,7 +314,7 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 </style>
 </head>
 <body>
-<header class="top"><svg class="flags" id="flags" viewBox="0 0 400 34" preserveAspectRatio="none"></svg><div class="row"><div><h1 id="ttl">Castells</h1><small id="sub">Un joc de cartes de plaça</small></div><button id="bHome" class="link hide">Menú</button></div></header>
+<header class="top"><svg class="flags" id="flags" viewBox="0 0 400 34" preserveAspectRatio="none"></svg><div class="row"><div><h1 id="ttl">Pinyamón</h1><small id="sub">Un joc de cartes de plaça</small></div><button id="bHome" class="link hide">Menú</button></div></header>
 
 <main>
 <section id="vColla" class="wrap hide">
@@ -326,7 +326,7 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 <section id="vMenu" class="hide">
  <div class="home">
   <div class="hbar"><button id="bCanvi" class="hchip" aria-label="Canvia de colla"><span id="hCam"></span><span><b id="hNom"></b><i id="hDif"></i></span><em>Canvia</em></button><button id="bNormes" class="hchip sm">Normes</button></div>
-  <div class="logo" aria-label="Castells, el joc de cartes"><span class="l2">Castells</span><small>El joc de cartes</small></div>
+  <div class="logo" aria-label="Pinyamón, el joc de cartes de castells"><span class="l2">Pinyamón</span><small>El joc de cartes de castells</small></div>
   <div class="hhero" id="menuColla"></div>
   <button id="bJugar" class="play"><span>A plaça!</span></button>
   <div class="tiles"><button id="bSobres" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13.5l8.5-6"/></svg><b>Sobres</b><span id="nSob"></span></button><button id="bAlbum" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><b>Àlbum</b></button><button id="bMazo" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg><b>Baralla</b></button><button id="bCredits" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><b>Fotos</b></button><button id="bStats" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><b>Estadístiques</b></button><button id="bTut" class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.8M12 17h.01"/></svg><b>Com es juga</b></button></div>
@@ -728,7 +728,7 @@ function rollPack(){
 const colKey=(id,co)=>co?id+'@'+co:id;
 let packQ=[];
 const EMB=()=>`<div class="semb">${castellArt(C['3de8']||Object.values(C)[0],S.c||'#b07aa8',{nobg:1,par:'xMidYMax meet'})}</div>`;
-function sobreHTML(){return `<div class="sobre"><div class="saura"></div><div class="sbody">${EMB()}<b>Castells</b><i>${NSOB} cartes</i><div class="sgl"></div></div><div class="stop"></div><div class="sline"></div><div class="scurl"></div></div>`}
+function sobreHTML(){return `<div class="sobre"><div class="saura"></div><div class="sbody">${EMB()}<b>Pinyamón</b><i>${NSOB} cartes</i><div class="sgl"></div></div><div class="stop"></div><div class="sline"></div><div class="scurl"></div></div>`}
 function packTag(e){return `<span class="ptag ${e[3]?'nou':''}">${e[3]?'Nova!':'Repetida ×'+e[4]}</span>`}
 function packGrid(){$('#pack').innerHTML=packQ.map((e,i)=>`<div class="fluid">${cardHTML(e[0],{r:e[1],cro:e[2]})}${packTag(e)}</div>`).join('')}
 function openSobre(){
