@@ -28,7 +28,7 @@ p{margin:0 0 12px}
 button{font:800 16px Nunito,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button.pri{background:var(--c);border-color:var(--c);color:#fff;border-bottom:5px solid var(--faixa)}
 button.pri:active{transform:translateY(2px);border-bottom-width:3px}
-button.dark{background:var(--faixa);border-color:var(--faixa);color:#fff}
+button.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button.link{border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -63,68 +63,84 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .colla span{font-size:15px;color:var(--mut);line-height:1.4;display:block;margin-top:3px}
 .colla em{font-style:normal;font-weight:800;color:var(--ink)}
 /* Cartes */
-.card{--w:120px;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)/11);border-radius:.8em;background:var(--panel);border:.16em solid color-mix(in srgb,var(--cc) 45%,var(--line));position:relative;overflow:hidden;display:flex;flex-direction:column;padding:.45em;gap:.2em;flex:none;cursor:pointer;color:var(--ink);text-align:left;user-select:none;box-shadow:0 .25em 0 color-mix(in srgb,var(--cc) 25%,transparent)}
-.card .nm{font-family:"Lilita One",sans-serif;font-size:1.5em;line-height:1;display:flex;justify-content:space-between;gap:.2em;align-items:flex-start}
-.card .lv{font:800 .55em Nunito;background:var(--faixa);color:#fff;border-radius:1em;padding:.15em .45em;white-space:nowrap}
-.card .ty{display:flex;gap:.2em;flex-wrap:wrap;font-size:.6em;font-weight:800}
-.card .ty i{font-style:normal;color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
-.card .ty i+i::before{content:"· ";color:var(--mut)}
-.card .art{flex:1;display:flex;align-items:flex-end;justify-content:center;border-radius:.5em;min-height:0;background:linear-gradient(to top,var(--terra) 0 14%,transparent 14%)}
+.card{--w:120px;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)/11);border-radius:.75em;background:var(--panel);border:.14em solid color-mix(in srgb,var(--cc) 70%,#000);position:relative;overflow:hidden;display:flex;flex-direction:column;flex:none;cursor:pointer;color:var(--ink);text-align:left;user-select:none;box-shadow:0 .22em 0 color-mix(in srgb,var(--cc) 40%,#000 10%)}
+.card .band{background:var(--kc,var(--cc));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:.2em;padding:.32em .45em .22em;text-shadow:0 .06em 0 rgba(0,0,0,.35)}
+.card .nm{font-family:"Lilita One",sans-serif;font-size:1.4em;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.nc .nm{font-size:1.12em;white-space:normal}
+.card .pt{font-family:"Lilita One",sans-serif;font-size:1.75em;line-height:.85}
+.card .ty{font-size:.58em;font-weight:800;padding:.25em .75em .1em;color:color-mix(in srgb,var(--cc) 65%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .art{flex:1;margin:.15em .35em .3em;border-radius:.45em;display:flex;align-items:flex-end;justify-content:center;min-height:0;background:var(--fac) center bottom 12%/100% 62% no-repeat,linear-gradient(to top,var(--terra) 0 12%,color-mix(in srgb,var(--cc) 15%,var(--panel)) 12%)}
 .card .art svg{width:100%;height:100%}
-.card .ft{display:flex;justify-content:space-between;align-items:center;font-size:.72em;font-weight:800;gap:.3em}
-.card .req{display:flex;gap:.15em;align-items:center;flex-wrap:wrap}
-.req .d{width:.8em;height:.8em;border-radius:50%;background:var(--cc);display:inline-block}
-.req .s{font-size:.85em;background:var(--faixa);color:#fff;border-radius:.3em;padding:0 .25em;font-style:normal}
-.card .tx{font-size:.66em;line-height:1.3}
-.card .kd{font-size:.6em;font-weight:800;color:var(--mut)}
-.card.r-R{border-color:#a8b0ba;background:linear-gradient(165deg,var(--panel) 55%,color-mix(in srgb,#a8b0ba 28%,var(--panel)))}
-.card.r-D{border-color:var(--or);box-shadow:0 .25em 0 color-mix(in srgb,var(--or) 50%,transparent),0 0 .7em color-mix(in srgb,var(--or) 55%,transparent)}
-.card.r-D::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,225,120,.55) 45%,transparent 60%);background-size:250% 100%;animation:sh 2.6s linear infinite;pointer-events:none}
+.card.nc .art{flex:0 0 40%;background:color-mix(in srgb,var(--kc,var(--cc)) 12%,var(--panel))}
+.card .ft{background:var(--faixa);color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:.64em;font-weight:800;padding:.35em .55em;gap:.3em}
+.card .req{display:flex;gap:.2em;align-items:center;flex-wrap:wrap}
+.req .d{width:.95em;height:.95em;border-radius:50%;background:var(--cc);box-shadow:0 0 0 .12em #fff inset;display:inline-block}
+.req .s{background:#fff;color:#1d1a1f;border-radius:.3em;padding:0 .25em;font-style:normal;font-size:.95em}
+.card .tx{font-size:.62em;line-height:1.3;padding:.2em .65em .5em;flex:1}
+.card.sm .ty,.card.sm .cr,.card.sm .tx,.card.sm .rb{display:none}
+.card.sm .art{margin-bottom:.15em}
+.card.sm.nc .art{flex:1}
+.card.r-R{border-color:#8f98a3}.card.r-R .band{background:linear-gradient(100deg,var(--kc,var(--cc)) 55%,#c9d0d8)}
+.card.r-D{border-color:var(--or);box-shadow:0 .22em 0 #9a7414,0 0 .8em color-mix(in srgb,var(--or) 60%,transparent)}
+.card.r-D .band{background:linear-gradient(100deg,#b8860b,var(--or) 50%,#f3d36b)}
+.card.r-D::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,225,120,.5) 45%,transparent 60%);background-size:250% 100%;animation:sh 2.6s linear infinite;pointer-events:none}
 @keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
-.card.r-H{background:#f3e6c8;color:#3a2a14;border-color:#a07a3c}
-.card.r-H .art{background:#e8d4a6}
+.card.r-H{background:#f3e6c8;color:#3a2a14;border-color:#8a6a35}.card.r-H .band{background:#8a6a35}.card.r-H .art{background:#e8d4a6}
 .card.r-G{background:linear-gradient(170deg,var(--cc),#1d1a1f);color:#fff;border-color:#fff}
-.card.r-G .art{background:transparent}.card.r-G .ty i{color:#fff}
-.rb{position:absolute;top:.3em;right:.3em;font-size:.55em;font-weight:800;background:var(--or);color:#2b2430;border-radius:1em;padding:0 .5em;z-index:2}
+.card.r-G .band{background:transparent}.card.r-G .art{background:var(--fac) center bottom 12%/100% 62% no-repeat}.card.r-G .ty{color:#fff}
+.rb{position:absolute;bottom:2.4em;left:.55em;font-size:.5em;font-weight:800;background:var(--or);color:#2b2430;border-radius:1em;padding:0 .5em;z-index:2}
 .card.miss{filter:grayscale(1);opacity:.3;box-shadow:none}
-.card .cnt{position:absolute;bottom:.3em;right:.3em;background:var(--faixa);color:#fff;border-radius:1em;font-size:.65em;padding:0 .45em;font-weight:800}
+.card .cnt{position:absolute;bottom:2.1em;right:.4em;background:var(--faixa);color:#fff;border-radius:1em;font-size:.62em;padding:0 .45em;font-weight:800}
 .back{background:var(--c);border-color:var(--faixa);align-items:center;justify-content:center;background-image:repeating-linear-gradient(135deg,transparent 0 .7em,rgba(255,255,255,.18) .7em 1.4em)}
 .back b{background:var(--faixa);color:#fff;padding:.2em .7em;border-radius:1em;font:400 1.3em "Lilita One"}
-/* Partida */
-#joc{max-width:620px;margin:0 auto;padding:6px 14px 130px}
-.side{position:relative;padding:8px 2px}
-.side.rv{opacity:.92}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd>div:first-child{flex:1}
-.hd b.who{font:400 20px "Lilita One",sans-serif;display:block;line-height:1.1}
-.side.rv b.who{color:var(--rc)}.side.me b.who{color:var(--c)}
-.pts{font-family:"Lilita One",sans-serif;font-size:34px}
-.ints{display:flex;gap:4px;align-items:center;font-size:12px;margin-top:2px}
-.ints i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
-.ints i.on{background:var(--ink)}.ints i.p{border-radius:3px}
-.zone{display:flex;gap:10px;align-items:flex-end;margin-top:8px}
-.bench{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex:1}
-.slot{border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:8px;flex:none}
+/* Partida: tot en una pantalla */
+body.ingame .top{display:none}
+#joc{max-width:560px;margin:0 auto;height:calc(100dvh - 74px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:6px 10px 0;gap:4px}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.chip{min-height:34px;padding:0 12px;font-size:14px;border-width:1.5px}
+.plc{background:var(--terra);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvz{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:16px;background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.who{font:400 17px "Lilita One",sans-serif;line-height:1.05;display:block}
+.rvz .who{color:var(--rc)}.mez .who{color:var(--c)}
+.num{font:400 34px "Lilita One",sans-serif;line-height:1}
+.num small{font:800 12px Nunito;color:var(--mut)}
+.ints{display:flex;gap:3px;align-items:center;font-size:11px;font-weight:800;color:var(--mut);margin-top:3px;flex-wrap:wrap}
+.ints i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.ints i.on{background:var(--ink)}.ints i.p{border-radius:2px;margin-left:4px}
+.inf{flex:1;min-width:0}
+.mini{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.35}
+.scs{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.scs span{font-size:11px;font-weight:800;background:var(--panel);border-radius:999px;padding:0 7px;border:1px solid var(--line)}
+.scs span.x{text-decoration:line-through;opacity:.55}
+.scene{flex:1;min-height:0;position:relative;border-radius:20px;overflow:hidden;background:var(--fac) center bottom 22%/120% 55% no-repeat,linear-gradient(to top,var(--terra) 0 24%,color-mix(in srgb,var(--c) 10%,var(--bg)) 24%);display:flex;flex-direction:column}
+.scene .hint{margin:8px 8px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px)}
+.stage{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:8px}
+.stage .inplay .card{--w:min(31vw,128px)}
+.me-info{display:flex;flex-direction:column;gap:3px;align-self:stretch;justify-content:flex-end;max-width:52%}
+.stat{font-size:13px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border-radius:10px;padding:4px 8px}
+.stat.ok{color:#fff;background:#178245}
 .inplay{position:relative;flex:none}
-.att{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
-.att span{font-size:11px;font-weight:800;padding:1px 7px;border-radius:10px;background:var(--faixa);color:#fff}
+.att{display:flex;flex-wrap:wrap;gap:3px}
+.att span{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:10px;background:var(--faixa);color:#fff}
 .att span.p{background:var(--cc,var(--c))}
-.nerv{position:absolute;top:-7px;left:-7px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:0 8px;font-size:13px;z-index:3}
-.stat{font-size:14px;margin-top:4px;font-weight:700;color:var(--mut)}
-.stat.ok{color:light-dark(#178245,#5fd896)}
-.mid{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 4px;font-size:15px;flex-wrap:wrap;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
-.plc{background:var(--terra);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;cursor:pointer}
-.log{font-size:14px;color:var(--mut);min-height:20px;margin:6px 2px}
-.hand{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 10px;scroll-snap-type:x proximity}
-.hand .card{scroll-snap-align:start}
-.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:10px max(12px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:20}
-.bar button{flex:1;max-width:200px;padding:0 10px}
-.scores{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.scores span{font-size:12px;font-weight:700;background:var(--terra);border-radius:999px;padding:1px 9px}
-.scores span.x{text-decoration:line-through;opacity:.6}
-.hint{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--c) 14%,var(--bg));border-radius:18px;padding:10px 14px;font-size:15px;margin:8px 0}
-.hint b{flex:1;font-weight:700}.hint button{min-height:36px;padding:0 12px;font-size:13px;border-width:1.5px}
-.glow{outline:3px solid var(--or);outline-offset:3px;animation:gl 1.2s ease-in-out infinite}
+.nerv{position:absolute;top:-6px;left:-6px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:0 7px;font-size:12px;z-index:3;box-shadow:0 1px 0 #000}
+.empty{border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;font-weight:700;text-align:center;padding:6px;flex:none;aspect-ratio:5/7}
+.benchz{display:flex;gap:6px;align-items:flex-end}
+.benchz .lab,.handz .lab{font-size:11px;font-weight:800;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);flex:none}
+.benchz .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
+.benchz .slots .card{--w:100%;width:100%;font-size:calc((min(100vw,560px) - 70px)/5/11)}
+.benchz .slots .empty{width:100%}
+.handz{display:flex;gap:6px;align-items:center}
+.hand{display:flex;overflow-x:auto;padding:8px 4px 6px;flex:1;scroll-snap-type:x proximity}
+.hand{gap:7px}.hand .card{scroll-snap-align:start;transition:transform .15s}
+.hand .card:active{transform:translateY(-6px)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:20}
+.bar button{flex:1;max-width:190px;padding:0 8px;min-height:50px}
+.hint{display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--c) 14%,var(--bg));border-radius:14px;padding:7px 10px;font-size:13.5px;line-height:1.3}
+.hint b{flex:1;font-weight:800}.hint button{min-height:30px;padding:0 10px;font-size:12px;border-width:1.5px}
+.glow{outline:3px solid var(--or);outline-offset:2px;animation:gl 1.2s ease-in-out infinite}
 @keyframes gl{50%{outline-color:transparent}}
+@media(max-height:680px){.rvz .inplay .card{--w:46px}.stage .inplay .card{--w:min(27vw,104px)}}
 /* Fulls i modals */
 .ov{position:fixed;inset:0;background:rgba(20,16,24,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
@@ -272,7 +288,7 @@ const KN={castell:'Castell',energia:'Pinya',posicio:'Posició',cap:'Cap de colla
 const HIST=Object.values(C).filter(c=>c.hist).map(c=>c.id);
 const STARTER={'3de7':2,'3de8':2,'3de9f':1,'4de7':2,'4de8':1,'4de9f':1,'2de6':1,'2de7':1,'Pde5':2,'Pde6':1,'5de7':1,'pinya':15,'folre':2,'baixos':1,'segons':1,'enxaneta':1,'assaig':1,'crida':1,'aigua':1,'toc':1,'vent':1};
 const RN={C:'Comuna',R:'Rara',D:'Daurada',H:'Històrica',G:'Gamma extra'};
-const MAXT=14;
+const RULES=Object.assign({keep:false,maxt:14},window.__rules||{});let MAXT=RULES.maxt;
 
 /* ---------- ESTAT DESAT ---------- */
 const KEY='castells-joc-v1';
@@ -321,18 +337,27 @@ function iconSVG(c,col){
   }
   return `<svg viewBox="0 0 100 110">${s}</svg>`;
 }
+const KC={energia:null,posicio:'#6d6875',cap:'#1d1a1f',material:'#c98a12',temps:'#3b7fc4'};
 function cardHTML(id,o={}){
   const c=C[id],r=o.r||(o.mine?best(id):(c.hist?'H':'C')),col=o.col||S.c||'#b07aa8';
-  const cls=`card r-${r} ${o.miss?'miss':''} ${o.cls||''}`,st=`--cc:${col};${o.w?`--w:${o.w}px`:''}`;
-  const rb=r!=='C'&&!o.norb?`<span class="rb">${RN[r]}</span>`:'';
-  const att=o.uid?` data-uid="${o.uid}"`:` data-id="${id}"`;
+  const sm=o.w&&o.w<90;
+  const cls=`card r-${r} ${sm?'sm':''} ${o.miss?'miss':''} ${o.cls||''}`,st=`--cc:${col};${o.w?`--w:${o.w}px`:''}`;
+  const rb=r!=='C'&&!o.norb&&!sm?`<span class="rb">${RN[r]}</span>`:'';
+  const att=o.uid?` data-uid="${o.uid}"`:` data-id="${id}"`,cnt=o.cnt?`<span class="cnt">×${o.cnt}</span>`:'';
   if(c.k==='castell'){
     const dots=Array.from({length:c.pin},()=>'<i class="d"></i>').join('')+c.sp.map(x=>`<i class="s">${x}</i>`).join('');
-    return `<div class="${cls}" style="${st}"${att}>${rb}<div class="nm">${c.nom}<span class="lv">N${c.lv}</span></div><div class="ty">${c.ty.map(t=>`<i>${t}</i>`).join('')}</div><div class="art">${castellSVG(c,col)}</div><div class="ft"><span class="req">${dots}</span><span>${c.lv*10}/${c.lv*6}</span></div>${o.cnt?`<span class="cnt">×${o.cnt}</span>`:''}</div>`;
+    return `<div class="${cls}" style="${st}"${att}>${rb}<div class="band"><span class="nm">${c.nom}</span><span class="pt">${c.lv*10}</span></div><div class="ty">${c.ty.join(' · ')}</div><div class="art">${castellSVG(c,col)}</div><div class="ft"><span class="req">${dots}</span><span class="lvl">N${c.lv}<span class="cr"> · carr. ${c.lv*6}</span></span></div>${cnt}</div>`;
   }
-  return `<div class="${cls}" style="${st}"${att}>${rb}<div class="kd">${c.hist?'Històrica · ':''}${KN[c.k]}</div><div class="nm" style="font-size:1.25em">${c.nom}</div><div class="art" style="max-height:42%">${iconSVG(c,col)}</div><div class="tx">${c.tx}</div>${o.cnt?`<span class="cnt">×${o.cnt}</span>`:''}</div>`;
+  const kc=c.hist?'#8a6a35':KC[c.k]||col;
+  return `<div class="${cls} nc" style="${st};--kc:${kc}"${att}>${rb}<div class="band"><span class="nm">${c.nom}</span></div><div class="ty">${c.hist?'Històrica · ':''}${KN[c.k]}</div><div class="art">${iconSVG(c,col)}</div><div class="tx">${c.tx}</div>${cnt}</div>`;
 }
-const toast=(t,ms=1800)=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
+let toastEl=null;
+const toast=(t,ms=1800)=>{if(toastEl)toastEl.remove();const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);toastEl=d;setTimeout(()=>{d.remove();if(toastEl===d)toastEl=null},ms)};
+function facana(){let g='';const hs=[62,48,70,54,66,44,58];let x=0;hs.forEach((h,k)=>{const w=[38,30,44,34,40,28,36][k];const y=80-h;
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#9a7b63" opacity=".15"/>`;
+  for(let fy=y+8;fy<74;fy+=16)for(let fx=x+5;fx<x+w-8;fx+=11){g+=`<rect x="${fx}" y="${fy}" width="6" height="9" rx="3" fill="#6d5443" opacity=".16"/><rect x="${fx-1.5}" y="${fy+9}" width="9" height="1.6" fill="#6d5443" opacity=".3"/>`}x+=w});
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 80' preserveAspectRatio='none'>${g.replace(/"/g,"'")}</svg>`)}")`}
+document.documentElement.style.setProperty('--fac',facana());
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function sheet(html,cls=''){$('#ovl').innerHTML=`<div class="ov ${cls}"><div class="sheet">${html}</div></div>`;const ov=$('#ovl .ov');ov.addEventListener('click',e=>{if(e.target===ov&&!cls)closeSheet()});return ov}
 const closeSheet=()=>{$('#ovl').innerHTML=''};
@@ -435,7 +460,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const mk=id=>({u:UID++,id});
 function newPlayer(cid,deck,cpu){
   const d=[];for(const id in deck)for(let i=0;i<deck[id];i++)d.push(mk(id));
-  return {cid,cpu,deck:shuffle(d),hand:[],vest:[],pl:null,bench:[],ci:5,pi:1,sc:[],energy:0,cap:false,minus:0,lastLl:false,festa:0,grac:false,hb:0,turns:0,evoTurn:{}};
+  return {cid,cpu,deck:shuffle(d),hand:[],vest:[],pl:null,bench:[],ci:5,pi:1,sc:[],energy:0,cap:false,minus:0,lastLl:false,festa:0,grac:false,hb:0,turns:0,evoTurn:{},carry:[]};
 }
 function inplay(card){return {...card,att:[],pos:[],nerv:0,placed:G?G.tick:0,evo:-1,sab:0,tossut:false}}
 const P=i=>G.p[i],O=i=>G.p[1-i];
@@ -451,15 +476,18 @@ function total(p){const cs=p.sc.filter(s=>!s.pil).map(s=>s.pts).sort((a,b)=>b-a)
 function placaAgainst(i,x){const p=P(i);if(p.cid==='gracia')return 0;const c=C[x.id],pl=G.placa.id;
   if(pl==='estreta'&&c.ty.includes('Compost'))return 1;if(pl==='pendent'&&c.fam==='2')return 1;if(pl==='ventosa'&&c.ty.includes('Pilar')&&!c.ty.includes('Folrat'))return 1;return 0}
 function effNerv(i,x){const p=P(i);let ign=0;if(x.pos.some(c=>c.id==='baixos'))ign+=p.cid==='spsp'?2:1;if(C[x.id].ty.includes('Compost'))ign+=1;return Math.max(0,x.nerv-ign)}
-function need(i,x){
-  const p=P(i),c=C[x.id];let n=c.pin+effNerv(i,x)+placaAgainst(i,x),m=0;
-  if(x.pos.some(q=>q.id==='segons'))m+=p.cid==='spsp'?2:1;
-  if(p.cid==='joves'&&total(p).raw<total(O(i)).raw)m++;
-  if(p.cid==='moixi'&&5-p.ci>=2&&!isPilar(x))m++;
-  if(p.cid==='spsp'&&isPilar(x))m++;
-  if(x.sab)m++;m+=p.minus;
-  return Math.max(1,n-m);
+function needParts(i,x){
+  const p=P(i),c=C[x.id],w=[];let n=c.pin;const en=effNerv(i,x),pa=placaAgainst(i,x);
+  if(en){n+=en;w.push(`+${en} nervi${en>1?'s':''}`)}if(pa){n+=pa;w.push('+1 plaça')}
+  const m=(v,t)=>{if(v){n-=v;w.push(`−${v} ${t}`)}};
+  m(x.pos.some(q=>q.id==='segons')?(p.cid==='spsp'?2:1):0,'segons');
+  m(p.cid==='joves'&&total(p).raw<total(O(i)).raw?1:0,'revulsiu');
+  m(p.cid==='moixi'&&5-p.ci>=2&&!isPilar(x)?1:0,'jove promesa');
+  m(p.cid==='spsp'&&isPilar(x)?1:0,'bon pilar');
+  m(x.sab?1:0,'moneda');m(p.minus,'ajuda');
+  return {n:Math.max(1,n),w};
 }
+function need(i,x){return needParts(i,x).n}
 function status(i,x){
   const p=P(i),c=C[x.id],n=need(i,x),h=pinyaOf(x),miss=c.sp.filter(s=>!hasSp(x,s));
   const last=!isPilar(x)&&p.ci===1;const opo=x.pos.some(q=>q.id==='opositor')&&last;
@@ -468,13 +496,14 @@ function status(i,x){
 }
 function statusText(i,x){const s=status(i,x);if(!s.intent)return isPilar(x)?'Ja has fet el pilar':'Ja no et queden intents de castell';
   const f=[];if(s.h<s.n)f.push(`${s.n-s.h} pinya`);s.miss.forEach(m=>f.push(({F:'folre',M:'manilles',P:'puntals'})[m]));
-  return f.length?`Pinya ${s.h}/${s.n} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n} · a punt per descarregar`}
+  const np=needParts(i,x).w,why=np.length?` (${C[x.id].pin} ${np.join(' ')})`:'';
+  return f.length?`Pinya ${s.h}/${s.n}${why} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n}${why} · a punt per descarregar`}
 function addNerv(i,n,why){const p=P(i),x=p.pl;if(!x)return;
   if(p.cid==='marrecs'){log(`${short(i)}: els Marrecs són lluny, no reben nervis.`);return}
   for(let k=0;k<n;k++){if(p.festa>0){p.festa--;log(`${short(i)}: la festa anul·la un nervi.`);continue}x.nerv++}
   log(`${short(i)}: +${n} nervi${n>1?'s':''} al ${x.id}${why?' ('+why+')':''}.`)}
 const short=i=>i===0?'Tu':'Rival';
-function toPlaca(i,x){const p=P(i);p.pl=x;x.placed=G.tick;
+function toPlaca(i,x){const p=P(i);p.pl=x;x.placed=G.tick;if(p.carry&&p.carry.length){x.att.push(...p.carry);p.carry=[]}
   if(p.cid==='saballuts'){const cara=Math.random()<.5;x.sab=cara?1:0;log(`${short(i)}: moneda dels Saballuts: ${cara?'cara, 1 pinya menys':'creu, res'}.`)}}
 function canPlaceBasic(p){return p.bench.length<5||!p.pl}
 function evoTargets(i,card){const p=P(i),t=C[card.id];if(t.k!=='castell'||t.basic)return[];
@@ -535,7 +564,7 @@ async function attempt(i){
   log(`${short(i)}: ${x.id} ${res==='desc'?'DESCARREGAT':'carregat'}, ${pts} punts${bon.length?' ('+bon.join(', ')+')':''}.`);
   if(res==='desc'){const dz=x.pos.some(q=>q.id==='desafiant')&&(en>0||placaAgainst(i,x));addNerv(1-i,dz?2:1,dz?'El Desafiant':'pressió');
     if(p.cid==='minyons'){draw(p,1);p.festa++;log(`${short(i)}: festa! Roba 1 carta.`)}}
-  p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts};
+  if(RULES.keep){p.carry.push(...x.att);p.vest.push(...x.pos,{u:x.u,id:x.id})}else p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts};
 }
 function desmuntar(i){const p=P(i),x=p.pl;if(!x||!intentOk(p,x))return;if(isPilar(x))p.pi--;else p.ci--;
   p.sc.push({id:x.id,pts:0,pil:isPilar(x),r:'desmuntat'});x.nerv=0;x.sab=0;
@@ -591,7 +620,7 @@ async function cpuTurn(i){
 /* ---------- PARTIDA (UI) ---------- */
 function startGame(){
   if(deckN(S.deck)!==40){toast('El teu mazo ha de tenir 40 cartes.');show('vMazo');renderDeck();return}
-  const rival=pick(COLLES.filter(k=>k.id!==S.colla));
+  const rival=window.__rival?colla(window.__rival):pick(COLLES.filter(k=>k.id!==S.colla));
   G={p:[newPlayer(S.colla,S.deck,false),newPlayer(rival.id,cpuDeck(),true)],turn:0,tick:0,log:[],placa:pick(PLACES),rival,over:false,fast:false,faixa:-1};
   document.documentElement.style.setProperty('--rc',rival.color);
   for(const k of [0,1]){const p=P(k);let tries=0;do{p.deck.push(...p.hand);p.hand=[];shuffle(p.deck);draw(p,p.cid==='marrecs'?6:7);tries++}while(!p.hand.some(c=>C[c.id].k==='castell'&&C[c.id].basic)&&tries<20);
@@ -617,28 +646,31 @@ function santsPeek(p){return new Promise(res=>{const top=p.deck.slice(0,3),ord=[
     $('#ovl .hand').onclick=e=>{const el=e.target.closest('.card');if(!el)return;const c=top.find(t=>t.u==el.dataset.uid);if(!ord.includes(c))ord.push(c);if(ord.length===top.length){p.deck.splice(0,top.length,...ord);closeSheet();res()}else draw_()};
     $('#sk').onclick=()=>{closeSheet();res()}};
   sheet('','ctr');draw_()})}
-function ipHTML(i,x,w){const s=status(i,x),c=C[x.id];
-  return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)}/${x.nerv} nervis</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:P(i).cid?colla(P(i).cid).color:null,r:i===0?best(x.id):'C'})}
-  <div class="att" style="max-width:${w+20}px">${x.att.map(a=>`<span class="${C[a.id].e==='pinya'||C[a.id].e==='gala'?'p':''}" style="--cc:${colla(P(i).cid).color}">${C[a.id].e==='gala'?'Gala':C[a.id].e==='pinya'?'Pinya':C[a.id].nom}</span>`).join('')}${x.pos.map(a=>`<span style="background:#6b6873">${C[a.id].nom}</span>`).join('')}</div></div>`}
-function sideHTML(i){const p=P(i),k=colla(p.cid),tt=total(p);
-  const ints=Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')+` <i class="p ${p.pi?'on':''}"></i>`;
-  const sc=p.sc.map(s=>`<span class="${s.pts?'':'x'}">${s.id}${s.pil?' (pilar)':''} ${s.r==='desc'?'D':s.r==='carr'?'C':s.r==='llenya'?'llenya':'desm.'} ${s.pts}</span>`).join('');
-  const pl=p.pl?ipHTML(i,p.pl,i===0?112:78):`<div class="slot" style="width:${i===0?112:78}px;height:${(i===0?112:78)*1.4}px">${i===0&&p.bench.length?'Toca un assajat per portar-lo a plaça':'Plaça buida'}</div>`;
-  const st=p.pl&&i===0?`<div class="stat ${status(0,p.pl).can==='desc'?'ok':''}">${statusText(0,p.pl)}</div>`:p.pl?`<div class="stat">${statusText(1,p.pl)}</div>`:'';
-  return `<div class="side ${i?'rv':'me'}"><div class="hd"><div><b class="who">${k.nom}</b><div class="ints">${ints} <span class="mut">&nbsp;intents</span></div></div><div style="text-align:right;line-height:1"><span class="pts">${tt.t}</span><span class="mut" style="font-size:12px"> punts${tt.full?'':' ×½'}</span></div></div>
-  <div class="zone"><div>${pl}${st}</div><div class="bench">${p.bench.map(x=>ipHTML(i,x,i===0?72:56)).join('')||`<span class="mut" style="font-size:13px">Sense castells assajats</span>`}</div></div>
-  ${i?`<div class="mut" style="font-size:12px;margin-top:4px">Mà: ${p.hand.length} · Mazo: ${p.deck.length}</div>`:''}<div class="scores">${sc}</div></div>`}
-function renderGame(){if(!G)return;const me=P(0),myTurn=G.turn===0&&!G.over;
-  $('#joc').innerHTML=`${sideHTML(1)}<div class="mid"><span class="plc" id="plc">${G.placa.nom}</span><b>${myTurn?'El teu torn':'Torn del rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</b></div>${hintHTML()}<div class="log">${G.log.slice(0,3).map(esc).join('<br>')}</div>${sideHTML(0)}
-  <div class="hd" style="margin-top:8px"><b>La teva mà (${me.hand.length})</b><span class="mut" style="font-size:13px">Mazo: ${me.deck.length} · Pinya unida: ${me.energy}/${energyMax(me)}${me.festa?' · Festa: '+me.festa:''}</span></div><div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:104,uid:c.u})).join('')}</div>`;
+function attHTML(i,x){const col=colla(P(i).cid).color;return `<div class="att">${x.att.map(a=>`<span class="${C[a.id].e==='pinya'||C[a.id].e==='gala'?'p':''}" style="--cc:${col}">${C[a.id].e==='gala'?'Gala':C[a.id].e==='pinya'?'Pinya':C[a.id].nom}</span>`).join('')}${x.pos.map(a=>`<span style="background:#6d6875">${C[a.id].nom}</span>`).join('')}</div>`}
+function ipHTML(i,x,w){const p=P(i),n=x.att.length+x.pos.length;
+  return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)} nervi${effNerv(i,x)===1?'':'s'}</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:colla(p.cid).color,r:i===0?best(x.id):'C'})}${w&&w<90&&n?`<span class="cnt" style="bottom:4px;right:4px;font-size:10px">${pinyaOf(x)}P</span>`:''}</div>`}
+const intsHTML=p=>`<div class="ints">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i>&nbsp;${p.ci} castell${p.ci===1?'':'s'} + ${p.pi} pilar</div>`;
+const scsHTML=p=>`<div class="scs">${p.sc.map(s=>`<span class="${s.pts?'':'x'}">${s.id}${s.pil?' pilar':''} ${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desm.':s.pts}</span>`).join('')}</div>`;
+function renderGame(){if(!G)return;const me=P(0),rv=P(1),myTurn=G.turn===0&&!G.over,tm=total(me),tr=total(rv),kr=colla(rv.cid),km=colla(me.cid);
+  const rpl=rv.pl?ipHTML(1,rv.pl,58):`<div class="empty" style="width:58px">Plaça buida</div>`;
+  const rst=rv.pl?`<div class="mini">${esc(statusText(1,rv.pl))}</div>`:'';
   const x=me.pl,s=x?status(0,x):null;
+  const mpl=x?ipHTML(0,x,0):`<div class="empty" style="width:min(31vw,128px)">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`;
+  const slots=Array.from({length:5},(_,k)=>me.bench[k]?ipHTML(0,me.bench[k],60):`<div class="empty">assaig</div>`).join('');
+  $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu">Menú</button><span class="plc" id="plc">${G.placa.nom} ›</span><span style="white-space:nowrap">${myTurn?'Et toca':'Juga el rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</span></div>
+  <div class="rvz"><div class="inf"><b class="who">${kr.nom}</b><div class="num">${tr.t}<small> punts${tr.full?'':' (×½ de moment)'}</small></div>${intsHTML(rv)}${scsHTML(rv)}<div class="mini">Mà ${rv.hand.length} · Mazo ${rv.deck.length}${rv.bench.length?` · ${rv.bench.length} assajats`:''}</div>${(()=>{const l=G.log.find(t=>t.startsWith('Rival'));return l?`<div class="mini" style="color:var(--ink)">${esc(l.replace('Rival: ','Ha fet: '))}</div>`:''})()}</div><div>${rpl}${rst}</div></div>
+  <div class="scene">${hintHTML()}<div class="stage">${mpl}<div class="me-info"><b class="who">${km.nom}</b><div class="num">${tm.t}<small> punts${tm.full?'':' (×½ de moment)'}</small></div>${intsHTML(me)}${scsHTML(me)}${x?`${attHTML(0,x)}<div class="stat ${s.can==='desc'?'ok':''}">${esc(statusText(0,x))}</div>`:''}</div></div></div>
+  <div class="benchz"><span class="lab">Assajats</span><div class="slots">${slots}</div></div>
+  <div class="handz"><span class="lab">Mà ${me.hand.length}</span><div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:84,uid:c.u})).join('')}</div></div>
+  <div class="mini" style="text-align:center;padding-bottom:4px">Mazo ${me.deck.length} · pinya unida aquest torn ${me.energy}/${energyMax(me)}${me.festa?' · festa '+me.festa:''}</div>`;
   $('#bInt').disabled=!myTurn||!s||!s.can;$('#bInt').textContent=s&&s.can==='carr'?'Carregar':'Descarregar';
-  $('#bDes').disabled=!myTurn||!x||!s.intent;$('#bDes').textContent=x&&!s.intent?'—':'Desmuntar';
+  $('#bDes').disabled=!myTurn||!x||!s.intent;$('#bDes').textContent='Desmuntar';
   if(x&&!s.intent&&myTurn){$('#bDes').disabled=false;$('#bDes').textContent='Retirar'}
   $('#bFi').disabled=!myTurn;
   const h=G.hint;if(h&&h.u){const el=h.u[0]==='#'?$(h.u):$(`#joc [data-uid="${h.u}"]`);if(el)el.classList.add('glow')}
 }
 $('#joc').addEventListener('click',e=>{if(!G)return;
+  if(e.target.closest('#gMenu'))return $('#bHome').onclick();
   if(e.target.closest('#hOff')){S.hints=false;save();toast('Consells amagats. Els pots tornar a activar al Tutorial.');return renderGame()}
   if(e.target.closest('#plc'))return sheet(`<h3>${G.placa.nom}</h3><p>${G.placa.tx}</p><h3 style="margin-top:12px">Últimes jugades</h3><p class="mut" style="font-size:14px">${G.log.map(esc).join('<br>')}</p><div class="acts"><button id="xC">Tancar</button></div>`),$('#xC').onclick=closeSheet;
   const el=e.target.closest('.card');if(!el)return;const uid=el.dataset.uid;
@@ -685,7 +717,7 @@ function tutSteps(){const k=colla(S.colla)||COLLES[0],cw=96;const cc=id=>cardHTM
  {t:'Descarregar o carregar',h:`<p>Quan el castell a plaça té tota la pinya que demana, toca <b>Descarregar</b>: sumes els punts de descarregat.</p><p>Si només li falta <b>1 pinya</b>, el pots <b>Carregar</b>: sumes menys punts, però no perds l'intent.</p><p><b>Desmuntar</b> gasta l'intent sense puntuar i perds la meitat de la pinya.</p><p>Després tries un castell assajat i el portes a plaça.</p>`},
  {t:'Els nervis',h:`<p>Cada cop que <b>descarregues</b>, el castell rival a plaça rep <b>1 nervi</b>: necessita 1 pinya més.</p><p>Al rival li passa el mateix amb tu. Pots treure nervis amb el <b>Toc de castells</b>, i els <b>Baixos sòlids</b> n'ignoren un.</p>`},
  {t:'La moneda de risc',h:`<div class="coin">CARA</div><p>Els castells de <b>9 i 10</b> (nivell 10 o més) tiren una moneda per descarregar.</p><ul><li><b>Cara</b>: descarregat.</li><li><b>Creu</b>: només carregat.</li><li><b>Creu amb algun nervi</b>: fa <b>llenya</b>, 0 punts.</li></ul><p>Decidir quan arriscar-te és la gràcia del joc.</p>`},
- {t:'Les altres cartes',h:`<div class="tv">${cc('baixos')}${cc('assaig')}${cc('aigua')}</div><ul><li><b>Posicions</b>: s'uneixen a un castell i l'ajuden.</li><li><b>Cap de colla</b>: només 1 per torn.</li><li><b>Material</b> i <b>temps</b>: tantes com vulguis.</li><li>La <b>plaça</b> (a dalt, en negre) té una norma per a les dues colles. Toca-la per llegir-la.</li></ul>`},
+ {t:'Les altres cartes',h:`<div class="tv">${cc('baixos')}${cc('assaig')}${cc('aigua')}</div><ul><li><b>Posicions</b>: s'uneixen a un castell i l'ajuden.</li><li><b>Cap de colla</b>: només 1 per torn.</li><li><b>Material</b> i <b>temps</b>: tantes com vulguis.</li><li>La <b>plaça</b> (a dalt de tot) té una norma per a les dues colles. Toca-la per llegir-la, i també hi veuràs les últimes jugades.</li></ul>`},
  {t:'La teva colla',h:`<p><b>${k.nom}</b></p><p><b>${k.tret}:</b> ${k.hab}</p><p>Cada colla té una habilitat diferent. Durant la partida, la barra de <b>consells</b> et dirà què pots fer a cada moment. La pots amagar quan ja en sàpigues.</p><p>Els <b>sobres</b> són per col·leccionar: totes les cartes es poden fer servir al mazo encara que no les tinguis.</p>`}
  ]}
 function tutorial(i=0){const st=tutSteps(),x=st[i];
@@ -696,7 +728,7 @@ $('#bTut').onclick=()=>tutorial();
 function computeHint(){const p=P(0);if(G.over||G.turn!==0)return null;
  const H=(t,u)=>({t,u});
  if(!p.pl){const b=p.bench.find(x=>intentOk(p,x));if(b)return H(`Toca el ${b.id} assajat i porta'l a plaça.`,'p'+b.u);
-   const bc=p.hand.find(c=>C[c.id].k==='castell'&&C[c.id].basic);if(bc)return H(`Toca el ${bc.id} de la mà i posa'l a plaça.`,String(bc.u));}
+   const okk=c=>C[c.id].ty.includes('Pilar')?p.pi>0:p.ci>0;const bc=p.hand.find(c=>C[c.id].k==='castell'&&C[c.id].basic&&okk(c));if(bc)return H(`Toca el ${bc.id} de la mà i posa'l a plaça.`,String(bc.u));}
  const x=p.pl;
  if(x&&!intentOk(p,x))return H(`Aquest castell ja no es pot intentar. Toca «Retirar» per treure'l.`,'#bDes');
  if(x){for(const c of p.hand){if(C[c.id].k==='castell'&&evoTargets(0,c).includes(x))return H(`Pots pujar de pis el ${x.id} a ${c.id}: toca la carta. La pinya s'hi queda.`,String(c.u))}}
@@ -705,7 +737,7 @@ function computeHint(){const p=P(0);if(G.over||G.turn!==0)return null;
    const py=s.h<s.n&&p.hand.find(c=>(c.id==='pinya'||c.id==='gala')&&energyTargets(0,c).includes(x));if(py)return H(`Toca una Pinya de la mà i uneix-la al ${x.id}.`,String(py.u))}
  if(x){const s=status(0,x);if(s.can==='desc')return H(`El ${x.id} està a punt! Toca «Descarregar»${C[x.id].gr>=5?' (es tira la moneda de risc)':''}.`,'#bInt');
    const left=MAXT-p.turns;if(s.can==='carr'&&left<=(isPilar(x)?p.pi:p.ci)+1)return H(`Queden pocs torns: potser és hora de «Carregar» el ${x.id}.`,'#bInt')}
- const bc=p.hand.find(c=>C[c.id].k==='castell'&&C[c.id].basic&&p.bench.length<5);if(bc)return H(`Pots posar el ${bc.id} als assajats per preparar el següent castell.`,String(bc.u));
+ const bc=p.hand.find(c=>C[c.id].k==='castell'&&C[c.id].basic&&p.bench.length<5&&(C[c.id].ty.includes('Pilar')?p.pi>0:p.ci>0));if(bc)return H(`Pots posar el ${bc.id} als assajats per preparar el següent castell.`,String(bc.u));
  if(p.energy<energyMax(p)){const py=p.hand.find(c=>C[c.id].k==='energia'&&energyTargets(0,c).length);if(py)return H(`Encara pots unir una carta de pinya a un castell assajat.`,String(py.u))}
  const pl=p.hand.find(c=>['cap','material','temps'].includes(C[c.id].k)&&canPlay(0,c));if(pl)return H(`Pots jugar ${C[pl.id].nom}: toca-la per veure què fa.`,String(pl.u));
  return H('Ja has fet tot el que podies. Toca «Acabar torn».','#bFi')}
