@@ -127,12 +127,13 @@ body.home .top{display:none}body.home{overflow:hidden}
 .crog{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
 .card .tag{position:absolute;top:-.55em;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--faixa);color:#fff;border-radius:1em;font-size:.95em;padding:.05em .7em;font-weight:800;z-index:3}.card .tag.nou{background:var(--or);color:#2b2430}
 .nv{width:100%;min-height:32px;padding:0 4px;font-size:12px;border-width:1.5px;margin-top:6px}.nv.on{background:#e0412f;border-color:#e0412f;color:#fff}
+.hand .card .cnt{top:.2em;right:.2em;bottom:auto;font-size:1.25em;padding:0 .5em;background:#e0412f;z-index:3;border:.12em solid #fff}
 .card .cnt{position:absolute;bottom:2.1em;right:.4em;background:var(--faixa);color:#fff;border-radius:1em;font-size:.62em;padding:0 .45em;font-weight:800}
 .back{background:var(--c);border-color:var(--faixa);align-items:center;justify-content:center;background-image:repeating-linear-gradient(135deg,transparent 0 .7em,rgba(255,255,255,.18) .7em 1.4em)}
 .back b{background:var(--faixa);color:#fff;padding:.2em .7em;border-radius:1em;font:400 1.3em "Lilita One"}
 /* Partida: tot en una pantalla, només l'essencial */
 body.ingame .top{display:none}
-#joc{max-width:520px;margin:0 auto;height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:8px 12px 0;gap:8px}
+#joc{max-width:520px;margin:0 auto;height:max(590px,calc(100dvh - 72px - env(safe-area-inset-bottom)));display:flex;flex-direction:column;padding:8px 12px 0;gap:8px}
 .tb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:800}
 .chip{min-height:38px;min-width:44px;padding:0 10px;font-size:18px;border-width:1.5px}
 .plc{background:var(--terra);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -148,7 +149,8 @@ body.ingame .top{display:none}
 .rvc{position:relative;flex:none}
 .scene{flex:1;min-height:0;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(to top,var(--terra) 0 24%,color-mix(in srgb,var(--c) 10%,var(--bg)) 24%);display:flex}
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
-.stage .inplay .card,.stage .empty.big{--w:min(36vw,150px,calc((100dvh - 470px) * .71));width:var(--w)}
+.scene{container-type:size;min-height:150px}
+.stage .inplay .card,.stage .empty.big{--w:min(36vw,150px,calc((100cqh - 26px) * .71));width:var(--w)}
 .empty.big{font-size:13px}
 .me-info{display:flex;flex-direction:column;gap:6px;align-items:flex-start;color:var(--ink)}
 .me-info .num{font-size:44px}
@@ -165,9 +167,12 @@ body.ingame .top{display:none}
 .att span.p{background:var(--cc,var(--c))}
 .nerv{position:absolute;top:34%;left:-8px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:1px 8px;font-size:12px;z-index:3;box-shadow:0 1px 0 #000}
 .empty{border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:700;text-align:center;padding:6px;flex:none;aspect-ratio:5/7}
-.benchz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 6%}
-.benchz .card{--w:100%;width:100%;font-size:calc((min(100vw,520px) - 24px) * .88 / 5 / 11)}
-.hand{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity}
+.scs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.scs span{background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:99px;padding:2px 12px;font-size:14px}.scs span.x{opacity:.6;text-decoration:line-through}
+.benchz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(88%,62dvh);margin:0 auto;container-type:inline-size;flex:none}
+.benchz .card{--w:100%;width:100%;font-size:calc((100cqw - 32px) / 5 / 11)}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin;flex:none}
+.hand .card{--w:min(78px,11.5dvh)!important}
+.me-info .num small{font:800 13px Nunito,sans-serif;display:block;color:var(--mut);margin-top:2px}
 .hand .card{scroll-snap-align:start}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:20}
 .bar button{flex:1;max-width:240px;min-height:52px}
@@ -203,7 +208,7 @@ body.ingame .top{display:none}
 .fluid{container-type:inline-size}.fluid>.card{width:100%;font-size:9.1cqw}
 @media(max-width:520px){.pack{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- ritual d'obrir sobres ---------- */
-body.norit{overflow:hidden}.rit img{pointer-events:none;-webkit-user-drag:none}
+body.ingame main{padding-bottom:84px}body.norit{overflow:hidden}.rit img{pointer-events:none;-webkit-user-drag:none}
 .rit{position:fixed;inset:0;z-index:70;overflow:hidden;display:flex;flex-direction:column;align-items:center;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--cc) 78%,#fff 6%),color-mix(in srgb,var(--cc) 55%,#150a1c) 46%,#120a18 100%);animation:ritin .3s ease-out}
 @keyframes ritin{from{opacity:0}}
 .rays{position:absolute;left:50%;top:46%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(rgba(255,255,255,.085) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 58%);mask:radial-gradient(circle,#000 0,transparent 58%);animation:rot 46s linear infinite;pointer-events:none}
@@ -579,7 +584,7 @@ function castellArt(c,col,opt={}){
   groups.forEach(g=>{gc.push(gx+g*gap/2);gx+=g*gap+0.25*gap});
   /* fons net: degradat suau del color de la colla i el terra de la plaça */
   const GID='bg'+castellArt.n;
-  const bg=`<rect width="${W}" height="${H}" fill="url(#${GID})"/><ellipse cx="50" cy="${GY+3}" rx="62" ry="9" fill="${shade(base,0.72)}"/>`;
+  const bg=`<rect x="-150" width="400" height="${H}" fill="url(#${GID})"/><ellipse cx="50" cy="${GY+3}" rx="200" ry="9" fill="${shade(base,0.72)}"/>`;
   function person(x,y,h,o={}){const hw=h*0.19,sh=y-h*0.8,hip=y-h*0.42,hy=y-h*0.9,r=h*0.1;let g='';
     g+=`<rect x="${x-hw*0.8}" y="${hip}" width="${hw*1.6}" height="${y-hip}" rx="${hw*0.3}" fill="${TR}" stroke="#b5aea2" stroke-width="${h*.012}"/>`;
     g+=`<rect x="${x-hw}" y="${sh}" width="${hw*2}" height="${hip-sh}" rx="${hw*0.45}" fill="${o.fill||shirt}" stroke="${dark}" stroke-width="${h*.014}"/>`;
@@ -608,17 +613,62 @@ function castellArt(c,col,opt={}){
       s+=row;
     })}
   /* de baix a dalt: pinya, a sobre el folre, a sobre les manilles (i puntals); cada pis tapa tot el seu pis de tronc */
-  const ph=Math.min(fh0*0.8,11),half=totalW/2,yTop=b=>pisY[b+1]+fh0*scl(b)*0.24;
+  /* una sola fila de gent per pis: pinya a terra, folre a sobre, manilles a sobre del folre */
+  const ph=Math.min(fh0*0.95,13),half=totalW/2;
+  const fila=(y,hw,p,seed)=>{let g='';const n=Math.max(3,Math.round(hw*2/(p*0.62)));
+    for(let j=0;j<n;j++){const x=50-hw+(j+0.5)*hw*2/n,q=(j*7+seed*5)%6,bw=p*0.31,hh=p*0.7,f=ratl?shirt:shade(base,(q-2.5)*0.035);
+      g+=`<path d="M${x-bw} ${y} v-${hh*0.5} a${bw} ${bw*0.9} 0 0 1 ${bw*2} 0 v${hh*0.5}z" fill="${f}" stroke="${dark}" stroke-width="${p*.028}"/><circle cx="${x}" cy="${y-hh*0.93}" r="${p*0.17}" fill="${SK}"/><path d="M${x-p*0.17} ${y-hh*0.9} a${p*0.17} ${p*0.17} 0 0 1 ${p*0.34} 0 q-${p*0.17} ${p*0.12} -${p*0.34} 0z" fill="${HAIR[q]}"/>`}
+    return g};
   let bands='';
-  for(let b=nb;b>=1;b--){bands+=mound(50,pisY[b]+ph*0.25,yTop(b),half+gap*(1.25-b*0.28)+2.5,half+gap*0.15,ph*(1-b*0.05),b)}
-  const pin=mound(50,GY+3,yTop(0),Math.min(47,half+gap*2.2+9),half+gap*(nb?1.25:0.35)+(nb?2.5:0),ph,0);
+  for(let b=nb;b>=1;b--){bands+=fila(pisY[b]+ph*0.12,half+gap*(1.15-b*0.3)+1.5,ph*(1-b*0.06),b)}
+  const pin=fila(GY+2,Math.min(47,half+gap*1.9+7),ph,0);
   const defs=`<defs><linearGradient id="${GID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(base,0.9)}"/><stop offset="1" stop-color="${shade(base,0.62)}"/></linearGradient>${ratl?`<pattern id="${PID}" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><rect width="2.4" height="2.4" fill="#fff"/><rect width="1.3" height="2.4" fill="#d42a35"/></pattern>`:''}</defs>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${opt.par||'xMidYMax slice'}">${defs}${opt.nobg?'':bg}${s}${bands}${pin}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${opt.par||'xMidYMax meet'}">${defs}${opt.nobg?'':bg}${s}${bands}${pin}</svg>`;
 }
 
 const ARTC={};function castellSVG(c,col,o){const k=c.id+col+(o&&o.nobg?'n':'');return ARTC[k]||(ARTC[k]=castellArt(c,col,o||{}))}
+/* icones pròpies de les cartes de colla */
+const ICO=(()=>{const I='#17151a',W='#fffdf8',G='#e9b93a';
+ const st=(x,y,r,f=G)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return `<path d="${p}z" fill="${f}" stroke="${I}" stroke-width="1.5" stroke-linejoin="round"/>`};
+ const cd=(x,y,w,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2}" y="${-w*.7}" width="${w}" height="${w*1.4}" rx="${w*.12}" fill="${W}" stroke="${I}" stroke-width="2"/><rect x="${-w/2+2}" y="${-w*.7+2}" width="${w-4}" height="${w*.3}" rx="${w*.08}" fill="${c}"/></g>`;
+ const pin=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${W}" stroke-width="${r*.28}"/>`;
+ const sh=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-10 -12 l-12 6 l5 10 l7 -3 v17 h20 v-17 l7 3 l5 -10 l-12 -6 q-10 7 -20 0z" fill="${c}" stroke="${I}" stroke-width="${1.6/s}" stroke-linejoin="round"/>`;
+ const up=(x,y,s,c)=>`<path d="M${x} ${y-s} l${s} ${s} h${-s*.55} v${s} h${-s*.9} v${-s} h${-s*.55}z" fill="${c}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`;
+ return {
+ 'mi-festa':(K,P)=>`<g transform="rotate(-32 50 60)"><path d="M44 18 h12 l7 62 q-13 9 -26 0z" fill="#9a6a3a" stroke="${I}" stroke-width="2"/><rect x="42" y="30" width="16" height="5" fill="${G}"/><rect x="40" y="56" width="20" height="5" fill="${G}"/><rect x="47" y="8" width="6" height="11" rx="2" fill="${W}" stroke="${I}" stroke-width="1.5"/></g>${[[16,26,K],[82,30,G],[24,92,'#c8202f'],[86,78,K],[70,12,'#3c9ad6'],[10,62,G]].map(d=>`<rect x="${d[0]}" y="${d[1]}" width="7" height="7" rx="1.5" fill="${d[2]}" transform="rotate(25 ${d[0]} ${d[1]})"/>`).join('')}<path d="M74 52 v-16 l12 -3 v15" stroke="${I}" stroke-width="3" fill="none"/><circle cx="71" cy="53" r="4.500" fill="${I}"/><circle cx="83" cy="49" r="4.500" fill="${I}"/>`,
+ 'mi-gamma':(K,P)=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<(i<4?3:i<5?2:1);j++)s+=P(50+(j-((i<4?3:i<5?2:1)-1)/2)*13,106-i*13,10,13,K);return s+st(50,17,15)+st(20,34,6)+st(81,40,5)},
+ 've-pes':(K)=>`<rect x="24" y="92" width="52" height="10" rx="2" fill="${K}" stroke="${I}" stroke-width="2"/><rect x="28" y="84" width="44" height="8" fill="${W}" stroke="${I}" stroke-width="2"/><rect x="32" y="34" width="36" height="50" fill="${W}" stroke="${I}" stroke-width="2"/>${[40,50,60].map(x=>`<line x1="${x}" y1="38" x2="${x}" y2="80" stroke="${K}" stroke-width="3"/>`).join('')}<rect x="26" y="24" width="48" height="10" rx="2" fill="${K}" stroke="${I}" stroke-width="2"/><path d="M22 24 q28 -22 56 0z" fill="${W}" stroke="${I}" stroke-width="2"/>`,
+ 've-tradicio':(K)=>`<path d="M10 28 q40 14 80 0 l-40 66z" fill="#c8202f" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/>${[[30,40],[50,44],[70,40],[40,56],[60,56],[50,70],[50,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.200" fill="${W}"/>`).join('')}<circle cx="50" cy="26" r="7" fill="#a51826" stroke="${I}" stroke-width="2"/><path d="M44 22 l-14 -10 M56 22 l14 -10" stroke="#c8202f" stroke-width="7" stroke-linecap="round"/>`,
+ 'jo-remuntada':(K)=>`<path d="M10 92 h80" stroke="${I}" stroke-width="3" stroke-linecap="round"/><path d="M12 74 l22 -6 l14 18 l34 -52" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 28 l20 -4 l-2 21z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>${pin(48,86,5,I)}`,
+ 'jo-empenta':(K)=>`${up(50,34,18,K)}${[0,1,2].map(i=>`<path d="M26 ${78+i*11} l24 -13 l24 13" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="${1-i*.28}"/>`).join('')}`,
+ 'vd-repte':(K)=>`<path d="M58 8 l-32 50 h20 l-8 44 l38 -58 h-22z" fill="${K}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/><path d="M12 30 l8 6 l-9 5 M88 70 l-8 6 l9 5 M84 22 l-6 8" stroke="#e0412f" stroke-width="3.500" fill="none" stroke-linecap="round"/>`,
+ 'vd-ambicio':(K)=>`<path d="M6 100 l34 -60 l16 24 l10 -14 l28 50z" fill="${K}" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/><path d="M40 40 l-9 16 l9 -5 l8 6z" fill="${W}"/><line x1="40" y1="40" x2="40" y2="12" stroke="${I}" stroke-width="3"/><path d="M40 12 l22 7 l-22 8z" fill="${G}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`,
+ 'st-pla':(K)=>`<rect x="20" y="16" width="60" height="86" rx="6" fill="${W}" stroke="${I}" stroke-width="2.500"/><rect x="36" y="9" width="28" height="14" rx="4" fill="${K}" stroke="${I}" stroke-width="2"/>${[[50,38],[44,50],[56,50],[38,62],[50,62],[62,62],[38,74],[50,74],[62,74]].map(p=>pin(p[0],p[1],4.5,K)).join('')}<path d="M32 88 l6 6 l10 -11" fill="none" stroke="${I}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><line x1="54" y1="90" x2="70" y2="90" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`,
+ 'st-analisi':(K)=>`${[[16,70,24],[32,52,42],[48,62,32]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="12" height="${b[2]}" rx="2" fill="${K}" opacity=".55"/>`).join('')}<circle cx="56" cy="46" r="26" fill="${W}" fill-opacity=".85" stroke="${I}" stroke-width="5"/><path d="M42 52 l9 -10 l8 7 l11 -14" fill="none" stroke="${K}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><line x1="75" y1="66" x2="92" y2="86" stroke="${I}" stroke-width="9" stroke-linecap="round"/>`,
+ 'cg-comencar':(K)=>`<path d="M78 58 a28 28 0 1 1 -10 -24" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M58 20 l24 6 l-14 20z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>${pin(50,58,7,I)}`,
+ 'cg-coratge':(K)=>`<path d="M50 96 C10 66 10 34 30 26 q13 -4 20 10 q7 -14 20 -10 c20 8 20 40 -20 70z" fill="${K}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/><path d="M50 78 c-12 -8 -10 -20 -2 -30 c0 8 6 8 6 0 c8 8 10 22 -4 30z" fill="${G}" stroke="${I}" stroke-width="1.500"/>`,
+ 'jt-camises':(K)=>sh(28,44,1.05,K)+sh(72,44,1.05,K)+sh(50,74,1.35,K),
+ 'jt-onada':(K)=>`<path d="M4 78 q14 -40 40 -34 q18 4 14 20 q-3 10 -12 6 q18 12 34 -14 q10 -16 16 -18 v64 h-92z" fill="${K}" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/>${[[16,90],[30,84],[44,90],[58,84],[72,90],[86,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.500" fill="#ecc7a4" stroke="${I}" stroke-width="1.200"/>`).join('')}`,
+ 'bc-insistir':(K)=>`<circle cx="46" cy="60" r="38" fill="${W}" stroke="${I}" stroke-width="2.500"/><circle cx="46" cy="60" r="27" fill="${K}"/><circle cx="46" cy="60" r="16" fill="${W}"/><circle cx="46" cy="60" r="7" fill="${K}"/>${[[0,0,-38],[14,-12,-30],[-6,14,-46]].map(a=>`<g transform="translate(${46+a[0]} ${60+a[1]}) rotate(${a[2]})"><line x1="0" y1="0" x2="44" y2="0" stroke="${I}" stroke-width="3.500" stroke-linecap="round"/><path d="M38 -6 l10 6 l-10 6" fill="${G}" stroke="${I}" stroke-width="1.500"/></g>`).join('')}`,
+ 'bc-altrecop':(K)=>`<path d="M22 50 a28 24 0 0 1 52 -10" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M66 26 l14 18 l-22 4z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/><path d="M78 64 a28 24 0 0 1 -52 10" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M34 88 l-14 -18 l22 -4z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/><text x="50" y="66" font-size="22" font-weight="800" text-anchor="middle" fill="currentColor" font-family="Lilita One,sans-serif">2</text>`,
+ 'gr-simpatia':(K)=>`<circle cx="50" cy="58" r="40" fill="${K}" stroke="${I}" stroke-width="2.500"/><path d="M30 48 q6 -9 12 0 M58 48 q6 -9 12 0" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round"/><path d="M28 64 q22 26 44 0z" fill="${W}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="62" r="5" fill="#ff9aa2" opacity=".8"/><circle cx="76" cy="62" r="5" fill="#ff9aa2" opacity=".8"/>`,
+ 'gr-barri':(K)=>`<path d="M4 16 q46 22 92 0" fill="none" stroke="${I}" stroke-width="2"/>${[14,32,50,68,86].map((x,i)=>`<path d="M${x-7} ${19+Math.sin((x-4)/92*3.14)*10} h14 l-7 15z" fill="${i%2?W:K}" stroke="${I}" stroke-width="1.500" stroke-linejoin="round"/>`).join('')}<line x1="50" y1="40" x2="50" y2="50" stroke="${I}" stroke-width="2"/><rect x="40" y="48" width="20" height="6" rx="2" fill="${I}"/><ellipse cx="50" cy="74" rx="22" ry="22" fill="${G}" stroke="${I}" stroke-width="2.200"/><path d="M50 52 v44 M38 55 q-8 19 0 38 M62 55 q8 19 0 38" fill="none" stroke="${I}" stroke-width="1.600" opacity=".6"/><rect x="42" y="94" width="16" height="6" rx="2" fill="${I}"/>`,
+ 're-espatlles':(K)=>`<circle cx="50" cy="24" r="12" fill="#ecc7a4" stroke="${I}" stroke-width="2"/><path d="M6 46 q44 -18 88 0 l-8 14 q-12 -4 -18 0 l-4 30 h-28 l-4 -30 q-6 -4 -18 0z" fill="${K}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/><rect x="32" y="84" width="36" height="9" fill="${I}"/><rect x="34" y="93" width="32" height="12" rx="3" fill="${W}" stroke="${I}" stroke-width="1.500"/>`,
+ 're-pedra':(K)=>`<path d="M12 96 l6 -34 l22 -26 l30 4 l20 30 l-4 26z" fill="${K}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/><path d="M40 36 l6 26 l-28 0 M46 62 l24 -22 M46 62 l14 34 M90 70 l-30 26" fill="none" stroke="${I}" stroke-width="1.800" opacity=".45"/><path d="M24 58 l14 -16" stroke="${W}" stroke-width="4" stroke-linecap="round" opacity=".6"/>`,
+ 'xt-antics':(K)=>`<rect x="22" y="10" width="56" height="10" rx="3" fill="${I}"/><rect x="22" y="92" width="56" height="10" rx="3" fill="${I}"/><path d="M28 20 h44 q0 24 -18 36 q18 12 18 36 h-44 q0 -24 18 -36 q-18 -12 -18 -36z" fill="${W}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/><path d="M36 30 h28 q-3 12 -14 20 q-11 -8 -14 -20z" fill="${K}"/><path d="M34 90 q4 -18 16 -20 q12 2 16 20z" fill="${K}"/><line x1="50" y1="52" x2="50" y2="70" stroke="${K}" stroke-width="2.500" stroke-dasharray="3 3"/>`,
+ 'xt-ofici':(K)=>`<path d="M34 62 l-10 40 l14 -8 l8 12 l6 -40z M66 62 l10 40 l-14 -8 l-8 12 l-6 -40z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>${st(50,42,34,G)}<circle cx="50" cy="42" r="15" fill="${K}" stroke="${I}" stroke-width="2"/><path d="M43 42 l5 6 l10 -11" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+ 'mx-promesa':(K)=>`<path d="M22 84 h56 l-8 20 h-40z" fill="#9a6a3a" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/><path d="M50 84 q-2 -24 0 -44" fill="none" stroke="#3f8f4f" stroke-width="5" stroke-linecap="round"/><path d="M50 56 q-26 4 -30 -22 q26 -4 30 22z M50 44 q4 -26 30 -26 q0 26 -30 26z" fill="${K}" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/>${st(82,56,6)}`,
+ 'mx-creixer':(K,P)=>P(20,102,13,30,K)+P(44,102,17,48,K)+P(72,102,22,70,K)+`<path d="M10 58 l22 -18 l16 6 l30 -30" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>`,
+ 'sp-pilar':(K,P)=>{let s='';for(let i=0;i<4;i++)s+=P(50,104-i*23,i===3?12:15,i===3?17:23,K);return `<line x1="50" y1="4" x2="50" y2="108" stroke="${I}" stroke-width="1.500" stroke-dasharray="4 4" opacity=".6"/>`+s+`<circle cx="50" cy="56" r="40" fill="none" stroke="${G}" stroke-width="3"/>${[[50,10],[50,102],[4,56],[96,56]].map((p,i)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${i<2?p[0]:p[0]+(i===2?12:-12)}" y2="${i<2?p[1]+(i?-12:12):p[1]}" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`).join('')}`},
+ 'sp-tecnica':(K)=>`<path d="M14 98 l70 0 l0 -62z" fill="${K}" fill-opacity=".3" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="16" r="8" fill="${I}"/><path d="M44 20 l-22 78 M48 20 l22 78" stroke="${I}" stroke-width="5.500" stroke-linecap="round"/><path d="M30 74 q16 -10 32 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M19 100 l3 -8 l5 6z" fill="${I}"/>`,
+ 'sb-moneda':(K)=>`<circle cx="36" cy="46" r="27" fill="${G}" stroke="${I}" stroke-width="2.500"/><circle cx="36" cy="46" r="19" fill="none" stroke="#a87a0c" stroke-width="2.500"/><path d="M36 34 v24 M30 40 h12" stroke="#a87a0c" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="72" r="27" fill="#c9ccd4" stroke="${I}" stroke-width="2.500"/><circle cx="66" cy="72" r="19" fill="none" stroke="#7d818c" stroke-width="2.500"/><path d="M58 64 l16 16 M74 64 l-16 16" stroke="#7d818c" stroke-width="4" stroke-linecap="round"/>`,
+ 'sb-sort':(K)=>`<path d="M50 60 q6 26 22 44" fill="none" stroke="#2f7a3f" stroke-width="5" stroke-linecap="round"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a} 50 52)" d="M50 52 c-16 -10 -18 -30 -8 -34 c6 -2 8 4 8 6 c0 -2 2 -8 8 -6 c10 4 8 24 -8 34z" fill="${K}" stroke="${I}" stroke-width="2.200" stroke-linejoin="round"/>`).join('')}<circle cx="50" cy="52" r="4" fill="${G}"/>`,
+ 'mr-viatge':(K)=>`<path d="M40 104 q-34 -22 4 -40 q30 -14 2 -30 q-14 -8 -4 -18 h14 q-8 8 6 16 q36 20 -2 38 q-26 14 4 34z" fill="${I}"/><path d="M52 104 q-34 -24 4 -40 q30 -14 2 -32" fill="none" stroke="${W}" stroke-width="2.500" stroke-dasharray="6 6"/><path d="M76 40 c-12 -16 -12 -30 0 -30 c12 0 12 14 0 30z" fill="${K}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/><circle cx="76" cy="21" r="4" fill="${W}"/><path d="M18 58 l10 -18 l10 18z" fill="${K}" opacity=".5"/>`,
+ 'mr-arribar':(K)=>`<rect x="43" y="6" width="14" height="10" rx="2" fill="${I}"/><circle cx="50" cy="60" r="40" fill="${W}" stroke="${I}" stroke-width="3"/><circle cx="50" cy="60" r="31" fill="${K}" fill-opacity=".25"/><path d="M50 60 L50 29 A31 31 0 0 1 79 71z" fill="${K}"/><path d="M50 60 v-24 M50 60 l18 8" stroke="${I}" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="60" r="4.500" fill="${I}"/><path d="M78 22 l8 8" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`
+ }})();
 function iconSVG(c,col){
   let s='';const P=(x,y,w,h,k)=>persona(x,y,w,h,k||col);
+  if(ICO[c.id])return `<svg viewBox="0 0 100 110">${ICO[c.id](c.co?colla(c.co).color:col,P)}</svg>`;
   switch(c.id){
    case'pinya':case'gala':for(let r=0;r<3;r++)for(let j=0;j<6-r;j++)s+=P(18+j*13+r*6.5,98-r*18,9,26);if(c.id==='gala')s+=`<circle cx="80" cy="22" r="10" fill="#d8a92b"/>`;break;
    case'folre':case'manilles':case'puntals':{const lv=c.id==='folre'?1:c.id==='manilles'?2:3;for(let r=0;r<lv+1;r++)for(let j=0;j<5-r;j++)s+=P(24+j*13+r*6.5,100-r*22,10,30);s+=`<text x="50" y="16" font-size="18" text-anchor="middle" font-weight="800" fill="currentColor">${c.id==='folre'?'F':c.id==='manilles'?'M':'P'}</text>`;break}
@@ -958,7 +1008,7 @@ function status(i,x){
 }
 function statusText(i,x){const s=status(i,x);if(!s.intent)return isPilar(x)?'Ja has fet el pilar':'Ja no et queden intents de castell';
   const f=[];if(s.h<s.n)f.push(`${s.n-s.h} pinya`);s.miss.forEach(m=>f.push(({F:'folre',M:'manilles',P:'puntals'})[m]));
-  const np=needParts(i,x).w,why=np.length?` (${C[x.id].pin} ${np.join(' ')})`:'';
+  const np=needParts(i,x).w,why=np.length?` (normalment ${C[x.id].pin}; ${np.join(', ')})`:'';
   return f.length?`Pinya ${s.h}/${s.n}${why} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n}${why} · a punt per descarregar`}
 function addNerv(i,n,why){const p=P(i),x=p.pl;if(!x)return;
   if(p.cid==='marrecs'){log(`${short(i)}: els Marrecs, viatgers, no reben nervis.`);return}
@@ -1150,7 +1200,7 @@ function attHTML(i,x){const col=colla(P(i).cid).color;return `<div class="att">$
 function ipHTML(i,x,w){const p=P(i),n=x.att.length+x.pos.length;
   return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)} nervi${effNerv(i,x)===1?'':'s'}</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:colla(p.cid).color,r:i===0?best(x.id):'C'})}${w&&w<90&&n?`<span class="cnt" style="bottom:4px;right:4px;font-size:10px">${pinyaOf(x)}P</span>`:''}</div>`}
 const intsHTML=p=>`<div class="ints">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i>&nbsp;${p.ci} castell${p.ci===1?'':'s'} + ${p.pi} pilar</div>`;
-const scsHTML=p=>`<div class="scs">${p.sc.map(s=>`<span class="${s.pts?'':'x'}">${s.id}${s.pil?' pilar':''} ${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desm.':s.pts}</span>`).join('')}</div>`;
+const scsHTML=p=>p.sc.length?`<div class="scs">${p.sc.map(s=>`<span class="${s.pts?'':'x'}"><b>${s.id}</b> ${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desmuntat':s.pts+' punts'}</span>`).join('')}</div>`:'';
 function pinyaIcons(i,x){const s=status(i,x),c=C[x.id],h=Math.min(s.h,s.n),ex=Math.max(0,s.h-s.n);
   return `<div class="pic">${Array.from({length:s.n},(_,k)=>`<i class="${k<h?'on':''}"></i>`).join('')}${ex?`<em>+${ex}</em>`:''}${c.sp.map(sp=>`<b class="${hasSp(x,sp)?'on':''}">${sp}</b>`).join('')}</div>`}
 function rivalLast(){const l=G.log.find(t=>t.startsWith('Rival'));return l?l.replace('Rival: ',''):''}
@@ -1160,19 +1210,19 @@ function renderGame(){if(!G||G.fast)return;const me=P(0),rv=P(1),myTurn=G.turn==
   const rne=rv.pl?effNerv(1,rv.pl):0;
   const slots=Array.from({length:5},(_,k)=>me.bench[k]?ipHTML(0,me.bench[k],60):`<div class="empty"></div>`).join('');
   $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu" aria-label="Menú">☰</button><span class="plc" id="plc">${G.placa.nom}</span><span class="tn">${myTurn?'Et toca':'Rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</span></div>
-  <div class="rvz" id="rvz"><div class="inf"><b class="who">${esc(kr.nom)}</b><div class="row1"><span class="num">${tr.t}</span>${dots(rv)}</div></div>
+  <div class="rvz" id="rvz"><div class="inf"><b class="who">${esc(kr.nom)}</b><div class="row1"><span class="num">${tr.t}</span><span class="mut" style="font-size:12px;font-weight:700;margin-left:-6px">punts</span>${dots(rv)}</div></div>
    <div class="rvc">${rv.pl?`${rne?`<span class="nerv">${rne}</span>`:''}${cardHTML(rv.pl.id,{w:52,uid:'p'+rv.pl.u,col:kr.color,r:'C'})}`:`<div class="empty" style="width:52px"></div>`}</div></div>
   <div class="scene"><div class="stage">${x?`<div class="inplay">${ne?`<span class="nerv">${ne} nervi${ne>1?'s':''}</span>`:''}${cardHTML(x.id,{mine:1,uid:'p'+x.u,col:km.color,r:best(x.id)})}</div>`:`<div class="empty big">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`}
-   <div class="me-info"><span class="num">${tm.t}</span><span class="mut">punts</span>${dots(me)}${x?pinyaIcons(0,x):me.carry.length?`<div class="mut">${me.carry.length} pinyes t'esperen</div>`:''}</div></div></div>
+   <div class="me-info"><span class="mut" style="margin:0">Els teus punts</span><span class="num">${tm.t}</span>${dots(me)}${x?pinyaIcons(0,x):me.carry.length?`<div class="mut">${me.carry.length} pinyes t'esperen</div>`:''}</div></div></div>
   <div class="benchz">${slots}</div>
-  <div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:78,uid:c.u,cls:G.newU&&G.newU.includes(c.u)?'new':''})).join('')}</div>
+  <div class="hand" id="hand">${(()=>{const g=[];me.hand.forEach(c=>{const e=C[c.id].k==='energia'&&g.find(x=>x.c.id===c.id);if(e){e.n++;e.nw=e.nw||(G.newU&&G.newU.includes(c.u))}else g.push({c,n:1,nw:G.newU&&G.newU.includes(c.u)})});return g.map(x=>cardHTML(x.c.id,{mine:1,w:78,uid:x.c.u,cnt:x.n>1?x.n:0,cls:x.nw?'new':''})).join('')})()}</div>
   ${hintHTML()}`;
   const b=$('#bInt');b.classList.toggle('hide',!(myTurn&&s&&s.can));b.textContent=s&&s.can==='carr'?'Carregar':'Descarregar';b.disabled=false;
   $('#bFi').disabled=!myTurn;$('#bFi').textContent=myTurn?'Acabar torn':'Juga el rival…';
   const h=G.hint;if(h&&h.u){const el=h.u[0]==='#'?$(h.u):$(`#joc [data-uid="${h.u}"]`);if(el)el.classList.add('glow')}
 }
 function rivalSheet(){const rv=P(1),kr=colla(rv.cid),tr=total(rv);
-  sheet(`<h3 style="color:${kr.color}">${esc(kr.nom)}</h3><p><b>${tr.t} punts</b>${tr.full?'':' (de moment, meitat: encara no té 3 castells i 1 pilar)'}<br>Li queden ${rv.ci} intents de castell i ${rv.pi} de pilar.<br>Mà: ${rv.hand.length} cartes · Pila: ${rv.deck.length} · Assajats: ${rv.bench.length}</p>${scsHTML(rv)}${rv.pl?`<p style="margin-top:10px">Castell a plaça: <b>${rv.pl.id}</b> · ${esc(statusText(1,rv.pl))}</p>`:''}<p class="mut" style="font-size:13px;margin-top:10px"><b>Habilitat:</b> ${kr.hab}</p><div class="acts"><button id="xC">Tancar</button></div>`);$('#xC').onclick=closeSheet}
+  sheet(`<h3 style="color:${kr.color}">${esc(kr.nom)}</h3><p><b>${tr.t} punts</b>${tr.full?'':'. De moment li compten la meitat, perquè encara no ha fet 3 castells i 1 pilar.'}</p>${rv.sc.length?'<p class="mut" style="margin-bottom:4px;font-size:13px">Els seus intents fins ara:</p>':''}${scsHTML(rv)}<p style="margin-top:10px">Li queden ${rv.ci} intents de castell i ${rv.pi} de pilar.<br>Té ${rv.hand.length} cartes a la mà, ${rv.deck.length} a la pila i ${rv.bench.length} castells assajats.</p>${rv.pl?`<p style="margin-top:10px">Castell a plaça: <b>${rv.pl.id}</b> · ${esc(statusText(1,rv.pl))}</p>`:''}<p class="mut" style="font-size:13px;margin-top:10px"><b>Habilitat:</b> ${kr.hab}</p><div class="acts"><button id="xC">Tancar</button></div>`);$('#xC').onclick=closeSheet}
 $('#joc').addEventListener('click',e=>{if(!G)return;
   if(e.target.closest('#gMenu'))return $('#bHome').onclick();
   if(e.target.closest('#rvz')&&!e.target.closest('.card'))return rivalSheet();
@@ -1266,7 +1316,7 @@ function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
 
 /* ---------- INICI ---------- */
 load();applyColor();if(S.colla)menu();else{renderColles();show('vColla')}
-window.__castells={C,castellArt,get G(){return G},S:()=>S,cpuDeck,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
+window.__castells={C,castellArt,cardHTML,get G(){return G},S:()=>S,cpuDeck,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
 /* per provar: cinc tocs seguits al logo regalen 10 sobres */
 {let n=0,t=0;$('.logo').addEventListener('click',()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;S.sob+=10;save();$('#nSob').innerHTML=`<span class="n">${S.sob}</span>`;snd('rar');toast('Mode de prova: +10 sobres')}})}
 /* la versió nova s'aplica sola: es comprova en obrir i en tornar a la pestanya */
