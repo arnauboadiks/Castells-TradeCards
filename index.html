@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castells: joc de cartes</title>
+<meta name="theme-color" content="#1b1a20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: festa major, enèrgic però clar, com una diada vista des del balcó.
+IDEA: cromos de col·lecció i la plaça d'una actuació: cada carta és un castell dibuixat com un esquema de pisos.
+PICTURE: el teu castell a plaça, gran, dibuixat amb el color de la camisa de la colla.
+COLOUR and TYPE: pedra clara de plaça (fosc de nit), color de camisa com a camp dominant, negre de faixa, or per a les daurades. Barlow Condensed + Inter.
+LAYOUT: una columna per al mòbil: rival a dalt, plaça al mig, la teva colla i la mà a baix.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#17161b);--panel:light-dark(#fbfaf7,#222128);--ink:light-dark(#18171c,#efedf3);--mut:light-dark(#6b6873,#a19eab);--line:light-dark(#d9d4ca,#34323c);--faixa:#141318;--or:#d8a92b;--c:#9b6fb5;--rc:#c8202f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:30px}h3{font-size:22px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--c);border-color:var(--c);color:#fff}
+button.dark{background:var(--faixa);border-color:var(--faixa);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.top{background:var(--c);color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--faixa)}
+.top .row{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.top small{opacity:.85}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.nav button{flex:1 1 120px}
+.hide{display:none!important}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.collas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.colla{display:flex;gap:12px;text-align:left;align-items:flex-start;height:auto;padding:12px;min-height:72px}
+.colla .sw{width:30px;height:40px;border-radius:6px;flex:none;position:relative;overflow:hidden}
+.colla .sw::after{content:"";position:absolute;left:0;right:0;top:55%;height:7px;background:var(--faixa)}
+.colla b{display:block}.colla span{font-weight:400;font-size:14px;color:var(--mut)}
+.colla.sel{outline:3px solid var(--c)}
+
+/* Cartes */
+.card{--w:120px;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)/11);border-radius:.7em;background:var(--panel);border:.18em solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:.45em;gap:.2em;flex:none;cursor:pointer;color:var(--ink);text-align:left;user-select:none}
+.card .nm{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.55em;line-height:1;display:flex;justify-content:space-between;gap:.2em;align-items:flex-start}
+.card .lv{font-size:.62em;background:var(--faixa);color:#fff;border-radius:.4em;padding:.15em .35em;font-family:Inter;font-weight:700;white-space:nowrap}
+.card .ty{display:flex;gap:.2em;flex-wrap:wrap;font-size:.62em;font-weight:700}
+.card .ty i{font-style:normal;background:color-mix(in srgb,var(--cc) 22%,transparent);border-radius:1em;padding:0 .45em}
+.card .art{flex:1;display:flex;align-items:flex-end;justify-content:center;border-radius:.4em;background:color-mix(in srgb,var(--cc) 9%,transparent);min-height:0}
+.card .art svg{width:100%;height:100%}
+.card .ft{display:flex;justify-content:space-between;align-items:center;font-size:.72em;font-weight:700;gap:.3em}
+.card .req{display:flex;gap:.15em;align-items:center;flex-wrap:wrap}
+.req .d{width:.85em;height:.85em;border-radius:50%;background:var(--cc);display:inline-block}
+.req .s{font-size:.85em;background:var(--faixa);color:#fff;border-radius:.3em;padding:0 .25em}
+.card .tx{font-size:.68em;line-height:1.25}
+.card .kd{font-size:.62em;font-weight:700;text-transform:none;color:var(--mut)}
+.card.r-R{border-color:#9ba3ad;background:linear-gradient(160deg,var(--panel) 60%,color-mix(in srgb,#9ba3ad 30%,var(--panel)))}
+.card.r-D{border-color:var(--or);box-shadow:0 0 .6em color-mix(in srgb,var(--or) 60%,transparent)}
+.card.r-D::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,225,120,.55) 45%,transparent 60%);background-size:250% 100%;animation:sh 2.6s linear infinite;pointer-events:none}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+.card.r-H{background:#efe1c2;color:#3a2a14;border-color:#8a6a35}
+.card.r-H .art{background:#e2cc9e}
+.card.r-G{background:linear-gradient(170deg,var(--cc),#141318);color:#fff;border-color:#fff}
+.card.r-G .art{background:transparent}
+.card.r-G .ty i{background:rgba(255,255,255,.2)}
+.rb{position:absolute;top:.25em;right:.25em;font-size:.55em;font-weight:800;background:var(--or);color:#141318;border-radius:.5em;padding:0 .4em;z-index:2}
+.card.miss{filter:grayscale(1);opacity:.35}
+.card .cnt{position:absolute;bottom:.3em;right:.3em;background:var(--faixa);color:#fff;border-radius:1em;font-size:.65em;padding:0 .45em;font-weight:800}
+.back{background:repeating-linear-gradient(45deg,var(--c) 0 .6em,color-mix(in srgb,var(--c) 80%,#000) .6em 1.2em);border-color:var(--faixa);align-items:center;justify-content:center}
+.back b{background:var(--faixa);color:#fff;padding:.3em .6em;border-radius:.4em;font-family:"Barlow Condensed";font-size:1.4em}
+
+/* Partida */
+#joc{max-width:760px;margin:0 auto;padding:8px 10px 120px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;position:relative}
+.side.rv{border-top:6px solid var(--rc)}
+.side.me{border-top:6px solid var(--c)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd>div:first-child{flex:1}
+.pts{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;font-size:28px}
+.ints{display:flex;gap:4px;align-items:center;font-size:12px}
+.ints i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.ints i.on{background:var(--ink)}
+.ints i.p{border-radius:3px}
+.zone{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.bench{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:1}
+.slot{border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:6px;flex:none}
+.inplay{position:relative;flex:none}
+.att{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;max-width:150px}
+.att span{font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--faixa);color:#fff}
+.att span.p{background:var(--cc,var(--c))}
+.nerv{position:absolute;top:-6px;left:-6px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:0 7px;font-size:13px;z-index:3}
+.stat{font-size:13px;margin-top:4px;font-weight:600}
+.stat.ok{color:light-dark(#11793e,#57d38c)}
+.mid{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px;font-size:14px;flex-wrap:wrap}
+.plc{background:var(--faixa);color:#fff;border-radius:20px;padding:4px 12px;font-weight:600;cursor:pointer}
+.log{font-size:13px;color:var(--mut);min-height:20px;margin:4px 2px}
+.hand{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scroll-snap-type:x proximity}
+.hand .card{scroll-snap-align:start}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:20}
+.bar button{flex:1;max-width:240px}
+.scores{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.scores span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:1px 6px}
+.scores span.x{text-decoration:line-through;opacity:.6}
+
+/* Fulls i modals */
+.ov{position:fixed;inset:0;background:rgba(10,10,14,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet .acts{display:grid;gap:8px;margin-top:12px}
+.sheet .big{display:flex;gap:14px;align-items:flex-start}
+.ctr{align-items:center}
+.ctr .sheet{border-radius:20px;margin:16px;text-align:center}
+.coin{width:120px;height:120px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 35% 30%,#ffe9a6,var(--or) 55%,#9a7414);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:800;font-size:28px;color:#3d2c05}
+.coin.spin{animation:spin .25s linear infinite}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.pack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fluid{container-type:inline-size}.fluid>.card{width:100%;font-size:9.1cqw}
+@media(max-width:520px){.pack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flip{animation:fl .35s ease-out}
+@keyframes fl{from{transform:rotateY(90deg)}to{transform:none}}
+.deckrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.deckrow button{min-width:44px;padding:0}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--faixa);color:#fff;padding:10px 16px;border-radius:12px;z-index:80;font-weight:600;max-width:92vw;text-align:center}
+.rules h3{margin-top:18px}
+.rules li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="row"><div><h1 id="ttl">Castells</h1><small id="sub">Joc de cartes casteller · prototip</small></div><button id="bHome" class="dark hide">Menú</button></div></header>
+
+<main>
+<section id="vColla" class="wrap hide">
+  <h2>Tria la teva colla</h2>
+  <p class="mut">Cada colla té una habilitat pròpia i el color de la seva camisa. Reps un mazo inicial de 40 cartes gratis. Pots canviar de colla quan vulguis.</p>
+  <div id="collaList" class="collas"></div>
+</section>
+
+<section id="vMenu" class="wrap hide">
+  <div class="box" id="menuColla"></div>
+  <div class="nav">
+    <button class="pri" id="bJugar">Jugar una actuació</button>
+    <button id="bSobres">Obrir sobres <b id="nSob"></b></button>
+    <button id="bAlbum">Àlbum</button>
+    <button id="bMazo">El meu mazo</button>
+    <button id="bNormes">Normes</button>
+    <button id="bCanvi">Canviar de colla</button>
+  </div>
+  <div class="box" id="stats"></div>
+</section>
+
+<section id="vSobres" class="wrap hide">
+  <h2>Sobres</h2>
+  <p class="mut" id="sobInfo"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="pri" id="bObrir">Obrir un sobre</button><button id="bRevela" class="hide">Revela-ho tot</button></div>
+  <div id="pack" class="pack"></div>
+</section>
+
+<section id="vAlbum" class="wrap hide">
+  <h2>Àlbum</h2>
+  <p class="mut" id="albInfo"></p>
+  <div id="album" class="grid"></div>
+</section>
+
+<section id="vMazo" class="wrap hide">
+  <h2>El meu mazo</h2>
+  <p class="mut">Totes les cartes existeixen en versió Comuna, així que pots fer servir qualsevol carta sense haver-la trobat. Les Històriques només si les tens (màxim 2). Màxim 4 còpies de cada carta, excepte la Pinya.</p>
+  <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="deckTot"></b><button id="bReset">Tornar al mazo inicial</button></div>
+  <div id="deckList"></div>
+</section>
+
+<section id="vNormes" class="wrap hide rules"></section>
+
+<section id="vJoc" class="hide"><div id="joc"></div></section>
+</main>
+<div id="bar" class="bar hide"><button id="bInt" class="pri">Intentar</button><button id="bDes">Desmuntar</button><button id="bFi" class="dark">Acabar torn</button></div>
+<div id="ovl"></div>
+
+<script>
+{
+/* ---------- DADES ---------- */
+const COLLES=[
+ {id:'minyons',nom:'Minyons de Terrassa',color:'#9b6fb5',tret:'Festa',hab:'Cada cop que descarregues robes 1 carta i guanyes 1 festa: la festa anul·la el següent nervi que et posin. El Toc de castells treu 2 nervis.'},
+ {id:'vella',nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Històrica',hab:'Comences amb 1 carta Històrica a la mà. Cada Històrica que jugues dona +10 punts al teu següent castell.'},
+ {id:'joves',nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si vas per darrere en punts, el castell a plaça necessita 1 pinya menys.'},
+ {id:'verds',nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitivitat',hab:'Si un castell teu supera el millor castell del rival, +10 punts. Guanyes els empats.'},
+ {id:'sants',nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn mires les 3 primeres cartes del mazo i les ordenes com vulguis.'},
+ {id:'capgrossos',nom:'Capgrossos de Mataró',color:'#1d3f7a',tret:'Resiliència',hab:'Si un castell fa llenya o es desmunta, no perds la pinya i el següent intent necessita 1 pinya menys.'},
+ {id:'jovetgn',nom:'Colla Jove Xiquets de Tarragona',color:'#7a4fa0',tret:'Molta gent',hab:'Cada 2 torns pots unir 2 cartes de pinya en lloc d\'1.'},
+ {id:'barcelona',nom:'Castellers de Barcelona',color:'#b3202a',tret:'Tossuts',hab:'Si desmuntes, el castell es queda a plaça amb tota la pinya i, si el següent intent surt, suma +10.'},
+ {id:'gracia',nom:'Castellers de la Vila de Gràcia',color:'#5aa9e0',tret:'Simpàtics',hab:'Les places en contra no t\'afecten. Un cop per partida, el rival et deixa 1 pinya.'},
+ {id:'reus',nom:'Xiquets de Reus',color:'#d2385a',tret:'Robustos',hab:'La moneda de risc només fa llenya si el castell té 2 nervis o més.'},
+ {id:'xtgn',nom:'Xiquets de Tarragona',color:'#c0392b',tret:'Antics',hab:'Pots pujar de pis un castell el mateix torn que el poses.'},
+ {id:'moixi',nom:'Moixiganguers d\'Igualada',color:'#5a2d82',tret:'Jove promesa',hab:'A partir del 3r intent, els teus castells necessiten 1 pinya menys.'},
+ {id:'spsp',nom:'Xiquets de Sant Pere i Sant Pau',color:'#3c78b5',tret:'Tècnics, bon pilar',hab:'Els pilars necessiten 1 pinya menys i sumen +10. Les posicions tenen doble efecte.'},
+ {id:'saballuts',nom:'Castellers de Sabadell',color:'#2f5fa8',tret:'Irregulars',hab:'Quan poses un castell a plaça tires una moneda: cara, necessita 1 pinya menys; creu, res.'},
+ {id:'marrecs',nom:'Marrecs de Salt',color:'#e2b417',tret:'Lluny',hab:'El rival no et pot posar nervis, però comences amb 1 carta menys a la mà.'}
+];
+const LV={'2de6':1,'Pde5':1,'9de6':2,'4de7':2,'3de7':2,'4de7a':3,'3de7a':3,'7de7':4,'5de7':4,'7de7a':4,'5de7a':4,'9de7':5,'2de7':6,'4de8':6,'Pde6':7,'3de8':7,'7de8':8,'2de8f':8,'Pde7f':8,'5de8':9,'4de8a':9,'3de8a':9,'7de8a':9,'5de8a':9,'4de9f':10,'3de9f':10,'9de8':11,'2de9fm':12,'Pde8fm':12,'7de9f':13,'5de9f':13,'4de9fa':13,'3de9fa':13,'4de9sf':14,'2de8sf':14,'3de10fm':14,'4de10fm':15,'9de9f':15,'2de9sm':16,'Pde9fmp':16,'3de9sf':16,'Pde7sf':16,'2de10fmp':17,'4de10sm':17,'3de10sm':17};
+const BASICS=['3de7','4de7','2de6','Pde5','5de7','7de7','9de6'];
+const FAMN={'3':'Del 3','4':'Del 4','2':'Del 2','P':'Pilars','5':'Del 5','7':'Del 7','9':'Del 9'};
+const GRUP=l=>l<=2?1:l<=4?2:l<=7?3:l<=9?4:l===10?5:l<=13?6:7;
+const PINYA=l=>[0,1,1,2,2,3,4,5][GRUP(l)];
+const C={};
+for(const n in LV){
+  const m=n.match(/^(\d|P)de(\d+)(.*)$/),fam=m[1],pis=+m[2],suf=m[3],l=LV[n];
+  const ty=[];if(fam==='P')ty.push('Pilar');if('579'.includes(fam))ty.push('Compost');
+  if(suf==='a')ty.push('Amb pilar');if(suf==='f')ty.push('Folrat');if(suf==='fa')ty.push('Folrat','Amb pilar');
+  if(suf.startsWith('fm'))ty.push('Amb manilles');if(suf==='sf'||suf==='sm')ty.push('Net');if(!ty.length)ty.push('Base');
+  const sp=[];if(suf.startsWith('f'))sp.push('F');if(suf.startsWith('fm'))sp.push('M');if(suf==='fmp')sp.push('P');
+  C[n]={id:n,k:'castell',nom:n,fam,pis,suf,lv:l,gr:GRUP(l),pin:PINYA(l),sp,ty,basic:BASICS.includes(n),branch:/a|s/.test(suf)};
+}
+const X=(id,k,nom,tx,o={})=>C[id]=Object.assign({id,k,nom,tx},o);
+X('pinya','energia','Pinya','Energia bàsica. Sense límit de còpies.',{e:'pinya'});
+X('folre','energia','Folre','Energia especial per als castells amb «f».',{e:'F'});
+X('manilles','energia','Manilles','Energia especial per als castells amb «m». Només si ja hi ha folre.',{e:'M'});
+X('puntals','energia','Puntals','Energia especial per als castells amb «p».',{e:'P'});
+X('gala','energia','Pinya de gala','Compta com 2 pinyes.',{e:'gala'});
+X('enxaneta','posicio','Enxaneta valenta','Si la moneda de risc surt creu, la pots tornar a tirar un cop.');
+X('acotxador','posicio','Acotxador expert','Si el castell hauria de fer llenya, només es carrega.');
+X('baixos','posicio','Baixos sòlids','El castell ignora 1 nervi.');
+X('segons','posicio','Segons de ferro','El castell necessita 1 pinya menys (mínim 1).');
+X('vents','posicio','Vents i crosses','Les cartes de Vent, Pluja i Calor no afecten aquest castell.');
+X('canvi','cap','Canvi de castell','Cap de colla. Canvies el castell de plaça per un d\'assajat sense perdre pinya.');
+X('assaig','cap','Assaig de dijous','Cap de colla. Robes 3 cartes.');
+X('crida','cap','Crida a la pinya','Cap de colla. Busques 2 Pinyes al mazo i les poses a la mà.');
+X('faixa','material','Faixa ben cordada','Aquest torn el teu castell a plaça no pot fer llenya.');
+X('aigua','material','Aigua','Robes 1 carta.');
+X('toc','material','Toc de castells','Les gralles treuen 1 nervi del teu castell a plaça.');
+X('vent','temps','Vent','Posa 1 nervi al castell rival a plaça si és de tipus Pilar (els folrats no ho pateixen).',{weak:'Pilar'});
+X('pluja','temps','Pluja','Posa 1 nervi al castell rival a plaça si és de tipus Net.',{weak:'Net'});
+X('calor','temps','Calor','Posa 1 nervi al castell rival a plaça si és de tipus Compost.',{weak:'Compost'});
+X('emprenyat','cap','Casteller Emprenyat','Històrica. Cap de colla: si el teu últim castell ha fet llenya, el següent necessita 1 pinya menys.',{hist:1});
+X('opositor','posicio','L\'Opositor','Històrica. Al teu últim intent de castell, el pots carregar encara que li faltin 2 pinyes.',{hist:1});
+X('desafiant','posicio','El Desafiant','Històrica. Si descarregues aquest castell tenint nervis o una plaça en contra, el rival rep 2 nervis en lloc d\'1.',{hist:1});
+const PLACES=[
+ {id:'estreta',nom:'Plaça estreta',tx:'Màxim 4 pinyes per castell. Els castells Compost necessiten 1 pinya més.'},
+ {id:'plena',nom:'Plaça plena',tx:'+10 punts per cada castell descarregat.'},
+ {id:'pendent',nom:'Plaça amb pendent',tx:'Les torres (Del 2) necessiten 1 pinya més.'},
+ {id:'ventosa',nom:'Plaça amb vent',tx:'Els castells de tipus Pilar necessiten 1 pinya més, excepte els folrats.'}
+];
+const KN={castell:'Castell',energia:'Pinya',posicio:'Posició',cap:'Cap de colla',material:'Material',temps:'Temps'};
+const HIST=Object.values(C).filter(c=>c.hist).map(c=>c.id);
+const STARTER={'3de7':2,'3de8':2,'3de9f':1,'4de7':2,'4de8':1,'4de9f':1,'2de6':1,'2de7':1,'Pde5':2,'Pde6':1,'5de7':1,'pinya':15,'folre':2,'baixos':1,'segons':1,'enxaneta':1,'assaig':1,'crida':1,'aigua':1,'toc':1,'vent':1};
+const RN={C:'Comuna',R:'Rara',D:'Daurada',H:'Històrica',G:'Gamma extra'};
+const MAXT=14;
+
+/* ---------- ESTAT DESAT ---------- */
+const KEY='castells-joc-v1';
+let S={};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+  S.col=S.col||{};S.sob=S.sob??3;S.deck=S.deck||{...STARTER};S.st=S.st||{w:0,l:0,t:0};S.hd=S.hd||[];
+  if(S.day!==today()){if(S.day)S.sob++;S.day=today()}save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const colla=id=>COLLES.find(c=>c.id===id);
+const best=id=>{const o=S.col[id]||{};for(const r of['G','D','H','R','C'])if(o[r])return r;return C[id].hist?'H':'C'};
+
+/* ---------- DIBUIX ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+function persona(x,y,w,h,col){return `<rect x="${x-w/2}" y="${y-h*.72}" width="${w}" height="${h*.72}" rx="${w*.25}" fill="${col}"/><rect x="${x-w/2}" y="${y-h*.32}" width="${w}" height="${h*.12}" fill="#141318"/><circle cx="${x}" cy="${y-h*.86}" r="${Math.min(w*.32,h*.16)}" fill="#e7c3a1"/>`}
+function castellSVG(c,col){
+  const W=100,H=110,fl=[];const w=c.fam==='P'?1:c.fam==='2'?2:+c.fam;
+  if(w===1)for(let i=0;i<c.pis;i++)fl.push(1);
+  else if(w===2){for(let i=0;i<c.pis-2;i++)fl.push(2);fl.push(1,1)}
+  else{for(let i=0;i<c.pis-3;i++)fl.push(w);fl.push(2,1,1)}
+  const base=14,fh=(H-base-4)/fl.length,pw=Math.min(11,78/(w*1.25)),g=pw*1.25;let s='';
+  s+=`<path d="M4 ${H} L14 ${H-base} L86 ${H-base} L96 ${H}Z" fill="${col}" opacity=".35"/>`;
+  const bands=[];if(c.sp.includes('F'))bands.push(1);if(c.sp.includes('M'))bands.push(2);if(c.sp.includes('P'))bands.push(3);
+  bands.forEach(b=>{const y=H-base-fh*(b+1);s+=`<rect x="${50-(w*g)/2-8+b*3}" y="${y+fh*.1}" width="${w*g+16-b*6}" height="${fh*.95}" rx="3" fill="${col}" opacity=".28"/>`});
+  fl.forEach((n,i)=>{const y=H-base-fh*i;for(let j=0;j<n;j++){const x=50+(j-(n-1)/2)*g;s+=persona(x,y,pw,fh,col)}});
+  if(c.suf.includes('a')){const t=fl.filter(n=>n>2).length;for(let i=0;i<t;i++){const y=H-base-fh*i;s+=persona(50,y-fh*.05,pw*.55,fh*.85,'#141318')}}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet">${s}</svg>`;
+}
+function iconSVG(c,col){
+  let s='';const P=(x,y,w,h,k)=>persona(x,y,w,h,k||col);
+  switch(c.id){
+   case'pinya':case'gala':for(let r=0;r<3;r++)for(let j=0;j<6-r;j++)s+=P(18+j*13+r*6.5,98-r*18,9,26);if(c.id==='gala')s+=`<circle cx="80" cy="22" r="10" fill="#d8a92b"/>`;break;
+   case'folre':case'manilles':case'puntals':{const lv=c.id==='folre'?1:c.id==='manilles'?2:3;for(let r=0;r<lv+1;r++)for(let j=0;j<5-r;j++)s+=P(24+j*13+r*6.5,100-r*22,10,30);s+=`<text x="50" y="16" font-size="18" text-anchor="middle" font-weight="800" fill="currentColor">${c.id==='folre'?'F':c.id==='manilles'?'M':'P'}</text>`;break}
+   case'vent':for(let i=0;i<4;i++)s+=`<path d="M10 ${30+i*18} q30 -12 60 0 t25 -4" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;break;
+   case'pluja':for(let i=0;i<12;i++)s+=`<path d="M${12+(i%4)*24} ${18+Math.floor(i/4)*30} l-6 14" stroke="#3c78b5" stroke-width="4" stroke-linecap="round"/>`;break;
+   case'calor':s+=`<circle cx="50" cy="55" r="22" fill="#e0a21b"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<line x1="${50+Math.cos(a)*30}" y1="${55+Math.sin(a)*30}" x2="${50+Math.cos(a)*42}" y2="${55+Math.sin(a)*42}" stroke="#e0a21b" stroke-width="5" stroke-linecap="round"/>`}break;
+   case'aigua':s+=`<path d="M50 15 C30 45 28 60 28 70 a22 22 0 0 0 44 0 C72 60 70 45 50 15Z" fill="#3c9ad6"/>`;break;
+   case'faixa':s+=`<rect x="8" y="45" width="84" height="22" rx="4" fill="#141318"/><path d="M70 67 l10 30 l-14 -6z" fill="#141318"/>`;break;
+   case'toc':s+=`<path d="M30 20 l10 0 l6 60 l-22 0z" fill="#8a5a2b"/><circle cx="70" cy="70" r="20" fill="none" stroke="currentColor" stroke-width="5"/><line x1="55" y1="30" x2="72" y2="55" stroke="currentColor" stroke-width="4"/>`;break;
+   default:{const hi={enxaneta:4,acotxador:3,baixos:0,segons:1,vents:0,opositor:2,desafiant:1}[c.id];
+     if(hi!==undefined){for(let i=0;i<5;i++){const n=i<3?3:1;for(let j=0;j<n;j++)s+=P(50+(j-(n-1)/2)*16,104-i*20,11,20,i===hi?col:'#9a97a3')}if(c.id==='vents')s+=P(18,104,11,20,col)+P(82,104,11,20,col)}
+     else{s+=P(50,100,26,80);s+=`<line x1="62" y1="40" x2="80" y2="14" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`}}
+  }
+  return `<svg viewBox="0 0 100 110">${s}</svg>`;
+}
+function cardHTML(id,o={}){
+  const c=C[id],r=o.r||(o.mine?best(id):(c.hist?'H':'C')),col=o.col||S.c||'#9b6fb5';
+  const cls=`card r-${r} ${o.miss?'miss':''} ${o.cls||''}`,st=`--cc:${col};${o.w?`--w:${o.w}px`:''}`;
+  const rb=r!=='C'&&!o.norb?`<span class="rb">${RN[r]}</span>`:'';
+  const att=o.uid?` data-uid="${o.uid}"`:` data-id="${id}"`;
+  if(c.k==='castell'){
+    const dots=Array.from({length:c.pin},()=>'<i class="d"></i>').join('')+c.sp.map(x=>`<i class="s">${x}</i>`).join('');
+    return `<div class="${cls}" style="${st}"${att}>${rb}<div class="nm">${c.nom}<span class="lv">N${c.lv}</span></div><div class="ty">${c.ty.map(t=>`<i>${t}</i>`).join('')}</div><div class="art">${castellSVG(c,col)}</div><div class="ft"><span class="req">${dots}</span><span>${c.lv*10}/${c.lv*6}</span></div>${o.cnt?`<span class="cnt">×${o.cnt}</span>`:''}</div>`;
+  }
+  return `<div class="${cls}" style="${st}"${att}>${rb}<div class="kd">${c.hist?'Històrica · ':''}${KN[c.k]}</div><div class="nm" style="font-size:1.25em">${c.nom}</div><div class="art" style="max-height:42%">${iconSVG(c,col)}</div><div class="tx">${c.tx}</div>${o.cnt?`<span class="cnt">×${o.cnt}</span>`:''}</div>`;
+}
+const toast=(t,ms=1800)=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function sheet(html,cls=''){$('#ovl').innerHTML=`<div class="ov ${cls}"><div class="sheet">${html}</div></div>`;const ov=$('#ovl .ov');ov.addEventListener('click',e=>{if(e.target===ov&&!cls)closeSheet()});return ov}
+const closeSheet=()=>{$('#ovl').innerHTML=''};
+
+/* ---------- VISTES ---------- */
+const VIEWS=['vColla','vMenu','vSobres','vAlbum','vMazo','vNormes','vJoc'];
+function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#bHome').classList.toggle('hide',v==='vMenu'||(v==='vColla'&&!S.colla));$('#bar').classList.toggle('hide',v!=='vJoc');window.scrollTo(0,0)}
+function applyColor(){const k=colla(S.colla);S.c=k?k.color:'#9b6fb5';document.documentElement.style.setProperty('--c',S.c);$('#sub').textContent=k?k.nom:'Joc de cartes casteller · prototip'}
+function renderColles(){$('#collaList').innerHTML=COLLES.map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}"><i class="sw" style="background:${k.color}"></i><div><b>${k.nom}</b><span><b style="display:inline">${k.tret}.</b> ${k.hab}</span></div></button>`).join('')}
+$('#collaList').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.colla=b.dataset.c;save();applyColor();menu()});
+function menu(){
+  const k=colla(S.colla);show('vMenu');
+  $('#menuColla').innerHTML=`<div style="display:flex;gap:12px;align-items:center">${cardHTML('3de8',{col:k.color,w:92,norb:1,r:'C'})}<div><h3>${k.nom}</h3><p style="margin:6px 0"><b>${k.tret}:</b> ${k.hab}</p></div></div>`;
+  $('#nSob').textContent=S.sob?`(${S.sob})`:'';
+  const own=Object.keys(S.col).length,tot=Object.keys(C).length;
+  $('#stats').innerHTML=`<b>Actuacions:</b> ${S.st.w} guanyades · ${S.st.l} perdudes · ${S.st.t} empats<br><b>Col·lecció:</b> ${own} de ${tot} cartes<br><span class="mut">Cada dia tens 1 sobre gratis, i cada actuació guanyada en dona 1 més.</span>`;
+}
+$('#bHome').onclick=()=>{if(G&&!G.over&&!$('#vJoc').classList.contains('hide')){sheet(`<h3>Vols abandonar l'actuació?</h3><div class="acts"><button class="pri" id="yAb">Sí, tornar al menú</button><button id="nAb">Continuar jugant</button></div>`);$('#yAb').onclick=()=>{G=null;closeSheet();menu()};$('#nAb').onclick=closeSheet;return}menu()};
+$('#bCanvi').onclick=()=>{renderColles();show('vColla')};
+$('#bNormes').onclick=()=>{show('vNormes');renderNormes()};
+$('#bAlbum').onclick=()=>{show('vAlbum');renderAlbum()};
+$('#bMazo').onclick=()=>{show('vMazo');renderDeck()};
+$('#bSobres').onclick=()=>{show('vSobres');$('#pack').innerHTML='';$('#bRevela').classList.add('hide');sobInfo()};
+$('#bJugar').onclick=()=>startGame();
+
+/* ---------- SOBRES ---------- */
+function sobInfo(){$('#sobInfo').textContent=S.sob?`Tens ${S.sob} sobre${S.sob>1?'s':''} per obrir. Cada sobre porta 10 cartes: 7 comunes, 2 rares i 1 sorpresa.`:'No tens cap sobre. Demà en tindràs un de nou, o guanya una actuació.';$('#bObrir').disabled=!S.sob}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const NONH=Object.values(C).filter(c=>!c.hist).map(c=>c.id);
+function rollPack(){
+  const p=[];for(let i=0;i<7;i++)p.push([pick(NONH),'C']);for(let i=0;i<2;i++)p.push([pick(NONH),'R']);
+  const x=Math.random();
+  if(x<1/60)p.push([pick(Object.values(C).filter(c=>c.k==='castell'&&c.lv>=14).map(c=>c.id)),'G']);
+  else if(x<1/60+1/25)p.push([pick(HIST),'H']);
+  else if(x<1/60+1/25+1/10)p.push([pick(NONH),'D']);
+  else p.push([pick(NONH),'C']);
+  return p;
+}
+let packQ=[];
+$('#bObrir').onclick=()=>{
+  if(!S.sob)return;S.sob--;const p=rollPack();
+  p.forEach(([id,r])=>{S.col[id]=S.col[id]||{};S.col[id][r]=(S.col[id][r]||0)+1});save();sobInfo();
+  packQ=p;$('#pack').innerHTML=p.map((_,i)=>`<div class="fluid"><div class="card back" data-i="${i}"><b>Obre</b></div></div>`).join('');$('#bRevela').classList.remove('hide');
+};
+function reveal(i){const el=$(`#pack [data-i="${i}"]`);if(!el||!el.classList.contains('back'))return;const [id,r]=packQ[i];const t=document.createElement('div');t.innerHTML=cardHTML(id,{r});const n=t.firstElementChild;n.classList.add('flip');n.dataset.i=i;el.replaceWith(n);if(r==='D'||r==='G'||r==='H')toast(`${RN[r]}! ${C[id].nom}`)}
+$('#pack').addEventListener('click',e=>{const b=e.target.closest('.back');if(b)reveal(+b.dataset.i);else{const c=e.target.closest('.card');if(c)cardInfo(C[c.dataset.id]?c.dataset.id:packQ[c.dataset.i][0])}});
+$('#bRevela').onclick=async()=>{for(let i=0;i<packQ.length;i++){reveal(i);await sleep(120)}};
+
+/* ---------- ÀLBUM ---------- */
+function renderAlbum(){
+  const ids=Object.keys(C).sort((a,b)=>(C[a].k==='castell')-(C[b].k==='castell')||0);
+  const cs=Object.values(C).filter(c=>c.k==='castell').sort((a,b)=>a.lv-b.lv).map(c=>c.id),ot=Object.keys(C).filter(i=>C[i].k!=='castell');
+  const all=[...cs,...ot];let own=0;
+  $('#album').innerHTML=all.map(id=>{const o=S.col[id];if(o)own++;const n=o?Object.values(o).reduce((a,b)=>a+b,0):0;return `<div class="fluid">${cardHTML(id,{mine:1,miss:!o,cnt:n})}</div>`}).join('');
+  $('#albInfo').textContent=`Tens ${own} de ${all.length} cartes. Les que et falten surten en gris. Toca una carta per veure-la en gran i les versions que tens.`;
+}
+$('#album').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)cardInfo(c.dataset.id)});
+function cardInfo(id){
+  const c=C[id],o=S.col[id]||{};
+  const vers=Object.keys(RN).filter(r=>o[r]).map(r=>`${RN[r]} ×${o[r]}`).join(' · ')||'Encara no la tens (però la Comuna la pots fer servir al mazo).';
+  let info='';
+  if(c.k==='castell'){const from=Object.values(C).filter(x=>x.k==='castell'&&canEvo(x,c)).map(x=>x.nom);
+    info=`<p><b>${FAMN[c.fam]}</b> · Nivell ${c.lv} (grup ${c.gr})<br>Pinya: ${c.pin}${c.sp.length?' + '+c.sp.map(x=>({F:'Folre',M:'Manilles',P:'Puntals'})[x]).join(' + '):''}<br>Descarregat ${c.lv*10} · Carregat ${c.lv*6}<br>${c.basic?'Castell bàsic: es pot posar directament.':'Puja de: '+from.join(', ')}${c.gr>=5?'<br>Risc: moneda en descarregar.':''}</p>`}
+  const vs=Object.keys(RN).filter(r=>o[r]).map(r=>cardHTML(id,{r,w:96})).join('');
+  sheet(`<div class="big">${cardHTML(id,{mine:1,w:150})}<div>${info}<p class="mut">${vers}</p></div></div>${vs?`<div class="hand">${vs}</div>`:''}<div class="acts"><button id="xC">Tancar</button></div>`);$('#xC').onclick=closeSheet;
+}
+
+/* ---------- MAZO ---------- */
+const deckN=d=>Object.values(d).reduce((a,b)=>a+b,0);
+function renderDeck(){
+  const d=S.deck,n=deckN(d),h=HIST.reduce((a,i)=>a+(d[i]||0),0);
+  $('#deckTot').textContent=`${n} de 40 cartes${n!==40?' (cal que en siguin 40 per jugar)':''} · ${h}/2 Històriques`;
+  const cs=Object.values(C).filter(c=>c.k==='castell').sort((a,b)=>a.fam.localeCompare(b.fam)||a.lv-b.lv).map(c=>c.id);
+  const ids=[...Object.keys(C).filter(i=>C[i].k!=='castell'),...cs];
+  $('#deckList').innerHTML=ids.map(id=>{const c=C[id],q=d[id]||0,ok=!c.hist||(S.col[id]&&Object.keys(S.col[id]).length);
+    const lab=c.k==='castell'?`${c.nom} <span class="mut">· ${FAMN[c.fam]} · N${c.lv}${c.basic?' · bàsic':''}</span>`:`${c.nom} <span class="mut">· ${c.hist?'Històrica · ':''}${KN[c.k]}</span>`;
+    return `<div class="deckrow"><div>${lab}${ok?'':' <span class="mut">(no la tens)</span>'}</div><button data-m="${id}" ${q?'':'disabled'}>−</button><b style="min-width:26px;text-align:center">${q}</b><button data-p="${id}" ${ok?'':'disabled'}>+</button></div>`}).join('');
+}
+$('#deckList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=S.deck;
+  if(b.dataset.m){const i=b.dataset.m;d[i]--;if(!d[i])delete d[i]}
+  if(b.dataset.p){const i=b.dataset.p,c=C[i],q=d[i]||0,h=HIST.reduce((a,x)=>a+(d[x]||0),0);
+    if(deckN(d)>=40)return toast('El mazo ja té 40 cartes: treu-ne una primer.');
+    if(i!=='pinya'&&q>=4)return toast('Màxim 4 còpies de cada carta.');
+    if(c.hist&&h>=2)return toast('Màxim 2 Històriques per mazo.');
+    if(c.hist&&q>=1)return toast('Només 1 còpia de cada Històrica.');
+    d[i]=q+1}
+  save();renderDeck()});
+$('#bReset').onclick=()=>{S.deck={...STARTER};save();renderDeck()};
+
+/* ---------- MOTOR DE JOC ---------- */
+function canEvo(f,t){return f.k==='castell'&&t.k==='castell'&&f.fam===t.fam&&f.id!==t.id&&!t.basic&&t.lv>=f.lv&&(f.pis===t.pis-1||(f.pis===t.pis&&t.branch))}
+let G=null,UID=1;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=id=>({u:UID++,id});
+function newPlayer(cid,deck,cpu){
+  const d=[];for(const id in deck)for(let i=0;i<deck[id];i++)d.push(mk(id));
+  return {cid,cpu,deck:shuffle(d),hand:[],vest:[],pl:null,bench:[],ci:5,pi:1,sc:[],energy:0,cap:false,minus:0,lastLl:false,festa:0,grac:false,hb:0,turns:0,evoTurn:{}};
+}
+function inplay(card){return {...card,att:[],pos:[],nerv:0,placed:G?G.tick:0,evo:-1,sab:0,tossut:false}}
+const P=i=>G.p[i],O=i=>G.p[1-i];
+function draw(p,n=1){for(let i=0;i<n;i++){const c=p.deck.shift();if(!c)return;p.hand.push(c)}}
+function log(t){G.log.unshift(t);if(G.log.length>40)G.log.pop()}
+const pinyaOf=x=>x.att.reduce((a,c)=>a+(c.id==='pinya'?1:c.id==='gala'?2:0),0);
+const hasSp=(x,s)=>x.att.some(c=>C[c.id].e===s);
+const isPilar=x=>C[x.id].ty.includes('Pilar');
+const intentOk=(p,x)=>isPilar(x)?p.pi>0:p.ci>0;
+function total(p){const cs=p.sc.filter(s=>!s.pil).map(s=>s.pts).sort((a,b)=>b-a),ps=p.sc.filter(s=>s.pil).map(s=>s.pts);
+  const t=cs.slice(0,3).reduce((a,b)=>a+b,0)+(ps.length?Math.max(...ps):0);
+  const ok=cs.filter(x=>x>0).length>=3&&ps.some(x=>x>0);return {t:ok?t:Math.floor(t/2),full:ok,raw:t}}
+function placaAgainst(i,x){const p=P(i);if(p.cid==='gracia')return 0;const c=C[x.id],pl=G.placa.id;
+  if(pl==='estreta'&&c.ty.includes('Compost'))return 1;if(pl==='pendent'&&c.fam==='2')return 1;if(pl==='ventosa'&&c.ty.includes('Pilar')&&!c.ty.includes('Folrat'))return 1;return 0}
+function effNerv(i,x){const p=P(i);let ign=0;if(x.pos.some(c=>c.id==='baixos'))ign+=p.cid==='spsp'?2:1;if(C[x.id].ty.includes('Compost'))ign+=1;return Math.max(0,x.nerv-ign)}
+function need(i,x){
+  const p=P(i),c=C[x.id];let n=c.pin+effNerv(i,x)+placaAgainst(i,x),m=0;
+  if(x.pos.some(q=>q.id==='segons'))m+=p.cid==='spsp'?2:1;
+  if(p.cid==='joves'&&total(p).raw<total(O(i)).raw)m++;
+  if(p.cid==='moixi'&&5-p.ci>=2&&!isPilar(x))m++;
+  if(p.cid==='spsp'&&isPilar(x))m++;
+  if(x.sab)m++;m+=p.minus;
+  return Math.max(1,n-m);
+}
+function status(i,x){
+  const p=P(i),c=C[x.id],n=need(i,x),h=pinyaOf(x),miss=c.sp.filter(s=>!hasSp(x,s));
+  const last=!isPilar(x)&&p.ci===1;const opo=x.pos.some(q=>q.id==='opositor')&&last;
+  let can=null;if(intentOk(p,x)&&!miss.length){if(h>=n)can='desc';else if(h>=1&&(h>=n-1||(opo&&h>=n-2)))can='carr'}
+  return {n,h,miss,can,intent:intentOk(p,x)};
+}
+function statusText(i,x){const s=status(i,x);if(!s.intent)return isPilar(x)?'Ja has fet el pilar':'Ja no et queden intents de castell';
+  const f=[];if(s.h<s.n)f.push(`${s.n-s.h} pinya`);s.miss.forEach(m=>f.push(({F:'folre',M:'manilles',P:'puntals'})[m]));
+  return f.length?`Pinya ${s.h}/${s.n} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n} · a punt per descarregar`}
+function addNerv(i,n,why){const p=P(i),x=p.pl;if(!x)return;
+  if(p.cid==='marrecs'){log(`${short(i)}: els Marrecs són lluny, no reben nervis.`);return}
+  for(let k=0;k<n;k++){if(p.festa>0){p.festa--;log(`${short(i)}: la festa anul·la un nervi.`);continue}x.nerv++}
+  log(`${short(i)}: +${n} nervi${n>1?'s':''} al ${x.id}${why?' ('+why+')':''}.`)}
+const short=i=>i===0?'Tu':'Rival';
+function toPlaca(i,x){const p=P(i);p.pl=x;x.placed=G.tick;
+  if(p.cid==='saballuts'){const cara=Math.random()<.5;x.sab=cara?1:0;log(`${short(i)}: moneda dels Saballuts: ${cara?'cara, 1 pinya menys':'creu, res'}.`)}}
+function canPlaceBasic(p){return p.bench.length<5||!p.pl}
+function evoTargets(i,card){const p=P(i),t=C[card.id];if(t.k!=='castell'||t.basic)return[];
+  return [p.pl,...p.bench].filter(x=>x&&canEvo(C[x.id],t)&&x.evo!==G.tick&&(p.cid==='xtgn'||x.placed!==G.tick))}
+function energyMax(p){return p.cid==='jovetgn'&&p.turns%2===0?2:1}
+function energyTargets(i,card){const p=P(i),e=C[card.id].e;if(p.energy>=energyMax(p))return[];
+  return [p.pl,...p.bench].filter(x=>{if(!x)return false;const c=C[x.id];
+    if(e==='pinya'||e==='gala')return !(G.placa.id==='estreta'&&p.cid!=='gracia'&&pinyaOf(x)+(e==='gala'?2:1)>4);
+    if(!c.sp.includes(e)||hasSp(x,e))return false;if(e==='M'&&!hasSp(x,'F'))return false;return true})}
+function posTargets(i,card){const p=P(i);return [p.pl,...p.bench].filter(x=>x&&!x.pos.some(q=>q.id===card.id))}
+function removeHand(p,card){p.hand=p.hand.filter(c=>c.u!==card.u)}
+/* accions; retornen text o null si no es pot */
+function actPlace(i,card){const p=P(i);removeHand(p,card);const x=inplay(card);if(!p.pl){toPlaca(i,x);log(`${short(i)}: ${card.id} a plaça.`)}else{p.bench.push(x);log(`${short(i)}: ${card.id} als assajats.`)}}
+function actEvo(i,card,x){const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
+function actEnergy(i,card,x){const p=P(i);removeHand(p,card);x.att.push(card);p.energy++;log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`)}
+function actPos(i,card,x){const p=P(i);removeHand(p,card);x.pos.push(card);log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`);if(C[card.id].hist)histPlayed(i)}
+function histPlayed(i){const p=P(i);if(p.cid==='vella'){p.hb+=10;log(`${short(i)}: la Vella suma +10 al proper castell per la Històrica.`)}}
+function canPlay(i,card){const p=P(i),c=C[card.id];
+  if(c.k==='cap'){if(p.cap)return false;if(card.id==='canvi')return !!p.pl&&p.bench.length>0;if(card.id==='crida')return p.deck.some(d=>d.id==='pinya');if(card.id==='emprenyat')return p.lastLl;return true}
+  if(c.k==='material'){if(card.id==='toc')return !!(p.pl&&p.pl.nerv);if(card.id==='faixa')return !!p.pl;return true}
+  if(c.k==='temps'){const x=O(i).pl;if(!x)return false;const xc=C[x.id];if(x.pos.some(q=>q.id==='vents'))return false;if(c.weak==='Pilar'&&xc.ty.includes('Folrat'))return false;return xc.ty.includes(c.weak)}
+  return false}
+function actPlay(i,card,tgt){const p=P(i),c=C[card.id];removeHand(p,card);p.vest.push(card);
+  if(c.k==='cap')p.cap=true;
+  switch(card.id){
+   case'assaig':draw(p,3);log(`${short(i)}: Assaig de dijous, roba 3 cartes.`);break;
+   case'crida':{let n=0;p.deck=p.deck.filter(d=>{if(d.id==='pinya'&&n<2){n++;p.hand.push(d);return false}return true});shuffle(p.deck);log(`${short(i)}: Crida a la pinya, ${n} pinyes a la mà.`);break}
+   case'canvi':{const b=tgt||p.bench[0];p.bench=p.bench.filter(x=>x!==b);p.bench.push(p.pl);p.pl=null;toPlaca(i,b);log(`${short(i)}: Canvi de castell, ${b.id} a plaça.`);break}
+   case'emprenyat':p.minus++;p.lastLl=false;histPlayed(i);log(`${short(i)}: Casteller Emprenyat! El següent castell necessita 1 pinya menys.`);break;
+   case'aigua':draw(p,1);log(`${short(i)}: Aigua, roba 1 carta.`);break;
+   case'toc':{const n=p.cid==='minyons'?2:1;p.pl.nerv=Math.max(0,p.pl.nerv-n);log(`${short(i)}: Toc de castells, −${n} nervi.`);break}
+   case'faixa':G.faixa=i;log(`${short(i)}: Faixa ben cordada, aquest torn no hi haurà llenya.`);break;
+   default:if(c.k==='temps')addNerv(1-i,1,c.nom);
+  }}
+async function coin(i,label){const cara=Math.random()<.5;if(!G.fast&&i===0||!G.fast&&i===1){await showCoin(label,cara)}return cara}
+async function showCoin(label,cara){sheet(`<h3>${esc(label)}</h3><div class="coin spin" id="cn">?</div><p id="cnr" class="mut">&nbsp;</p>`,'ctr');await sleep(900);const e=$('#cn');if(e){e.classList.remove('spin');e.textContent=cara?'CARA':'CREU';$('#cnr').textContent=cara?'Surt bé!':'Ui...'}await sleep(900);closeSheet()}
+async function attempt(i){
+  const p=P(i),x=p.pl,c=C[x.id],s=status(i,x);if(!s.can)return;
+  const pil=isPilar(x);if(pil)p.pi--;else p.ci--;
+  let res=s.can;const en=effNerv(i,x);
+  if(res==='desc'&&c.gr>=5){
+    let cara=await coin(i,`${short(i)===`Tu`?'El teu':'El rival fa el'} ${x.id}: moneda de risc`);
+    if(!cara&&x.pos.some(q=>q.id==='enxaneta')){for(let k=0;k<(p.cid==='spsp'?2:1)&&!cara;k++){log(`${short(i)}: l'enxaneta valenta torna a tirar.`);cara=await coin(i,'Enxaneta valenta: es torna a tirar')}}
+    if(!cara){res=en>=(p.cid==='reus'?2:1)?'llenya':'carr';
+      if(res==='llenya'&&(G.faixa===i||x.pos.some(q=>q.id==='acotxador'))){res='carr';log(`${short(i)}: ${G.faixa===i?'la faixa':'l\'acotxador'} salva el castell.`)}}
+  }
+  let pts=0;
+  if(res==='llenya'){p.sc.push({id:x.id,pts:0,pil,r:'llenya'});p.lastLl=true;log(`${short(i)}: ${x.id} fa LLENYA!`);
+    if(p.cid==='capgrossos'){x.att.forEach(a=>p.hand.push(a));p.minus++;log(`${short(i)}: els Capgrossos recuperen la pinya.`)}else p.vest.push(...x.att);
+    p.vest.push(...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts:0};return}
+  pts=res==='desc'?c.lv*10:c.lv*6;const bon=[];
+  if(p.cid==='spsp'&&pil){pts+=10;bon.push('pilar SPSP')}
+  if(x.tossut){pts+=10;bon.push('tossuts')}
+  if(res==='desc'&&G.placa.id==='plena'){pts+=10;bon.push('plaça plena')}
+  if(p.hb){pts+=p.hb;bon.push('Històrica');p.hb=0}
+  if(p.cid==='verds'&&!pil){const rb=Math.max(0,...O(i).sc.filter(s=>!s.pil).map(s=>s.pts));if(pts>rb&&O(i).sc.some(s=>!s.pil&&s.pts>0)){pts+=10;bon.push('competitivitat')}}
+  p.sc.push({id:x.id,pts,pil,r:res});p.lastLl=false;p.minus=0;
+  log(`${short(i)}: ${x.id} ${res==='desc'?'DESCARREGAT':'carregat'}, ${pts} punts${bon.length?' ('+bon.join(', ')+')':''}.`);
+  if(res==='desc'){const dz=x.pos.some(q=>q.id==='desafiant')&&(en>0||placaAgainst(i,x));addNerv(1-i,dz?2:1,dz?'El Desafiant':'pressió');
+    if(p.cid==='minyons'){draw(p,1);p.festa++;log(`${short(i)}: festa! Roba 1 carta.`)}}
+  p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts};
+}
+function desmuntar(i){const p=P(i),x=p.pl;if(!x||!intentOk(p,x))return;if(isPilar(x))p.pi--;else p.ci--;
+  p.sc.push({id:x.id,pts:0,pil:isPilar(x),r:'desmuntat'});x.nerv=0;x.sab=0;
+  if(p.cid==='barcelona'){x.tossut=true;log(`${short(i)}: desmunta el ${x.id}, però els tossuts el tornaran a provar.`);return}
+  if(p.cid==='capgrossos'){p.minus++;log(`${short(i)}: desmunta el ${x.id} sense perdre pinya.`)}
+  else{const lose=Math.ceil(x.att.length/2);p.vest.push(...x.att.splice(x.att.length-lose,lose));log(`${short(i)}: desmunta el ${x.id} i perd ${lose} carta${lose!==1?'es':''} de pinya.`)}
+  p.pl=null;if(p.bench.length<5)p.bench.push(x);else p.vest.push(x)}
+function retirar(i){const p=P(i),x=p.pl;p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;log(`${short(i)}: retira el ${x.id}.`)}
+const done=p=>p.ci===0&&p.pi===0||p.turns>=MAXT;
+
+/* ---------- IA DEL RIVAL ---------- */
+function cpuDeck(){const d={...STARTER};return d}
+async function cpuTurn(i){
+  const p=P(i),o=O(i),step=async()=>{if(!G.fast){renderGame();await sleep(450)}};
+  // treure castell sense intents
+  if(p.pl&&!intentOk(p,p.pl)){retirar(i);await step()}
+  // portar a plaça
+  if(!p.pl){const b=p.bench.filter(x=>intentOk(p,x)).sort((a,b)=>score(b)-score(a))[0];
+    if(b){p.bench=p.bench.filter(x=>x!==b);toPlaca(i,b);log(`Rival: ${b.id} a plaça.`);await step()}}
+  function score(x){const s=status(i,x);return C[x.id].lv*10-(s.n-s.h)*12-s.miss.length*15}
+  // bàsics
+  for(const c of [...p.hand])if(C[c.id].k==='castell'&&C[c.id].basic&&canPlaceBasic(p)){const pil=C[c.id].ty.includes('Pilar');if(pil&&p.pi===0)continue;if(!pil&&p.ci===0)continue;actPlace(i,c);await step()}
+  // pujar de pis (si queden torns)
+  const left=MAXT-p.turns;
+  for(const c of [...p.hand]){const t=evoTargets(i,c);if(!t.length)continue;const tc=C[c.id];
+    const x=t.sort((a,b)=>(b===p.pl)-(a===p.pl))[0];const s=status(i,x);const extra=tc.pin-C[x.id].pin+tc.sp.length-C[x.id].sp.length;
+    const remaining=(s.n-s.h)+s.miss.length+extra;if(remaining<=Math.max(1,left-1)&&(tc.gr<5||left>3)){actEvo(i,c,x);await step()}}
+  // cap de colla
+  const caps=p.hand.filter(c=>C[c.id].k==='cap'&&canPlay(i,c));
+  const cp=caps.find(c=>c.id==='emprenyat')||caps.find(c=>c.id==='crida'&&!p.hand.some(h=>h.id==='pinya'))||caps.find(c=>c.id==='assaig')||caps.find(c=>c.id==='crida');
+  if(cp){actPlay(i,cp);await step()}
+  for(const c of [...p.hand]){const k=C[c.id].k;if((k==='material'||k==='temps')&&canPlay(i,c)){if(c.id==='faixa'&&!(p.pl&&C[p.pl.id].gr>=5))continue;actPlay(i,c);await step()}}
+  // posicions
+  for(const c of [...p.hand])if(C[c.id].k==='posicio'&&p.pl&&posTargets(i,c).includes(p.pl)){actPos(i,c,p.pl);await step()}
+  // energia
+  for(let k=0;k<2;k++){const tg=[p.pl,...p.bench].filter(Boolean).filter(x=>intentOk(p,x));
+    let done1=false;
+    for(const x of tg){const s=status(i,x);
+      const sp=s.miss.length?p.hand.find(c=>C[c.id].e===s.miss[0]&&energyTargets(i,c).includes(x)):null;
+      const py=s.h<s.n?p.hand.find(c=>(c.id==='pinya'||c.id==='gala')&&energyTargets(i,c).includes(x)):null;
+      const c=sp||py;if(c){actEnergy(i,c,x);done1=true;await step();break}}
+    if(!done1)break}
+  // intentar
+  if(p.pl){const s=status(i,p.pl),c=C[p.pl.id];
+    const risky=c.gr>=5&&effNerv(i,p.pl)>=(p.cid==='reus'?2:1)&&left>3;
+    const intentsLeft=isPilar(p.pl)?p.pi:p.ci;const hurry=left<=intentsLeft+1;
+    const evoAv=p.hand.some(h=>canEvo(c,C[h.id]))&&left>4&&!hurry;
+    if(s.can==='desc'&&!risky&&!evoAv||(s.can==='carr'&&hurry)||(s.can==='desc'&&hurry)){await attempt(i);await step()}
+    else if(hurry&&!s.can&&s.intent&&left<=1){desmuntar(i)}
+  }
+}
+
+/* ---------- PARTIDA (UI) ---------- */
+function startGame(){
+  if(deckN(S.deck)!==40){toast('El teu mazo ha de tenir 40 cartes.');show('vMazo');renderDeck();return}
+  const rival=pick(COLLES.filter(k=>k.id!==S.colla));
+  G={p:[newPlayer(S.colla,S.deck,false),newPlayer(rival.id,cpuDeck(),true)],turn:0,tick:0,log:[],placa:pick(PLACES),rival,over:false,fast:false,faixa:-1};
+  document.documentElement.style.setProperty('--rc',rival.color);
+  for(const k of [0,1]){const p=P(k);let tries=0;do{p.deck.push(...p.hand);p.hand=[];shuffle(p.deck);draw(p,p.cid==='marrecs'?6:7);tries++}while(!p.hand.some(c=>C[c.id].k==='castell'&&C[c.id].basic)&&tries<20);
+    const b=p.hand.filter(c=>C[c.id].k==='castell'&&C[c.id].basic).sort((a,b)=>C[b.id].lv-C[a.id].lv)[0];if(b){removeHand(p,b);toPlaca(k,inplay(b))}
+    if(p.cid==='vella'){const h=mk(pick(HIST));p.hand.push(h)}}
+  log(`Actuació a la ${G.placa.nom}. Comences tu.`);show('vJoc');beginTurn();
+}
+async function beginTurn(){
+  const i=G.turn,p=P(i);G.tick++;p.turns++;p.energy=0;p.cap=false;G.faixa=-1;
+  if(p.turns>MAXT||(p.ci===0&&p.pi===0)){return endTurn()}
+  draw(p,1);
+  if(i===0){renderGame();if(p.cid==='sants'&&p.deck.length)await santsPeek(p);
+    if(p.cid==='gracia'&&!p.grac)log('Gràcia: pots demanar 1 pinya prestada un cop per partida (toca el teu castell).')}
+  else{await cpuTurn(1);endTurn()}
+  renderGame();
+}
+function endTurn(){if(G.over)return;closeSheet();
+  if(done(P(0))&&done(P(1)))return finish();
+  G.turn=1-G.turn;if(done(P(G.turn))){G.turn=1-G.turn}
+  beginTurn()}
+function santsPeek(p){return new Promise(res=>{const top=p.deck.slice(0,3),ord=[];
+  const draw_=()=>{$('#ovl .sheet').innerHTML=`<h3>Metodologia: ordena les 3 primeres cartes</h3><p class="mut">Toca-les en l'ordre que vols robar-les.</p><div class="hand">${top.map(c=>cardHTML(c.id,{mine:1,w:96,uid:c.u,cls:ord.includes(c)?'miss':''})).join('')}</div><div class="acts"><button id="sk">Deixa-les igual</button></div>`;
+    $('#ovl .hand').onclick=e=>{const el=e.target.closest('.card');if(!el)return;const c=top.find(t=>t.u==el.dataset.uid);if(!ord.includes(c))ord.push(c);if(ord.length===top.length){p.deck.splice(0,top.length,...ord);closeSheet();res()}else draw_()};
+    $('#sk').onclick=()=>{closeSheet();res()}};
+  sheet('','ctr');draw_()})}
+function ipHTML(i,x,w){const s=status(i,x),c=C[x.id];
+  return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)}/${x.nerv} nervis</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:P(i).cid?colla(P(i).cid).color:null,r:i===0?best(x.id):'C'})}
+  <div class="att" style="max-width:${w+20}px">${x.att.map(a=>`<span class="${C[a.id].e==='pinya'||C[a.id].e==='gala'?'p':''}" style="--cc:${colla(P(i).cid).color}">${C[a.id].e==='gala'?'Gala':C[a.id].e==='pinya'?'Pinya':C[a.id].nom}</span>`).join('')}${x.pos.map(a=>`<span style="background:#6b6873">${C[a.id].nom}</span>`).join('')}</div></div>`}
+function sideHTML(i){const p=P(i),k=colla(p.cid),tt=total(p);
+  const ints=Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')+` <i class="p ${p.pi?'on':''}"></i>`;
+  const sc=p.sc.map(s=>`<span class="${s.pts?'':'x'}">${s.id}${s.pil?' (pilar)':''} ${s.r==='desc'?'D':s.r==='carr'?'C':s.r==='llenya'?'llenya':'desm.'} ${s.pts}</span>`).join('');
+  const pl=p.pl?ipHTML(i,p.pl,i===0?112:78):`<div class="slot" style="width:${i===0?112:78}px;height:${(i===0?112:78)*1.4}px">${i===0&&p.bench.length?'Toca un assajat per portar-lo a plaça':'Plaça buida'}</div>`;
+  const st=p.pl&&i===0?`<div class="stat ${status(0,p.pl).can==='desc'?'ok':''}">${statusText(0,p.pl)}</div>`:p.pl?`<div class="stat">${statusText(1,p.pl)}</div>`:'';
+  return `<div class="side ${i?'rv':'me'}"><div class="hd"><div><b>${i?'Rival: ':''}${k.nom}</b><div class="ints">${ints} <span class="mut">&nbsp;intents</span></div></div><div style="text-align:right;line-height:1"><span class="pts">${tt.t}</span><span class="mut" style="font-size:12px"> punts${tt.full?'':' ×½'}</span></div></div>
+  <div class="zone"><div>${pl}${st}</div><div class="bench">${p.bench.map(x=>ipHTML(i,x,i===0?72:56)).join('')||`<span class="mut" style="font-size:13px">Sense castells assajats</span>`}</div></div>
+  ${i?`<div class="mut" style="font-size:12px;margin-top:4px">Mà: ${p.hand.length} · Mazo: ${p.deck.length}</div>`:''}<div class="scores">${sc}</div></div>`}
+function renderGame(){if(!G)return;const me=P(0),myTurn=G.turn===0&&!G.over;
+  $('#joc').innerHTML=`${sideHTML(1)}<div class="mid"><span class="plc" id="plc">${G.placa.nom}</span><b>${myTurn?'El teu torn':'Torn del rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</b></div><div class="log">${G.log.slice(0,3).map(esc).join('<br>')}</div>${sideHTML(0)}
+  <div class="hd" style="margin-top:8px"><b>La teva mà (${me.hand.length})</b><span class="mut" style="font-size:13px">Mazo: ${me.deck.length} · Pinya unida: ${me.energy}/${energyMax(me)}${me.festa?' · Festa: '+me.festa:''}</span></div><div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:104,uid:c.u})).join('')}</div>`;
+  const x=me.pl,s=x?status(0,x):null;
+  $('#bInt').disabled=!myTurn||!s||!s.can;$('#bInt').textContent=s&&s.can==='carr'?'Carregar':'Descarregar';
+  $('#bDes').disabled=!myTurn||!x||!s.intent;$('#bDes').textContent=x&&!s.intent?'—':'Desmuntar';
+  if(x&&!s.intent&&myTurn){$('#bDes').disabled=false;$('#bDes').textContent='Retirar'}
+  $('#bFi').disabled=!myTurn;
+}
+$('#joc').addEventListener('click',e=>{if(!G)return;
+  if(e.target.closest('#plc'))return sheet(`<h3>${G.placa.nom}</h3><p>${G.placa.tx}</p><h3 style="margin-top:12px">Últimes jugades</h3><p class="mut" style="font-size:14px">${G.log.map(esc).join('<br>')}</p><div class="acts"><button id="xC">Tancar</button></div>`),$('#xC').onclick=closeSheet;
+  const el=e.target.closest('.card');if(!el)return;const uid=el.dataset.uid;
+  if(uid&&uid[0]==='p'){const u=+uid.slice(1);const i=[0,1].find(k=>[P(k).pl,...P(k).bench].some(x=>x&&x.u===u));const x=[P(i).pl,...P(i).bench].find(x=>x&&x.u===u);return inplayMenu(i,x)}
+  const card=P(0).hand.find(c=>c.u==uid);if(card)handMenu(card)});
+function inplayMenu(i,x){const p=P(i),my=i===0&&G.turn===0&&!G.over,acts=[];
+  if(my&&!p.pl&&p.bench.includes(x)&&intentOk(p,x))acts.push(['Portar a plaça',()=>{p.bench=p.bench.filter(b=>b!==x);toPlaca(0,x);log(`Tu: ${x.id} a plaça.`)}]);
+  if(my&&p.cid==='gracia'&&!p.grac&&x===p.pl)acts.push(['Demanar 1 pinya prestada (Gràcia)',()=>{p.grac=true;x.att.push(mk('pinya'));log('Tu: el rival et deixa 1 pinya.')}]);
+  const c=C[x.id];
+  sheet(`<div class="big">${cardHTML(x.id,{mine:i===0,w:140,col:colla(p.cid).color})}<div><p><b>${i?'Castell del rival':x===p.pl?'El teu castell a plaça':'Castell assajat'}</b></p><p class="stat">${statusText(i,x)}</p><p class="mut" style="font-size:14px">${c.pin} pinya base${c.sp.length?' + '+c.sp.join(' + '):''} · Desc. ${c.lv*10} · Carr. ${c.lv*6}${x.nerv?`<br>Nervis: ${x.nerv} (en compten ${effNerv(i,x)})`:''}${placaAgainst(i,x)?'<br>La plaça hi va en contra: +1 pinya':''}</p></div></div><div class="acts">${acts.map((a,j)=>`<button class="pri" data-a="${j}">${a[0]}</button>`).join('')}<button id="xC">Tancar</button></div>`);
+  $('#xC').onclick=closeSheet;$('#ovl .acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){acts[+b.dataset.a][1]();closeSheet();renderGame()}})}
+function handMenu(card){const i=0,p=P(0),c=C[card.id],my=G.turn===0&&!G.over,acts=[];
+  if(my){
+    if(c.k==='castell'&&c.basic){const pil=c.ty.includes('Pilar');if(canPlaceBasic(p))acts.push([p.pl?'Posar als assajats':'Posar a plaça',()=>actPlace(0,card)])}
+    if(c.k==='castell')evoTargets(0,card).forEach(x=>acts.push([`Pujar de pis: ${x.id} → ${c.nom}${x===p.pl?' (a plaça)':''}`,()=>actEvo(0,card,x)]));
+    if(c.k==='energia')energyTargets(0,card).forEach(x=>acts.push([`Unir a ${x.id}${x===p.pl?' (a plaça)':''}`,()=>actEnergy(0,card,x)]));
+    if(c.k==='posicio')posTargets(0,card).forEach(x=>acts.push([`Unir a ${x.id}${x===p.pl?' (a plaça)':''}`,()=>actPos(0,card,x)]));
+    if(card.id==='canvi'&&canPlay(0,card))p.bench.forEach(b=>acts.push([`Canvi de castell: ${b.id} a plaça`,()=>actPlay(0,card,b)]));
+    else if(['cap','material','temps'].includes(c.k)&&canPlay(0,card))acts.push(['Jugar la carta',()=>actPlay(0,card)]);
+  }
+  let why='';if(my&&!acts.length){if(c.k==='energia'&&p.energy>=energyMax(p))why='Ja has unit la pinya d\'aquest torn.';else if(c.k==='cap'&&p.cap)why='Ja has jugat un cap de colla aquest torn.';else if(c.k==='castell'&&!c.basic)why='Cal un castell de la mateixa família que ja fos en joc abans d\'aquest torn.';else why='Ara mateix no la pots jugar.'}
+  sheet(`<div class="big">${cardHTML(card.id,{mine:1,w:150})}<div>${c.k==='castell'?`<p><b>${FAMN[c.fam]}</b> · N${c.lv}<br>Pinya ${c.pin}${c.sp.length?' + '+c.sp.join(' + '):''}<br>Desc. ${c.lv*10} · Carr. ${c.lv*6}${c.gr>=5?'<br>Moneda de risc':''}</p>`:`<p>${c.tx}</p>`}<p class="mut">${why}</p></div></div><div class="acts">${acts.map((a,j)=>`<button class="pri" data-a="${j}">${esc(a[0])}</button>`).join('')}<button id="xC">Tancar</button></div>`);
+  $('#xC').onclick=closeSheet;$('#ovl .acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){acts[+b.dataset.a][1]();closeSheet();renderGame()}})}
+$('#bInt').onclick=async()=>{if(G.turn!==0)return;$('#bInt').disabled=true;await attempt(0);renderGame();const r=G.lastRes;if(r&&r.i===0)toast(r.res==='desc'?`${r.id} descarregat! +${r.pts}`:r.res==='carr'?`${r.id} carregat, +${r.pts}`:`${r.id} ha fet llenya`)};
+$('#bDes').onclick=()=>{const p=P(0);if(!p.pl)return;if(!intentOk(p,p.pl))retirar(0);else desmuntar(0);renderGame()};
+$('#bFi').onclick=()=>{if(G.turn!==0)return;const p=P(0);
+  if(p.pl&&status(0,p.pl).can&&!G.warned){G.warned=true;return toast('El teu castell està a punt! Toca «Descarregar» o torna a tocar «Acabar torn».',2600)}
+  G.warned=false;endTurn()};
+function finish(){G.over=true;const a=total(P(0)),b=total(P(1));let w=a.t>b.t?0:b.t>a.t?1:-1;
+  if(w===-1){const ma=Math.max(0,...P(0).sc.map(s=>s.pts)),mb=Math.max(0,...P(1).sc.map(s=>s.pts));if(P(0).cid==='verds')w=0;else if(P(1).cid==='verds')w=1;else w=ma>mb?0:mb>ma?1:-1}
+  if(w===0){S.st.w++;S.sob++}else if(w===1)S.st.l++;else S.st.t++;save();renderGame();
+  const ln=(i)=>P(i).sc.map(s=>`${s.id}${s.pil?' (pilar)':''}: ${s.pts}`).join(' · ')||'cap castell';
+  sheet(`<h2>${w===0?'Has guanyat l\'actuació!':w===1?'Ha guanyat el rival':'Empat'}</h2><p><b>Tu: ${a.t}</b>${a.full?'':' (meitat de punts)'}<br><span class="mut">${ln(0)}</span></p><p><b>${esc(G.rival.nom)}: ${b.t}</b>${b.full?'':' (meitat de punts)'}<br><span class="mut">${ln(1)}</span></p>${w===0?'<p>Has guanyat un sobre!</p>':''}<div class="acts"><button class="pri" id="again">Una altra actuació</button><button id="tm">Tornar al menú</button></div>`,'ctr');
+  $('#again').onclick=()=>{closeSheet();startGame()};$('#tm').onclick=()=>{closeSheet();G=null;menu()}}
+
+/* ---------- NORMES ---------- */
+function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
+<p>Una actuació enfronta la teva colla amb una colla rival. Cada colla té <b>5 intents de castell i 1 de pilar</b>. Al final compten els <b>3 millors castells més el pilar</b>. Si no arribes a 3 castells i 1 pilar, només sumes la meitat (es marca ×½).</p>
+<h3>El teu torn</h3><ul><li>Robes 1 carta.</li><li>Poses castells bàsics a plaça o als assajats (fins a 5).</li><li>Uneixes <b>1 carta de pinya</b> (o folre, manilles, puntals) a un castell.</li><li>Puges de pis un castell que ja era en joc abans d'aquest torn. La pinya s'hi queda.</li><li>Uneixes posicions i jugues 1 cap de colla i el material que vulguis.</li><li>Si el castell a plaça té tota la pinya, el pots <b>descarregar</b>. Si li falta 1 pinya, el pots <b>carregar</b>. Cada intent gasta un dels teus intents.</li></ul>
+<h3>Punts</h3><p>Cada castell val segons el seu nivell (subgrup de la taula del concurs): descarregat = nivell × 10, carregat = nivell × 6.</p>
+<h3>Nervis i risc</h3><ul><li>Quan descarregues, el castell rival a plaça rep 1 nervi: necessita 1 pinya més.</li><li>Els castells de 9 i 10 (grups 5, 6 i 7) tiren una moneda per descarregar. Creu: només es carrega. Creu amb algun nervi: llenya (0 punts).</li><li>Desmuntar gasta l'intent, no puntua i perd la meitat de la pinya.</li></ul>
+<h3>Altres normes d'aquest prototip</h3><ul><li>L'actuació dura com a màxim ${MAXT} torns per colla.</li><li>Si el castell a plaça ja no es pot intentar (per exemple, ja has fet el pilar), el pots retirar.</li><li>Les rareses només canvien el dibuix: les Històriques són les úniques amb efecte propi.</li></ul>
+<h3>Taula de nivells</h3><table><thead><tr><th>Nivell</th><th>Castells</th><th>Pinya</th><th>Desc./Carr.</th></tr></thead><tbody>${Array.from({length:17},(_,k)=>k+1).map(l=>`<tr><td>${l}</td><td>${Object.keys(LV).filter(n=>LV[n]===l).join(', ')}</td><td>${PINYA(l)}</td><td>${l*10}/${l*6}</td></tr>`).join('')}</tbody></table>`}
+
+/* ---------- INICI ---------- */
+load();applyColor();if(S.colla)menu();else{renderColles();show('vColla')}
+window.__castells={get G(){return G},S:()=>S,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
+if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
