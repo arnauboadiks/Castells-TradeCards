@@ -376,21 +376,21 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 {
 /* ---------- DADES ---------- */
 const COLLES=[
- {id:'minyons',dif:1,nom:'Minyons de Terrassa',color:'#b07aa8',tret:'Festa',hab:'Cada cop que descarreguen un castell de nivell 3 o més (no pilars), roben 1 carta. El Toc de castells els treu 2 nervis.'},
- {id:'vella',dif:2,nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Història',hab:'Comencen amb 1 carta Històrica a la mà. Cada Històrica que juguen dona +10 punts al seu següent castell.'},
- {id:'joves',dif:3,nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si van per darrere o empatats, el castell a plaça necessita 1 pinya menys, i 2 menys si van 20 punts o més per darrere.'},
- {id:'verds',dif:2,nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitius',hab:'Si un castell seu supera el millor castell del rival, +15 punts. Guanyen els empats.'},
- {id:'sants',dif:3,nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn miren les 3 primeres cartes de la pila i les ordenen com vulguin. Si no tenen cap castell a la mà, roben 1 carta més.'},
- {id:'capgrossos',dif:1,nom:'Capgrossos de Mataró',color:'#2f5db3',tret:'Resiliència',hab:'Cada nervi que reben els fa robar 1 carta (si en tenen menys de 6). Si un castell fa llenya o es desmunta, no perden la pinya i el següent intent necessita 1 pinya menys.'},
- {id:'jovetgn',dif:2,nom:'Colla Jove Xiquets de Tarragona',color:'#9c86d6',tret:'Pinya gran',hab:'Comencen amb 1 Pinya més a la mà, i cada 2 torns poden unir 2 cartes de pinya en lloc d\'1.'},
- {id:'barcelona',dif:3,nom:'Castellers de Barcelona',color:'#b3202a',tret:'Perseverants',hab:'Si el castell és de la mateixa família que l\'últim que han fet, necessita 1 pinya menys, i si repeteixen un castell que ja han fet, +10. Si desmunten, el castell es queda a plaça amb tota la pinya i, si el següent intent surt, suma +10.'},
- {id:'gracia',dif:1,nom:'Castellers de la Vila de Gràcia',color:'#1c2f5e',tret:'Germanor',hab:'Les places en contra no els afecten. Tres cops per partida, el rival els deixa 1 pinya.'},
- {id:'reus',dif:1,nom:'Xiquets de Reus',color:'#9a6a3e',tret:'Solidesa',hab:'Els seus castells ignoren els 2 primers nervis, i si descarreguen un castell que tenia nervis, +5 punts. La moneda de risc només els fa fer llenya amb 2 nervis o més.'},
- {id:'xtgn',dif:3,nom:'Xiquets de Tarragona',color:'#d42a35',tret:'Degans',ratlles:1,hab:'Poden pujar de pis un castell el mateix torn que l\'han posat en joc, i cada castell descarregat que hagi pujat de pis suma +5.'},
- {id:'moixi',dif:2,nom:'Moixiganguers d\'Igualada',color:'#7f5fb0',tret:'Ambiciosos',hab:'Com més avança l\'actuació, millor: a partir del 2n intent tot necessita 1 pinya menys, i a partir del 4t, 2 menys.'},
- {id:'spsp',dif:2,nom:'Xiquets de Sant Pere i Sant Pau',color:'#5fb5a3',tret:'Precisió',hab:'Els pilars necessiten 1 pinya menys i sumen +5. Les posicions tenen doble efecte.'},
- {id:'saballuts',dif:2,nom:'Castellers de Sabadell',color:'#5aa84a',tret:'Imprevisibles',hab:'Quan posen un castell a plaça tiren una moneda: cara, necessita 1 pinya menys; creu, roben 1 carta.'},
- {id:'marrecs',dif:1,nom:'Marrecs de Salt',color:'#7cc3ea',tret:'Viatgers',hab:'Estan avesats a actuar a qualsevol plaça: el rival no els pot posar nervis, i comencen amb 8 cartes a la mà.'}
+ {id:'minyons',dif:1,nom:'Minyons de Terrassa',color:'#b07aa8',tret:'Festa',hab:'Cada cop que descarreguen un castell (no pilars), roben 1 carta. El Toc de castells els treu 2 nervis.'},
+ {id:'vella',dif:2,nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Història',hab:'Comencen amb 1 carta Històrica a la mà. Cada Històrica que juguen dona +10 punts al seu següent castell, i cada castell descarregat suma +15 pel pes de la història.'},
+ {id:'joves',dif:3,nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si van 10 punts o més per darrere al marcador, els seus castells necessiten 1 pinya menys.'},
+ {id:'verds',dif:2,nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitius',hab:'Cada castell seu que iguala o supera el millor castell que porta el rival suma +20 punts. Guanyen els empats.'},
+ {id:'sants',dif:3,nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn miren les 3 primeres cartes de la pila i les ordenen com vulguin. Cada dues rondes roben 1 carta més, i si no tenen cap castell a la mà, en roben una altra.'},
+ {id:'capgrossos',dif:1,nom:'Capgrossos de Mataró',color:'#2f5db3',tret:'Resiliència',hab:'Cada nervi que reben els fa robar 1 carta (si en tenen menys de 6), i si descarreguen un castell que tenia nervis, +10. Si un castell fa llenya o es desmunta, no perden la pinya i el següent intent necessita 1 pinya menys.'},
+ {id:'jovetgn',dif:2,nom:'Colla Jove Xiquets de Tarragona',color:'#9c86d6',tret:'Pinya gran',hab:'Comencen amb 1 Pinya més a la mà, i al 2n i al 3r torn de cada ronda poden unir 2 cartes de pinya en lloc d\'1.'},
+ {id:'barcelona',dif:3,nom:'Castellers de Barcelona',color:'#b3202a',tret:'Perseverants',hab:'Si el castell és de la mateixa família que l\'últim que han fet, necessita 1 pinya menys, i cada castell descarregat que hagin pujat de pis suma +15. Després d\'una ronda sense descarregar res, roben 1 carta més.'},
+ {id:'gracia',dif:1,nom:'Castellers de la Vila de Gràcia',color:'#1c2f5e',tret:'Germanor',hab:'Les places en contra no els afecten. Un cop per partida, el rival els deixa 1 pinya.'},
+ {id:'reus',dif:1,nom:'Xiquets de Reus',color:'#9a6a3e',tret:'Solidesa',hab:'La pressió els fa créixer: si descarreguen un castell que tenia nervis, +10 punts. La moneda de risc només els fa fer llenya amb 2 nervis o més.'},
+ {id:'xtgn',dif:3,nom:'Xiquets de Tarragona',color:'#d42a35',tret:'Degans',ratlles:1,hab:'Poden pujar de pis un castell el mateix torn que l\'han posat en joc, i cada cop que pugen de pis roben 1 carta. Cada castell descarregat que hagi pujat de pis suma +10.'},
+ {id:'moixi',dif:2,nom:'Moixiganguers d\'Igualada',color:'#7f5fb0',tret:'Ambiciosos',hab:'Com més avança l\'actuació, millor: a partir del 4t intent, tot necessita 1 pinya menys.'},
+ {id:'spsp',dif:2,nom:'Xiquets de Sant Pere i Sant Pau',color:'#5fb5a3',tret:'Precisió',hab:'Els pilars necessiten 1 pinya menys i sumen +15. Les posicions tenen doble efecte.'},
+ {id:'saballuts',dif:2,nom:'Castellers de Sabadell',color:'#5aa84a',tret:'Imprevisibles',hab:'Quan posen un castell a plaça tiren una moneda: cara, necessita 1 pinya menys; creu, roben 1 carta si en tenen menys de 4 a la mà.'},
+ {id:'marrecs',dif:1,nom:'Marrecs de Salt',color:'#7cc3ea',tret:'Viatgers',hab:'Estan avesats a actuar a qualsevol plaça: la pressió els afecta la meitat: només reben un nervi de cada dos.'}
 ];
 const LV={'2de6':1,'Pde5':1,'9de6':2,'4de7':2,'3de7':2,'4de7a':3,'3de7a':3,'7de7':4,'5de7':4,'7de7a':4,'5de7a':4,'9de7':5,'3de7s':5,'2de7':6,'4de8':6,'Pde6':7,'3de8':7,'7de8':8,'2de8f':8,'Pde7f':8,'5de8':9,'4de8a':9,'3de8a':9,'7de8a':9,'5de8a':9,'4de9f':10,'3de9f':10,'9de8':11,'2de9fm':12,'3de8s':12,'Pde8fm':12,'7de9f':13,'5de9f':13,'4de9fa':13,'3de9fa':13,'4de9sf':14,'2de8sf':14,'3de10fm':14,'4de10fm':15,'9de9f':15,'2de9sm':16,'Pde9fmp':16,'3de9sf':16,'Pde7sf':16,'2de10fmp':17,'4de10sm':17,'3de10sm':17};
 const BASICS=['3de7','4de7','2de6','Pde5','5de7','7de7','9de6'];
@@ -547,6 +547,7 @@ const STARTER={'3de7':2,'3de8':2,'3de9f':1,'4de7':2,'4de8':1,'4de9f':1,'2de6':1,
 const RN={C:'Comuna',R:'Rara',D:'Daurada',H:'Històrica',G:'Gamma extra'};
 const RULES=Object.assign({keep:false,maxt:18,rond:3,stay:true},window.__rules||{});let MAXT=RULES.maxt;
 /* rondes: cada colla té ROND torns per preparar-se i només pot tirar el castell a l'últim torn de la ronda */
+const GRAC=RULES.gr||1;
 const ROND=RULES.rond||0,win=p=>!ROND||(p.turns%ROND===0&&p.tr!==p.turns),rondN=p=>ROND?Math.ceil(Math.max(1,Math.min(p.turns,MAXT))/ROND):0,rondT=p=>ROND?(Math.max(1,Math.min(p.turns,MAXT))-1)%ROND+1:0;
 
 /* ---------- ESTAT DESAT ---------- */
@@ -995,14 +996,14 @@ function applyFx(i,c){const p=P(i),f=c.fx,x=p.pl,t=[];
   if(f.nervR)addNerv(1-i,f.nervR,c.nom)}
 function actPlaca(i,card){G.lc=card.id;const p=P(i);removeHand(p,card);p.vest.push(card);p.plc=true;G.placa=C[card.id].pl;log(`${short(i)}: l'actuació es trasllada a ${G.placa.nom}.`)}
 function placaVal(i,pl){let v=0;for(const k of [0,1]){const q=P(k),sg=k===i?1:-1;if(isHome(pl,q.cid))v+=sg*1.5;v+=sg*(pl.bon||0)/10;if(q.pl&&placaAgainst(k,q.pl,pl))v-=sg*1.2;if(q.pl&&placaMax(q,pl)<pinyaOf(q.pl)+2)v-=sg*.8}return v}
-function effNerv(i,x){const p=P(i);let ign=(p.cid==='reus'?2:0)+(x.ig||0)+posSum(i,x,'ig');if(x.pos.some(c=>c.id==='baixos'))ign+=p.cid==='spsp'?2:1;if(C[x.id].ty.includes('Compost'))ign+=1;return Math.max(0,x.nerv-ign)}
+function effNerv(i,x){const p=P(i);let ign=(p.cid==='reus'?(RULES.ri||0):0)+(x.ig||0)+posSum(i,x,'ig');if(x.pos.some(c=>c.id==='baixos'))ign+=p.cid==='spsp'?2:1;if(C[x.id].ty.includes('Compost'))ign+=1;return Math.max(0,x.nerv-ign)}
 function needParts(i,x){
   const p=P(i),c=C[x.id],w=[];let n=c.pin;const en=effNerv(i,x),pa=placaAgainst(i,x);
   if(en){n+=en;w.push(`+${en} nervi${en>1?'s':''}`)}if(pa){n+=pa;w.push('+1 plaça')}
   const m=(v,t)=>{if(v){n-=v;w.push(`−${v} ${t}`)}};
   m(x.pos.some(q=>q.id==='segons')?(p.cid==='spsp'?2:1):0,'segons');
-  {const d=total(O(i)).raw-total(p).raw;m(p.cid==='joves'&&d>=0?(d>=20?2:1):0,'revulsiu')}
-  {const u=5-p.ci+1-p.pi;m(p.cid==='moixi'&&u>=1?(u>=3?2:1):0,'ambiciosos')}
+  {const d=total(O(i)).raw-total(p).raw;m(p.cid==='joves'&&d>(RULES.jo??9)?1:0,'revulsiu')}
+  {const u=5-p.ci+1-p.pi;m(p.cid==='moixi'&&u>=(RULES.mx||3)?1:0,'ambiciosos')}
   m(p.cid==='barcelona'&&p.lastFam&&p.lastFam===C[x.id].fam?1:0,'perseverants');
   m(p.cid==='spsp'&&isPilar(x)?1:0,'bon pilar');
   m(posSum(i,x,'nm'),'posicions');m(x.mn||0,'carta');
@@ -1021,17 +1022,17 @@ function statusText(i,x){const s=status(i,x),p0=P(i);if(x.fet)return 'Ja descarr
   const np=needParts(i,x).w,why=np.length?` (normalment ${C[x.id].pin}; ${np.join(', ')})`:'';
   return f.length?`Pinya ${s.h}/${s.n}${why} · falta ${f.join(' + ')}${s.can==='carr'?' · es pot carregar':''}`:`Pinya ${s.h}/${s.n}${why} · a punt per descarregar${ROND&&!win(p0)?(p0.tr===p0.turns?' (ja has tirat aquesta ronda)':' (al 3r torn de la ronda)'):''}`}
 function addNerv(i,n,why){const p=P(i),x=p.pl;if(!x)return;
-  if(p.cid==='marrecs'){log(`${short(i)}: els Marrecs, viatgers, no reben nervis.`);return}
+  if(p.cid==='marrecs'){p.mrk=!p.mrk;if(p.mrk||RULES.ma2){log(`${short(i)}: els Marrecs, viatgers, no s'immuten per la pressió.`);return}}
   for(let k=0;k<n;k++){if(p.festa>0){p.festa--;log(`${short(i)}: la festa anul·la un nervi.`);continue}x.nerv++;if(p.cid==='capgrossos'&&p.hand.length<6){draw(p,1);log(`${short(i)}: els Capgrossos no defalleixen i roben 1 carta.`)}}
   log(`${short(i)}: +${n} nervi${n>1?'s':''} al ${x.id}${why?' ('+why+')':''}.`)}
 const short=i=>i===0?'Tu':'Rival';
 const flushN=i=>{const p=P(i);if(p.pendN&&p.pl&&p.turns%ROND!==0){const n=p.pendN;p.pendN=0;addNerv(i,n,'pressió del rival')}};
 function toPlaca(i,x){const p=P(i);G.lc=x.id;p.pl=x;x.placed=G.tick;if(ROND)flushN(i);if(p.carry&&p.carry.length){x.att.push(...p.carry);p.carry=[]}
-  if(p.cid==='saballuts'){const cara=Math.random()<.5;x.sab=cara?1:0;const rb=!cara;if(rb)draw(p,1);log(`${short(i)}: moneda dels Saballuts: ${cara?'cara, 1 pinya menys':rb?'creu, roben 1 carta':'creu, res'}.`)}}
+  if(p.cid==='saballuts'&&!x.sabT){x.sabT=1;const cara=Math.random()<.5;x.sab=cara?1:0;const rb=!cara&&p.hand.length<(RULES.sb||4);if(rb)draw(p,1);log(`${short(i)}: moneda dels Saballuts: ${cara?'cara, 1 pinya menys':rb?'creu, roben 1 carta':'creu, res'}.`)}}
 function canPlaceBasic(p){return p.bench.length<5||!p.pl}
 function evoTargets(i,card){const p=P(i),t=C[card.id];if(t.k!=='castell'||t.basic)return[];
   return [p.pl,...p.bench].filter(x=>x&&canEvo(C[x.id],t)&&x.evo!==G.tick&&(p.cid==='xtgn'||x.placed!==G.tick))}
-function energyMax(p){return p.cid==='jovetgn'&&p.turns%2===0?2:1}
+function energyMax(p){return p.cid==='jovetgn'&&(ROND?p.turns%ROND!==1:p.turns%2===0)?2:1}
 function energyTargets(i,card){const p=P(i),e=C[card.id].e;if(p.energy>=energyMax(p))return[];
   return [p.pl,...p.bench].filter(x=>{if(!x)return false;const c=C[x.id];
     if(e==='pinya'||e==='gala')return pinyaOf(x)+(e==='gala'?2:1)<=placaMax(p);
@@ -1040,7 +1041,7 @@ function posTargets(i,card){const p=P(i),pe=C[card.id].pe;return [p.pl,...p.benc
 function removeHand(p,card){p.hand=p.hand.filter(c=>c.u!==card.u)}
 /* accions; retornen text o null si no es pot */
 function actPlace(i,card){G.lc=card.id;const p=P(i);removeHand(p,card);const x=inplay(card);if(!p.pl){toPlaca(i,x);log(`${short(i)}: ${card.id} a plaça.`)}else{p.bench.push(x);log(`${short(i)}: ${card.id} als assajats.`)}}
-function actEvo(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;x.fet=false;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
+function actEvo(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;x.fet=false;if(p.cid==='xtgn'&&RULES.xd!==0){draw(p,1);log(`${short(i)}: ofici de degans, roben 1 carta.`)}log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
 function actEnergy(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.att.push(card);p.energy++;log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`)}
 function actPos(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.pos.push(card);log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`);if(C[card.id].hist)histPlayed(i)}
 function histPlayed(i){const p=P(i);if(p.cid==='vella'){p.hb+=10;log(`${short(i)}: la Vella suma +10 al proper castell per la Històrica.`)}}
@@ -1081,20 +1082,22 @@ async function attempt(i){
     if(p.cid==='capgrossos'){x.att.forEach(a=>p.hand.push(a));p.minus++;log(`${short(i)}: els Capgrossos recuperen la pinya.`)}else p.vest.push(...x.att);
     p.vest.push(...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts:0};return}
   pts=res==='desc'?c.lv*10:c.lv*6;const bon=[];
-  if(p.cid==='spsp'&&pil){pts+=5;bon.push('pilar SPSP')}
-  if(p.cid==='reus'&&res==='desc'&&x.nerv>0){pts+=5;bon.push('solidesa')}
+  if(p.cid==='spsp'&&pil){pts+=RULES.sp||15;bon.push('pilar SPSP')}
+  if(p.cid==='reus'&&res==='desc'&&x.nerv>0){pts+=RULES.rb||10;bon.push('solidesa')}
   if(x.tossut){pts+=10;bon.push('perseverants')}
-  if(p.cid==='xtgn'&&res==='desc'&&x.evo>=0){pts+=5;bon.push('degans')}
-  if(p.cid==='barcelona'&&!pil&&p.sc.some(s0=>s0.id===x.id&&s0.pts>0)){pts+=10;bon.push('perseverants, repetit')}
+  if(p.cid==='capgrossos'&&res==='desc'&&x.nerv>0){pts+=RULES.cg||10;bon.push('resiliència')}
+  if(p.cid==='vella'&&!pil&&res==='desc'&&RULES.ve!==0){pts+=RULES.ve||15;bon.push('història')}
+  if(p.cid==='xtgn'&&res==='desc'&&x.evo>=0){pts+=RULES.xt||10;bon.push('degans')}
+  if(p.cid==='barcelona'&&!pil&&res==='desc'&&x.evo>=0){pts+=RULES.ba||15;bon.push('perseverants')}
   if(res==='desc'&&G.placa.bon){pts+=G.placa.bon;bon.push('plaça')}
   if(res==='desc'&&isHome(G.placa,p.cid)){pts+=HOMEB;bon.push('a casa')}
   {const a=res==='desc'?posSum(i,x,'pts')+(C[x.id].ty.includes('Net')?posSum(i,x,'netx'):0):posSum(i,x,'carr');if(a){pts+=a;bon.push('posicions')}}
   if(p.hb){pts+=p.hb;bon.push('Històrica');p.hb=0}
-  if(p.cid==='verds'&&!pil){const rb=Math.max(0,...O(i).sc.filter(s=>!s.pil).map(s=>s.pts));if(pts>rb&&O(i).sc.some(s=>!s.pil&&s.pts>0)){pts+=15;bon.push('competitivitat')}}
-  p.sc.push({id:x.id,pts,pil,r:res});p.lastLl=false;p.minus=0;if(!pil)p.lastFam=C[x.id].fam;
+  if(p.cid==='verds'&&!pil){const rb=Math.max(0,...O(i).sc.filter(s=>!s.pil).map(s=>s.pts));if(pts>=rb){pts+=RULES.vd||20;bon.push('competitivitat')}}
+  p.sc.push({id:x.id,pts,pil,r:res});if(res==='desc')p.ld=p.turns;p.lastLl=false;p.minus=0;if(!pil)p.lastFam=C[x.id].fam;
   log(`${short(i)}: ${x.id} ${res==='desc'?'DESCARREGAT':'carregat'}, ${pts} punts${bon.length?' ('+bon.join(', ')+')':''}.`);
   if(res==='desc'){const dz=x.pos.some(q=>q.id==='desafiant')&&(en>0||placaAgainst(i,x));if(ROND){O(i).pendN=(O(i).pendN||0)+(dz?2:1);log(`${short(1-i)}: la pressió del ${x.id} es notarà a la ronda següent.`)}else addNerv(1-i,dz?2:1,dz?'El Desafiant':'pressió');
-    if(p.cid==='minyons'&&!pil&&c.lv>=3){draw(p,1);log(`${short(i)}: festa! Roba 1 carta.`)}
+    if(p.cid==='minyons'&&!pil){draw(p,1);log(`${short(i)}: festa! Roba 1 carta.`)}
     const dr=posSum(i,x,'dr');if(dr){draw(p,dr);log(`${short(i)}: els rengles fan robar ${dr} carta${dr>1?'es':''}.`)}}
   if(RULES.stay&&res==='desc'&&p.bench.length<5&&Object.values(C).some(t=>canEvo(c,t))){p.vest.push(...x.att,...x.pos);x.att=[];x.pos=[];x.nerv=0;x.sab=0;x.tossut=false;x.fet=true;p.pl=null;p.bench.push(x);log(`${short(i)}: el ${x.id} queda assajat; es pot pujar de pis.`)}
   else{if(RULES.keep){p.carry.push(...x.att);p.vest.push(...x.pos,{u:x.u,id:x.id})}else p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null}G.lastRes={i,res,id:x.id,pts};
@@ -1163,7 +1166,7 @@ async function cpuTurn(i){
       const py=s.h<s.n?p.hand.find(c=>(c.id==='pinya'||c.id==='gala')&&energyTargets(i,c).includes(x)):null;
       const c=sp||py;if(c){actEnergy(i,c,x);done1=true;await step();break}}
     if(!done1)break}
-  if(p.cid==='gracia'&&(p.grac||0)<3&&p.pl){const s0=status(i,p.pl);if(s0.intent&&!s0.miss.length&&s0.h===s0.n-1){p.grac=(p.grac||0)+1;p.pl.att.push(mk('pinya'));log('Rival: Gràcia demana 1 pinya prestada.')}}
+  if(p.cid==='gracia'&&(p.grac||0)<GRAC&&p.pl){const s0=status(i,p.pl);if(s0.intent&&!s0.miss.length&&s0.h===s0.n-1){p.grac=(p.grac||0)+1;p.pl.att.push(mk('pinya'));log('Rival: Gràcia demana 1 pinya prestada.')}}
   // intentar
   if(ROND){if(win(p)){const val=x=>{const s=status(i,x);return s.can?(s.can==='desc'?10:6)*C[x.id].lv+(isPilar(x)?12:0):-1};
       const best=[p.pl,...p.bench].filter(Boolean).sort((a,b)=>val(b)-val(a))[0];
@@ -1184,7 +1187,7 @@ function startGame(){
   const rival=window.__rival?colla(window.__rival):pick(COLLES.filter(k=>k.id!==S.colla));
   G={p:[newPlayer(S.colla,S.deck,false),newPlayer(rival.id,cpuDeck(rival.id),true)],turn:0,tick:0,log:[],placa:pick(PLACES),rival,over:false,fast:false,faixa:-1};
   document.documentElement.style.setProperty('--rc',rival.color);
-  for(const k of [0,1]){const p=P(k);let tries=0;do{p.deck.push(...p.hand);p.hand=[];shuffle(p.deck);draw(p,p.cid==='marrecs'?8:7);tries++}while(!p.hand.some(c=>C[c.id].k==='castell'&&C[c.id].basic)&&tries<20);
+  for(const k of [0,1]){const p=P(k);let tries=0;do{p.deck.push(...p.hand);p.hand=[];shuffle(p.deck);draw(p,p.cid==='marrecs'&&RULES.ma?8:7);tries++}while(!p.hand.some(c=>C[c.id].k==='castell'&&C[c.id].basic)&&tries<20);
     /* no es comença amb cap castell a plaça: cada colla tria quin hi posa */
     if(p.cid==='vella'){const h=mk(pick(HIST));p.hand.push(h)}
     if(p.cid==='jovetgn'){const k2=p.deck.findIndex(d=>d.id==='pinya');if(k2>=0)p.hand.push(...p.deck.splice(k2,1))}}
@@ -1195,13 +1198,15 @@ async function beginTurn(){
   if(p.turns>MAXT||(p.ci===0&&p.pi===0)){return endTurn()}
   const h0=p.hand.map(c=>c.u);
   if(ROND)flushN(i);
+  if(p.cid==='barcelona'&&ROND&&p.turns%ROND===1&&p.turns>1&&p.ld!==p.turns-1){draw(p,1);log(`${short(i)}: perseverants, roben 1 carta més després d'una ronda sense descarregar.`)}
   draw(p,1);
+  if(p.cid==='sants'&&ROND&&p.turns%(ROND*2)===1&&p.turns>1){draw(p,1);log(`${short(i)}: metodologia, comencen la ronda robant 1 carta més.`)}
   if(p.cid==='sants'&&!p.hand.some(c=>C[c.id].k==='castell')){draw(p,1);log(`${short(i)}: metodologia, roben 1 carta més per trobar castell.`)}
   {const okc=c=>C[c.id].k==='castell'&&C[c.id].basic&&(C[c.id].ty.includes('Pilar')?p.pi>0:p.ci>0);
    if(RULES.fb!==false&&![p.pl,...p.bench].some(x=>x&&intentOk(p,x))&&!p.hand.some(okc)){let j=p.deck.findIndex(c=>okc(c)&&!C[c.id].ty.includes('Pilar'));if(j<0)j=p.deck.findIndex(okc);
      if(j>=0){const c=p.deck.splice(j,1)[0];p.hand.push(c);log(`${short(i)}: sense cap castell per assajar, la colla en busca un a la pila: ${c.id}.`)}}}
   if(i===0){G.newU=p.hand.filter(c=>!h0.includes(c.u)).map(c=>c.u);if(G.newU.length&&!G.fast){const nm=p.hand.filter(c=>G.newU.includes(c.u)).map(c=>C[c.id].nom);toast(`Robes: ${nm.join(' i ')}`,2200)}setTimeout(()=>{if(G)G.newU=[]},1500);renderGame();if(p.cid==='sants'&&p.deck.length)await santsPeek(p);
-    if(p.cid==='gracia'&&(p.grac||0)<3&&p.turns===1)log('Gràcia: pots demanar 1 pinya prestada tres cops per partida (toca el teu castell).')}
+    if(p.cid==='gracia'&&(p.grac||0)<GRAC&&p.turns===1)log('Gràcia: pots demanar 1 pinya prestada un cop per partida (toca el teu castell).')}
   else{try{await cpuTurn(1)}catch(e){console.error(e);log('Rival: passa el torn.')}document.querySelectorAll('.rplay').forEach(x=>x.remove());endTurn()}
   renderGame();
 }
@@ -1251,7 +1256,7 @@ $('#joc').addEventListener('click',e=>{if(!G)return;
   const card=P(0).hand.find(c=>c.u==uid);if(card)handMenu(card)});
 function inplayMenu(i,x){const p=P(i),my=i===0&&G.turn===0&&!G.over,acts=[];
   if(my&&(!p.pl||ROND&&win(p))&&p.bench.includes(x)&&intentOk(p,x))acts.push([p.pl?`Portar a plaça (el ${p.pl.id} torna als assajats)`:'Portar a plaça',()=>{const old=p.pl;p.bench=p.bench.filter(b=>b!==x);if(old){p.pl=null;p.bench.push(old)}toPlaca(0,x);log(`Tu: ${x.id} a plaça.`)}]);
-  if(my&&p.cid==='gracia'&&(p.grac||0)<3&&x===p.pl)acts.push([`Demanar 1 pinya prestada (Gràcia, et queden ${3-(p.grac||0)})`,()=>{p.grac=(p.grac||0)+1;x.att.push(mk('pinya'));log('Tu: el rival et deixa 1 pinya.')}]);
+  if(my&&p.cid==='gracia'&&(p.grac||0)<GRAC&&x===p.pl)acts.push([`Demanar 1 pinya prestada (Gràcia, et queden ${GRAC-(p.grac||0)})`,()=>{p.grac=(p.grac||0)+1;x.att.push(mk('pinya'));log('Tu: el rival et deixa 1 pinya.')}]);
   if(my&&x===p.pl){if(intentOk(p,x)){if(win(p))acts.push(['Desmuntar (gasta l\'intent, perds la meitat de la pinya)',()=>desmuntar(0)])}else acts.push(['Retirar aquest castell',()=>retirar(0)])}
   if(x.att.length||x.pos.length)acts.unshift(null);
   const c=C[x.id];
