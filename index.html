@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .colla svg{width:52px;height:56px;flex:none}
 .colla b{display:block;font:400 21px "Lilita One",sans-serif;line-height:1.1}
 .colla span{font-size:15px;color:var(--mut);line-height:1.4;display:block;margin-top:3px}
+.dif{font-weight:800;font-size:13px!important;color:var(--ink)!important;margin:2px 0 0!important}.st{font-style:normal;color:var(--or);letter-spacing:1px}.st s{text-decoration:none;color:var(--line)}
 .colla em{font-style:normal;font-weight:800;color:var(--ink)}
 /* Cartes */
 .card{--w:120px;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)/11);border-radius:.75em;background:var(--panel);border:.14em solid color-mix(in srgb,var(--cc) 70%,#000);position:relative;overflow:hidden;display:flex;flex-direction:column;flex:none;cursor:pointer;color:var(--ink);text-align:left;user-select:none;box-shadow:0 .22em 0 color-mix(in srgb,var(--cc) 40%,#000 10%)}
@@ -176,7 +177,7 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 <main>
 <section id="vColla" class="wrap hide">
   <h2>Amb quina colla surts a plaça?</h2>
-  <p class="mut">Cada colla té la seva camisa i una manera pròpia de fer castells. Amb la que triïs reps un mazo de 40 cartes per començar a jugar. Te la pots canviar quan vulguis.</p>
+  <p class="mut">Cada colla té la seva camisa i una manera pròpia de fer castells. Les estrelles diuen com n'és de difícil treure-li tot el suc: si comences, tria'n una d'una estrella. Amb la que triïs reps un mazo de 40 cartes per començar a jugar. Te la pots canviar quan vulguis.</p>
   <div id="collaList" class="collas"></div>
 </section>
 
@@ -225,21 +226,21 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 {
 /* ---------- DADES ---------- */
 const COLLES=[
- {id:'minyons',nom:'Minyons de Terrassa',color:'#b07aa8',tret:'Festa',hab:'Cada cop que descarreguen un castell de nivell 3 o més (no pilars), roben 1 carta. El Toc de castells els treu 2 nervis.'},
- {id:'vella',nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Històrica',hab:'Comencen amb 1 carta Històrica a la mà. Cada Històrica que juguen dona +10 punts al seu següent castell.'},
- {id:'joves',nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si van per darrere o empatats, el castell a plaça necessita 1 pinya menys, i 2 menys si van 20 punts o més per darrere.'},
- {id:'verds',nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitivitat',hab:'Si un castell seu supera el millor castell del rival, +15 punts. Guanyen els empats.'},
- {id:'sants',nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn miren les 3 primeres cartes del mazo i les ordenen com vulguin. Si no tenen cap castell a la mà, roben 1 carta més.'},
- {id:'capgrossos',nom:'Capgrossos de Mataró',color:'#2f5db3',tret:'Resiliència',hab:'Cada nervi que reben els fa robar 1 carta (si en tenen menys de 6). Si un castell fa llenya o es desmunta, no perden la pinya i el següent intent necessita 1 pinya menys.'},
- {id:'jovetgn',nom:'Colla Jove Xiquets de Tarragona',color:'#9c86d6',tret:'Molta gent',hab:'Comencen amb 1 Pinya més a la mà, i cada 2 torns poden unir 2 cartes de pinya en lloc d\'1.'},
- {id:'barcelona',nom:'Castellers de Barcelona',color:'#b3202a',tret:'Tossuts',hab:'Si el castell és de la mateixa família que l\'últim que han fet, necessita 1 pinya menys, i si repeteixen un castell que ja han fet, +10. Si desmunten, el castell es queda a plaça amb tota la pinya i, si el següent intent surt, suma +10.'},
- {id:'gracia',nom:'Castellers de la Vila de Gràcia',color:'#1c2f5e',tret:'Simpàtics',hab:'Les places en contra no els afecten. Tres cops per partida, el rival els deixa 1 pinya.'},
- {id:'reus',nom:'Xiquets de Reus',color:'#9a6a3e',tret:'Robustos',hab:'Els seus castells ignoren els 2 primers nervis, i si descarreguen un castell que tenia nervis, +10 punts. La moneda de risc només els fa fer llenya amb 2 nervis o més.'},
- {id:'xtgn',nom:'Xiquets de Tarragona',color:'#d42a35',tret:'Antics',ratlles:1,hab:'Poden pujar de pis el castell a plaça el mateix torn que l\'hi han posat.'},
- {id:'moixi',nom:'Moixiganguers d\'Igualada',color:'#7f5fb0',tret:'Jove promesa',hab:'Com més avança l\'actuació, millor: a partir del 2n intent tot necessita 1 pinya menys, i a partir del 4t, 2 menys.'},
- {id:'spsp',nom:'Xiquets de Sant Pere i Sant Pau',color:'#5fb5a3',tret:'Tècnics, bon pilar',hab:'Els pilars necessiten 1 pinya menys i sumen +5. Les posicions tenen doble efecte.'},
- {id:'saballuts',nom:'Castellers de Sabadell',color:'#5aa84a',tret:'Irregulars',hab:'Quan posen un castell a plaça tiren una moneda: cara, necessita 1 pinya menys; creu, roben 1 carta si en tenen menys de 4.'},
- {id:'marrecs',nom:'Marrecs de Salt',color:'#7cc3ea',tret:'Lluny',hab:'El rival no els pot posar nervis perquè són massa lluny, i comencen amb 8 cartes a la mà.'}
+ {id:'minyons',dif:1,nom:'Minyons de Terrassa',color:'#b07aa8',tret:'Festa',hab:'Cada cop que descarreguen un castell de nivell 3 o més (no pilars), roben 1 carta. El Toc de castells els treu 2 nervis.'},
+ {id:'vella',dif:2,nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Històrica',hab:'Comencen amb 1 carta Històrica a la mà. Cada Històrica que juguen dona +10 punts al seu següent castell.'},
+ {id:'joves',dif:3,nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si van per darrere o empatats, el castell a plaça necessita 1 pinya menys, i 2 menys si van 20 punts o més per darrere.'},
+ {id:'verds',dif:2,nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitivitat',hab:'Si un castell seu supera el millor castell del rival, +15 punts. Guanyen els empats.'},
+ {id:'sants',dif:3,nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn miren les 3 primeres cartes del mazo i les ordenen com vulguin. Si no tenen cap castell a la mà, roben 1 carta més.'},
+ {id:'capgrossos',dif:1,nom:'Capgrossos de Mataró',color:'#2f5db3',tret:'Resiliència',hab:'Cada nervi que reben els fa robar 1 carta (si en tenen menys de 6). Si un castell fa llenya o es desmunta, no perden la pinya i el següent intent necessita 1 pinya menys.'},
+ {id:'jovetgn',dif:2,nom:'Colla Jove Xiquets de Tarragona',color:'#9c86d6',tret:'Molta gent',hab:'Comencen amb 1 Pinya més a la mà, i cada 2 torns poden unir 2 cartes de pinya en lloc d\'1.'},
+ {id:'barcelona',dif:3,nom:'Castellers de Barcelona',color:'#b3202a',tret:'Tossuts',hab:'Si el castell és de la mateixa família que l\'últim que han fet, necessita 1 pinya menys, i si repeteixen un castell que ja han fet, +10. Si desmunten, el castell es queda a plaça amb tota la pinya i, si el següent intent surt, suma +10.'},
+ {id:'gracia',dif:1,nom:'Castellers de la Vila de Gràcia',color:'#1c2f5e',tret:'Simpàtics',hab:'Les places en contra no els afecten. Tres cops per partida, el rival els deixa 1 pinya.'},
+ {id:'reus',dif:1,nom:'Xiquets de Reus',color:'#9a6a3e',tret:'Robustos',hab:'Els seus castells ignoren els 2 primers nervis, i si descarreguen un castell que tenia nervis, +10 punts. La moneda de risc només els fa fer llenya amb 2 nervis o més.'},
+ {id:'xtgn',dif:3,nom:'Xiquets de Tarragona',color:'#d42a35',tret:'Antics',ratlles:1,hab:'Poden pujar de pis el castell a plaça el mateix torn que l\'hi han posat.'},
+ {id:'moixi',dif:2,nom:'Moixiganguers d\'Igualada',color:'#7f5fb0',tret:'Jove promesa',hab:'Com més avança l\'actuació, millor: a partir del 2n intent tot necessita 1 pinya menys, i a partir del 4t, 2 menys.'},
+ {id:'spsp',dif:2,nom:'Xiquets de Sant Pere i Sant Pau',color:'#5fb5a3',tret:'Tècnics, bon pilar',hab:'Els pilars necessiten 1 pinya menys i sumen +5. Les posicions tenen doble efecte.'},
+ {id:'saballuts',dif:2,nom:'Castellers de Sabadell',color:'#5aa84a',tret:'Irregulars',hab:'Quan posen un castell a plaça tiren una moneda: cara, necessita 1 pinya menys; creu, roben 1 carta si en tenen menys de 4.'},
+ {id:'marrecs',dif:1,nom:'Marrecs de Salt',color:'#7cc3ea',tret:'Lluny',hab:'El rival no els pot posar nervis perquè són massa lluny, i comencen amb 8 cartes a la mà.'}
 ];
 const LV={'2de6':1,'Pde5':1,'9de6':2,'4de7':2,'3de7':2,'4de7a':3,'3de7a':3,'7de7':4,'5de7':4,'7de7a':4,'5de7a':4,'9de7':5,'3de7s':5,'2de7':6,'4de8':6,'Pde6':7,'3de8':7,'7de8':8,'2de8f':8,'Pde7f':8,'5de8':9,'4de8a':9,'3de8a':9,'7de8a':9,'5de8a':9,'4de9f':10,'3de9f':10,'9de8':11,'2de9fm':12,'3de8s':12,'Pde8fm':12,'7de9f':13,'5de9f':13,'4de9fa':13,'3de9fa':13,'4de9sf':14,'2de8sf':14,'3de10fm':14,'4de10fm':15,'9de9f':15,'2de9sm':16,'Pde9fmp':16,'3de9sf':16,'Pde7sf':16,'2de10fmp':17,'4de10sm':17,'3de10sm':17};
 const BASICS=['3de7','4de7','2de6','Pde5','5de7','7de7','9de6'];
@@ -370,13 +371,14 @@ function drawFlags(k){const col=k?k.color:'#b07aa8',n=16,w=400/n;let g=`<path d=
   for(let i=0;i<n;i++){const x=i*w,y=3+11*(1-((x+w/2-200)/200)**2);const f=i%2?'#fffdf8':(k&&k.ratlles?RAT:col);g+=`<path d="M${x+2} ${y} L${x+w-2} ${y} L${x+w/2} ${y+22}Z" fill="${f}" stroke="#1d1a1f" stroke-width=".8"/>`}
   $('#flags').innerHTML=g}
 function applyColor(){const k=colla(S.colla);S.c=k?k.color:'#b07aa8';document.documentElement.style.setProperty('--c',S.c);drawFlags(k);const tp=document.querySelector('.top');tp.classList.toggle('rat',!!(k&&k.ratlles));$('#sub').textContent=k?k.nom:'Un joc de cartes de plaça'}
+const DIFN={1:'Fàcil',2:'Mitjana',3:'Difícil'};const stars=n=>`<i class="st">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></i>`;
 function camisa(k){const f=k.ratlles?'url(#rt'+k.id+')':k.color;return `<svg viewBox="0 0 52 56">${k.ratlles?`<defs><pattern id="rt${k.id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><rect width="2.6" height="5" fill="${RAT}"/></pattern></defs>`:''}<path d="M16 4 L26 9 L36 4 L50 13 L44 24 L39 21 L39 36 L13 36 L13 21 L8 24 L2 13 Z" fill="${f}" stroke="#1d1a1f" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 41 L39 41 L39 55 L28 55 L26 48 L24 55 L13 55 Z" fill="#fff" stroke="#1d1a1f" stroke-width="1.5" stroke-linejoin="round"/><rect x="12" y="34" width="28" height="7" fill="#1d1a1f"/><path d="M20 6 L26 14 L32 6" fill="none" stroke="#1d1a1f" stroke-width="1.5"/></svg>`}
-function renderColles(){$('#collaList').innerHTML=COLLES.map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}" style="--k:${k.color}">${camisa(k)}<div><b>${k.nom}</b><span><em>${k.tret}.</em> ${k.hab}</span></div></button>`).join('')}
+function renderColles(){$('#collaList').innerHTML=COLLES.map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}" style="--k:${k.color}">${camisa(k)}<div><b>${k.nom}</b><span class="dif" title="Dificultat">${stars(k.dif)} ${DIFN[k.dif]}</span><span><em>${k.tret}.</em> ${k.hab}</span></div></button>`).join('')}
 $('#collaList').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.colla=b.dataset.c;save();applyColor();menu();if(!S.tut){S.tut=1;save();tutorial()}});
 function menu(){
   const k=colla(S.colla);show('vMenu');
   const hero={...C['3de9f'],id:'hero'};
-  $('#menuColla').innerHTML=`${castellSVG(hero,k.color).replace('<svg','<svg class="big"')}<div class="terra"></div><h3>${k.nom}</h3><p><b style="color:var(--ink)">${k.tret}.</b> ${k.hab}</p>`;
+  $('#menuColla').innerHTML=`${castellSVG(hero,k.color).replace('<svg','<svg class="big"')}<div class="terra"></div><h3>${k.nom}</h3><p class="dif">${stars(k.dif)} Dificultat ${DIFN[k.dif].toLowerCase()}</p><p><b style="color:var(--ink)">${k.tret}.</b> ${k.hab}</p>`;
   $('#nSob').innerHTML=S.sob?`<span class="n">${S.sob}</span>`:'';
   const own=Object.keys(S.col).length,tot=Object.keys(C).length;
   $('#stats').innerHTML=`${S.st.w+S.st.l+S.st.t?`Portes ${S.st.w} actuacions guanyades i ${S.st.l} de perdudes. `:'Encara no has fet cap actuació. '}Tens ${own} de les ${tot} cartes de l'àlbum.<br>Cada dia et regalem un sobre, i cada actuació que guanyes en val un altre.`;
