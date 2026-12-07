@@ -17,7 +17,7 @@ PICTURE: el teu castell a plaça, gran, dibuixat amb el color de la camisa de la
 COLOUR and TYPE: pedra clara de plaça (fosc de nit), color de camisa com a camp dominant, negre de faixa, or per a les daurades. Barlow Condensed + Inter.
 LAYOUT: una columna per al mòbil: rival a dalt, plaça al mig, la teva colla i la mà a baix.
 */
-:root{color-scheme:light dark;--bg:light-dark(#efece6,#17161b);--panel:light-dark(#fbfaf7,#222128);--ink:light-dark(#18171c,#efedf3);--mut:light-dark(#6b6873,#a19eab);--line:light-dark(#d9d4ca,#34323c);--faixa:#141318;--or:#d8a92b;--c:#9b6fb5;--rc:#c8202f}
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#17161b);--panel:light-dark(#fbfaf7,#222128);--ink:light-dark(#18171c,#efedf3);--mut:light-dark(#6b6873,#a19eab);--line:light-dark(#d9d4ca,#34323c);--faixa:#141318;--or:#d8a92b;--c:#b07aa8;--rc:#c8202f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .top{background:var(--c);color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--faixa)}
 .top .row{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.top small{opacity:.85}
+.top small{opacity:.85}.top.rat h1,.top.rat small{background:#141318;padding:0 8px;border-radius:6px;display:inline-block;opacity:1}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .nav button{flex:1 1 120px}
 .hide{display:none!important}
@@ -186,35 +186,35 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 {
 /* ---------- DADES ---------- */
 const COLLES=[
- {id:'minyons',nom:'Minyons de Terrassa',color:'#9b6fb5',tret:'Festa',hab:'Cada cop que descarregues robes 1 carta i guanyes 1 festa: la festa anul·la el següent nervi que et posin. El Toc de castells treu 2 nervis.'},
+ {id:'minyons',nom:'Minyons de Terrassa',color:'#b07aa8',tret:'Festa',hab:'Cada cop que descarregues robes 1 carta i guanyes 1 festa: la festa anul·la el següent nervi que et posin. El Toc de castells treu 2 nervis.'},
  {id:'vella',nom:'Colla Vella dels Xiquets de Valls',color:'#e98aa9',tret:'Històrica',hab:'Comences amb 1 carta Històrica a la mà. Cada Històrica que jugues dona +10 punts al teu següent castell.'},
  {id:'joves',nom:'Colla Joves Xiquets de Valls',color:'#c8202f',tret:'Revulsiu',hab:'Si vas per darrere en punts, el castell a plaça necessita 1 pinya menys.'},
  {id:'verds',nom:'Castellers de Vilafranca',color:'#1f8a4c',tret:'Competitivitat',hab:'Si un castell teu supera el millor castell del rival, +10 punts. Guanyes els empats.'},
  {id:'sants',nom:'Castellers de Sants',color:'#8a8d93',tret:'Metodologia',hab:'A l\'inici de cada torn mires les 3 primeres cartes del mazo i les ordenes com vulguis.'},
- {id:'capgrossos',nom:'Capgrossos de Mataró',color:'#1d3f7a',tret:'Resiliència',hab:'Si un castell fa llenya o es desmunta, no perds la pinya i el següent intent necessita 1 pinya menys.'},
- {id:'jovetgn',nom:'Colla Jove Xiquets de Tarragona',color:'#7a4fa0',tret:'Molta gent',hab:'Cada 2 torns pots unir 2 cartes de pinya en lloc d\'1.'},
+ {id:'capgrossos',nom:'Capgrossos de Mataró',color:'#2f5db3',tret:'Resiliència',hab:'Si un castell fa llenya o es desmunta, no perds la pinya i el següent intent necessita 1 pinya menys.'},
+ {id:'jovetgn',nom:'Colla Jove Xiquets de Tarragona',color:'#9c86d6',tret:'Molta gent',hab:'Cada 2 torns pots unir 2 cartes de pinya en lloc d\'1.'},
  {id:'barcelona',nom:'Castellers de Barcelona',color:'#b3202a',tret:'Tossuts',hab:'Si desmuntes, el castell es queda a plaça amb tota la pinya i, si el següent intent surt, suma +10.'},
- {id:'gracia',nom:'Castellers de la Vila de Gràcia',color:'#5aa9e0',tret:'Simpàtics',hab:'Les places en contra no t\'afecten. Un cop per partida, el rival et deixa 1 pinya.'},
- {id:'reus',nom:'Xiquets de Reus',color:'#d2385a',tret:'Robustos',hab:'La moneda de risc només fa llenya si el castell té 2 nervis o més.'},
- {id:'xtgn',nom:'Xiquets de Tarragona',color:'#c0392b',tret:'Antics',hab:'Pots pujar de pis un castell el mateix torn que el poses.'},
- {id:'moixi',nom:'Moixiganguers d\'Igualada',color:'#5a2d82',tret:'Jove promesa',hab:'A partir del 3r intent, els teus castells necessiten 1 pinya menys.'},
- {id:'spsp',nom:'Xiquets de Sant Pere i Sant Pau',color:'#3c78b5',tret:'Tècnics, bon pilar',hab:'Els pilars necessiten 1 pinya menys i sumen +10. Les posicions tenen doble efecte.'},
- {id:'saballuts',nom:'Castellers de Sabadell',color:'#2f5fa8',tret:'Irregulars',hab:'Quan poses un castell a plaça tires una moneda: cara, necessita 1 pinya menys; creu, res.'},
- {id:'marrecs',nom:'Marrecs de Salt',color:'#e2b417',tret:'Lluny',hab:'El rival no et pot posar nervis, però comences amb 1 carta menys a la mà.'}
+ {id:'gracia',nom:'Castellers de la Vila de Gràcia',color:'#1c2f5e',tret:'Simpàtics',hab:'Les places en contra no t\'afecten. Un cop per partida, el rival et deixa 1 pinya.'},
+ {id:'reus',nom:'Xiquets de Reus',color:'#9a6a3e',tret:'Robustos',hab:'La moneda de risc només fa llenya si el castell té 2 nervis o més.'},
+ {id:'xtgn',nom:'Xiquets de Tarragona',color:'#d42a35',tret:'Antics',ratlles:1,hab:'Pots pujar de pis un castell el mateix torn que el poses.'},
+ {id:'moixi',nom:'Moixiganguers d\'Igualada',color:'#7f5fb0',tret:'Jove promesa',hab:'A partir del 3r intent, els teus castells necessiten 1 pinya menys.'},
+ {id:'spsp',nom:'Xiquets de Sant Pere i Sant Pau',color:'#5fb5a3',tret:'Tècnics, bon pilar',hab:'Els pilars necessiten 1 pinya menys i sumen +10. Les posicions tenen doble efecte.'},
+ {id:'saballuts',nom:'Castellers de Sabadell',color:'#5aa84a',tret:'Irregulars',hab:'Quan poses un castell a plaça tires una moneda: cara, necessita 1 pinya menys; creu, res.'},
+ {id:'marrecs',nom:'Marrecs de Salt',color:'#7cc3ea',tret:'Lluny',hab:'El rival no et pot posar nervis, però comences amb 1 carta menys a la mà.'}
 ];
-const LV={'2de6':1,'Pde5':1,'9de6':2,'4de7':2,'3de7':2,'4de7a':3,'3de7a':3,'7de7':4,'5de7':4,'7de7a':4,'5de7a':4,'9de7':5,'2de7':6,'4de8':6,'Pde6':7,'3de8':7,'7de8':8,'2de8f':8,'Pde7f':8,'5de8':9,'4de8a':9,'3de8a':9,'7de8a':9,'5de8a':9,'4de9f':10,'3de9f':10,'9de8':11,'2de9fm':12,'Pde8fm':12,'7de9f':13,'5de9f':13,'4de9fa':13,'3de9fa':13,'4de9sf':14,'2de8sf':14,'3de10fm':14,'4de10fm':15,'9de9f':15,'2de9sm':16,'Pde9fmp':16,'3de9sf':16,'Pde7sf':16,'2de10fmp':17,'4de10sm':17,'3de10sm':17};
+const LV={'2de6':1,'Pde5':1,'9de6':2,'4de7':2,'3de7':2,'4de7a':3,'3de7a':3,'7de7':4,'5de7':4,'7de7a':4,'5de7a':4,'9de7':5,'3de7s':5,'2de7':6,'4de8':6,'Pde6':7,'3de8':7,'7de8':8,'2de8f':8,'Pde7f':8,'5de8':9,'4de8a':9,'3de8a':9,'7de8a':9,'5de8a':9,'4de9f':10,'3de9f':10,'9de8':11,'2de9fm':12,'3de8s':12,'Pde8fm':12,'7de9f':13,'5de9f':13,'4de9fa':13,'3de9fa':13,'4de9sf':14,'2de8sf':14,'3de10fm':14,'4de10fm':15,'9de9f':15,'2de9sm':16,'Pde9fmp':16,'3de9sf':16,'Pde7sf':16,'2de10fmp':17,'4de10sm':17,'3de10sm':17};
 const BASICS=['3de7','4de7','2de6','Pde5','5de7','7de7','9de6'];
-const FAMN={'3':'Del 3','4':'Del 4','2':'Del 2','P':'Pilars','5':'Del 5','7':'Del 7','9':'Del 9'};
+const FAMN={'3':'Del 3','4':'Del 4','2':'Del 2','P':'Pilars i per sota','5':'Del 5','7':'Del 7','9':'Del 9'};
 const GRUP=l=>l<=2?1:l<=4?2:l<=7?3:l<=9?4:l===10?5:l<=13?6:7;
 const PINYA=l=>[0,1,1,2,2,3,4,5][GRUP(l)];
 const C={};
 for(const n in LV){
-  const m=n.match(/^(\d|P)de(\d+)(.*)$/),fam=m[1],pis=+m[2],suf=m[3],l=LV[n];
-  const ty=[];if(fam==='P')ty.push('Pilar');if('579'.includes(fam))ty.push('Compost');
+  const m=n.match(/^(\d|P)de(\d+)(.*)$/),sota=m[3]==='s',fam=sota?'P':m[1],w0=m[1],pis=+m[2],suf=m[3],l=LV[n];
+  const ty=[];if(sota)ty.push('Per sota');else if(fam==='P')ty.push('Pilar');if('579'.includes(fam))ty.push('Compost');
   if(suf==='a')ty.push('Amb pilar');if(suf==='f')ty.push('Folrat');if(suf==='fa')ty.push('Folrat','Amb pilar');
   if(suf.startsWith('fm'))ty.push('Amb manilles');if(suf==='sf'||suf==='sm')ty.push('Net');if(!ty.length)ty.push('Base');
-  const sp=[];if(suf.startsWith('f'))sp.push('F');if(suf.startsWith('fm'))sp.push('M');if(suf==='fmp')sp.push('P');
-  C[n]={id:n,k:'castell',nom:n,fam,pis,suf,lv:l,gr:GRUP(l),pin:PINYA(l),sp,ty,basic:BASICS.includes(n),branch:/a|s/.test(suf)};
+  const sp=[];if(suf.startsWith('f')||suf==='sm')sp.push('F');if(suf.startsWith('fm'))sp.push('M');if(suf==='fmp')sp.push('P');
+  C[n]={id:n,k:'castell',nom:n,fam,w0,pis,suf,lv:l,gr:GRUP(l),pin:PINYA(l),sp,ty,basic:BASICS.includes(n),branch:/a|s/.test(suf)};
 }
 const X=(id,k,nom,tx,o={})=>C[id]=Object.assign({id,k,nom,tx},o);
 X('pinya','energia','Pinya','Energia bàsica. Sense límit de còpies.',{e:'pinya'});
@@ -265,9 +265,11 @@ const best=id=>{const o=S.col[id]||{};for(const r of['G','D','H','R','C'])if(o[r
 /* ---------- DIBUIX ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-function persona(x,y,w,h,col){return `<rect x="${x-w/2}" y="${y-h*.72}" width="${w}" height="${h*.72}" rx="${w*.25}" fill="${col}"/><rect x="${x-w/2}" y="${y-h*.32}" width="${w}" height="${h*.12}" fill="#141318"/><circle cx="${x}" cy="${y-h*.86}" r="${Math.min(w*.32,h*.16)}" fill="#e7c3a1"/>`}
+const RAT='#d42a35',STR=c=>c===RAT?'url(#mtl)':c,DEFS=`<defs><pattern id="mtl" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><rect width="3.2" height="3.2" fill="#fff"/><rect width="1.9" height="3.2" fill="${RAT}"/></pattern></defs>`;
+function ratlles(x,y,w,h){let r=`<rect x="${x-w/2}" y="${y-h*.72}" width="${w}" height="${h*.72}" rx="${w*.25}" fill="#fff"/>`;const n=Math.max(2,Math.round(w/1.6)),sw=w/n;for(let k=0;k<n;k+=2)r+=`<rect x="${x-w/2+k*sw}" y="${y-h*.72}" width="${sw}" height="${h*.72}" fill="${RAT}"/>`;return r}
+function persona(x,y,w,h,col){return (col===RAT?ratlles(x,y,w,h):`<rect x="${x-w/2}" y="${y-h*.72}" width="${w}" height="${h*.72}" rx="${w*.25}" fill="${col}"/>`)+`<rect x="${x-w/2}" y="${y-h*.32}" width="${w}" height="${h*.12}" fill="#141318"/><circle cx="${x}" cy="${y-h*.86}" r="${Math.min(w*.32,h*.16)}" fill="#e7c3a1"/>`}
 function castellSVG(c,col){
-  const W=100,H=110,fl=[];const w=c.fam==='P'?1:c.fam==='2'?2:+c.fam;
+  const W=100,H=110,fl=[];const w=c.w0==='P'?1:c.w0==='2'?2:+c.w0;
   if(w===1)for(let i=0;i<c.pis;i++)fl.push(1);
   else if(w===2){for(let i=0;i<c.pis-2;i++)fl.push(2);fl.push(1,1)}
   else{for(let i=0;i<c.pis-3;i++)fl.push(w);fl.push(2,1,1)}
@@ -297,7 +299,7 @@ function iconSVG(c,col){
   return `<svg viewBox="0 0 100 110">${s}</svg>`;
 }
 function cardHTML(id,o={}){
-  const c=C[id],r=o.r||(o.mine?best(id):(c.hist?'H':'C')),col=o.col||S.c||'#9b6fb5';
+  const c=C[id],r=o.r||(o.mine?best(id):(c.hist?'H':'C')),col=o.col||S.c||'#b07aa8';
   const cls=`card r-${r} ${o.miss?'miss':''} ${o.cls||''}`,st=`--cc:${col};${o.w?`--w:${o.w}px`:''}`;
   const rb=r!=='C'&&!o.norb?`<span class="rb">${RN[r]}</span>`:'';
   const att=o.uid?` data-uid="${o.uid}"`:` data-id="${id}"`;
@@ -313,10 +315,11 @@ function sheet(html,cls=''){$('#ovl').innerHTML=`<div class="ov ${cls}"><div cla
 const closeSheet=()=>{$('#ovl').innerHTML=''};
 
 /* ---------- VISTES ---------- */
+const MATAL='repeating-linear-gradient(90deg,#d42a35 0 4px,#fff 4px 8px)';
 const VIEWS=['vColla','vMenu','vSobres','vAlbum','vMazo','vNormes','vJoc'];
 function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));$('#bHome').classList.toggle('hide',v==='vMenu'||(v==='vColla'&&!S.colla));$('#bar').classList.toggle('hide',v!=='vJoc');window.scrollTo(0,0)}
-function applyColor(){const k=colla(S.colla);S.c=k?k.color:'#9b6fb5';document.documentElement.style.setProperty('--c',S.c);$('#sub').textContent=k?k.nom:'Joc de cartes casteller · prototip'}
-function renderColles(){$('#collaList').innerHTML=COLLES.map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}"><i class="sw" style="background:${k.color}"></i><div><b>${k.nom}</b><span><b style="display:inline">${k.tret}.</b> ${k.hab}</span></div></button>`).join('')}
+function applyColor(){const k=colla(S.colla);S.c=k?k.color:'#b07aa8';document.documentElement.style.setProperty('--c',S.c);const tp=document.querySelector('.top');tp.style.background=k&&k.ratlles?MATAL:'';tp.classList.toggle('rat',!!(k&&k.ratlles));$('#sub').textContent=k?k.nom:'Joc de cartes casteller · prototip'}
+function renderColles(){$('#collaList').innerHTML=COLLES.map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}"><i class="sw" style="background:${k.ratlles?MATAL:k.color}"></i><div><b>${k.nom}</b><span><b style="display:inline">${k.tret}.</b> ${k.hab}</span></div></button>`).join('')}
 $('#collaList').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.colla=b.dataset.c;save();applyColor();menu()});
 function menu(){
   const k=colla(S.colla);show('vMenu');
