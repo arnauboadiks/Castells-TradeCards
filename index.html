@@ -94,54 +94,60 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .card .cnt{position:absolute;bottom:2.1em;right:.4em;background:var(--faixa);color:#fff;border-radius:1em;font-size:.62em;padding:0 .45em;font-weight:800}
 .back{background:var(--c);border-color:var(--faixa);align-items:center;justify-content:center;background-image:repeating-linear-gradient(135deg,transparent 0 .7em,rgba(255,255,255,.18) .7em 1.4em)}
 .back b{background:var(--faixa);color:#fff;padding:.2em .7em;border-radius:1em;font:400 1.3em "Lilita One"}
-/* Partida: tot en una pantalla */
+/* Partida: tot en una pantalla, només l'essencial */
 body.ingame .top{display:none}
-#joc{max-width:560px;margin:0 auto;height:calc(100dvh - 74px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:6px 10px 0;gap:4px}
-.tb{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;font-weight:800}
-.chip{min-height:34px;padding:0 12px;font-size:14px;border-width:1.5px}
-.plc{background:var(--terra);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rvz{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:16px;background:color-mix(in srgb,var(--rc) 9%,transparent)}
-.who{font:400 17px "Lilita One",sans-serif;line-height:1.05;display:block}
-.rvz .who{color:var(--rc)}.mez .who{color:var(--c)}
-.num{font:400 34px "Lilita One",sans-serif;line-height:1}
-.num small{font:800 12px Nunito;color:var(--mut)}
-.ints{display:flex;gap:3px;align-items:center;font-size:11px;font-weight:800;color:var(--mut);margin-top:3px;flex-wrap:wrap}
-.ints i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
-.ints i.on{background:var(--ink)}.ints i.p{border-radius:2px;margin-left:4px}
-.inf{flex:1;min-width:0}
-.mini{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.35}
-.scs{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
-.scs span{font-size:11px;font-weight:800;background:var(--panel);border-radius:999px;padding:0 7px;border:1px solid var(--line)}
-.scs span.x{text-decoration:line-through;opacity:.55}
-.scene{flex:1;min-height:0;position:relative;border-radius:20px;overflow:hidden;background:var(--fac) center bottom 22%/120% 55% no-repeat,linear-gradient(to top,var(--terra) 0 24%,color-mix(in srgb,var(--c) 10%,var(--bg)) 24%);display:flex;flex-direction:column}
-.scene .hint{margin:8px 8px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px)}
-.stage{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:8px}
-.stage .inplay .card{--w:min(31vw,128px)}
-.me-info{display:flex;flex-direction:column;gap:3px;align-self:stretch;justify-content:flex-end;max-width:52%}
-.stat{font-size:13px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border-radius:10px;padding:4px 8px}
-.stat.ok{color:#fff;background:#178245}
+#joc{max-width:520px;margin:0 auto;height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:8px 12px 0;gap:8px}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.chip{min-height:38px;min-width:44px;padding:0 10px;font-size:18px;border-width:1.5px}
+.plc{background:var(--terra);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn{white-space:nowrap;color:var(--mut)}
+.rvz{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:18px;background:color-mix(in srgb,var(--rc) 10%,transparent);cursor:pointer}
+.rvz .inf{flex:1;min-width:0}
+.who{font:400 16px "Lilita One",sans-serif;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rc)}
+.row1{display:flex;align-items:center;gap:12px}
+.num{font:400 32px "Lilita One",sans-serif;line-height:1}
+.dts{display:inline-flex;gap:4px;align-items:center}
+.dts i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;opacity:.8}
+.dts i.on{background:currentColor}.dts i.p{border-radius:2px;margin-left:5px}
+.rvc{position:relative;flex:none}
+.scene{flex:1;min-height:0;position:relative;border-radius:22px;overflow:hidden;background:var(--fac) center bottom 22%/120% 55% no-repeat,linear-gradient(to top,var(--terra) 0 24%,color-mix(in srgb,var(--c) 10%,var(--bg)) 24%);display:flex}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
+.stage .inplay .card,.stage .empty.big{--w:min(36vw,150px,calc((100dvh - 470px) * .71));width:var(--w)}
+.empty.big{font-size:13px}
+.me-info{display:flex;flex-direction:column;gap:6px;align-items:flex-start;color:var(--ink)}
+.me-info .num{font-size:44px}
+.me-info .mut{font-size:13px;font-weight:700;margin-top:-6px}
+.pic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;max-width:130px}
+.pic i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--c);background:transparent}
+.pic i.on{background:var(--c)}
+.pic b{font:800 12px Nunito;width:22px;height:22px;border-radius:6px;border:2px dashed var(--ink);display:flex;align-items:center;justify-content:center;opacity:.6}
+.pic b.on{background:var(--faixa);color:#fff;border-style:solid;border-color:var(--faixa);opacity:1}
+.pic em{font-style:normal;font-weight:800;font-size:12px;color:var(--mut)}
 .inplay{position:relative;flex:none}
-.att{display:flex;flex-wrap:wrap;gap:3px}
-.att span{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:10px;background:var(--faixa);color:#fff}
+.att{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.att span{font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;background:var(--faixa);color:#fff}
 .att span.p{background:var(--cc,var(--c))}
-.nerv{position:absolute;top:-6px;left:-6px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:0 7px;font-size:12px;z-index:3;box-shadow:0 1px 0 #000}
-.empty{border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;font-weight:700;text-align:center;padding:6px;flex:none;aspect-ratio:5/7}
-.benchz{display:flex;gap:6px;align-items:flex-end}
-.benchz .lab,.handz .lab{font-size:11px;font-weight:800;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);flex:none}
-.benchz .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
-.benchz .slots .card{--w:100%;width:100%;font-size:calc((min(100vw,560px) - 70px)/5/11)}
-.benchz .slots .empty{width:100%}
-.handz{display:flex;gap:6px;align-items:center}
-.hand{display:flex;overflow-x:auto;padding:8px 4px 6px;flex:1;scroll-snap-type:x proximity}
-.hand{gap:7px}.hand .card{scroll-snap-align:start;transition:transform .15s}
-.hand .card:active{transform:translateY(-6px)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:20}
-.bar button{flex:1;max-width:190px;padding:0 8px;min-height:50px}
-.hint{display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--c) 14%,var(--bg));border-radius:14px;padding:7px 10px;font-size:13.5px;line-height:1.3}
-.hint b{flex:1;font-weight:800}.hint button{min-height:30px;padding:0 10px;font-size:12px;border-width:1.5px}
+.nerv{position:absolute;top:-8px;right:-8px;background:#e0412f;color:#fff;font-weight:800;border-radius:12px;padding:1px 8px;font-size:12px;z-index:3;box-shadow:0 1px 0 #000}
+.empty{border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:700;text-align:center;padding:6px;flex:none;aspect-ratio:5/7}
+.benchz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 6%}
+.benchz .card{--w:100%;width:100%;font-size:calc((min(100vw,520px) - 24px) * .88 / 5 / 11)}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity}
+.hand .card{scroll-snap-align:start}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:20}
+.bar button{flex:1;max-width:240px;min-height:52px}
+.hint{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.3;color:var(--ink);padding:0 4px 2px}
+.hint b{flex:1;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hint button{min-height:28px;min-width:28px;padding:0;font-size:12px;border-width:1.5px}
 .glow{outline:3px solid var(--or);outline-offset:2px;animation:gl 1.2s ease-in-out infinite}
 @keyframes gl{50%{outline-color:transparent}}
-@media(max-height:680px){.rvz .inplay .card{--w:46px}.stage .inplay .card{--w:min(27vw,104px)}}
+/* jugada del rival */
+.rplay{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(20,16,24,.35);cursor:pointer}
+.rplay .pn{background:var(--bg);border-radius:24px;padding:18px 20px 14px;text-align:center;max-width:300px;box-shadow:0 10px 30px rgba(0,0,0,.25);border-top:8px solid var(--rc);animation:pop .25s ease-out}
+.rplay .pn .card{--w:120px;margin:10px auto 6px}
+.rplay .pn p{margin:6px 0 0;font-weight:800;font-size:17px}
+.rplay .pn .pts{font:400 40px "Lilita One";color:var(--rc)}
+.rplay small{display:block;color:var(--mut);font-size:12px;margin-top:8px}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:none;opacity:1}}
 /* Fulls i modals */
 .ov{position:fixed;inset:0;background:rgba(20,16,24,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
@@ -159,7 +165,7 @@ body.ingame .top{display:none}
 .deckrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 .deckrow button{min-width:44px;min-height:40px;padding:0;border-width:1.5px}
 .decktop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
-.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--faixa);color:#fff;padding:12px 18px;border-radius:999px;z-index:80;font-weight:700;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--faixa);color:#fff;padding:12px 18px;border-radius:16px;width:max-content;z-index:80;font-weight:700;max-width:92vw;text-align:center}
 .rules h3{margin-top:26px;margin-bottom:6px}
 .rules li{margin:5px 0}
 .tut .tv{display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin:14px 0}
@@ -219,7 +225,7 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 
 <section id="vJoc" class="hide"><div id="joc"></div></section>
 </main>
-<div id="bar" class="bar hide"><button id="bInt" class="pri">Intentar</button><button id="bDes">Desmuntar</button><button id="bFi" class="dark">Acabar torn</button></div>
+<div id="bar" class="bar hide"><button id="bInt" class="pri">Descarregar</button><button id="bDes" class="hide">Desmuntar</button><button id="bFi" class="dark">Acabar torn</button></div>
 <div id="ovl"></div>
 
 <script>
@@ -506,7 +512,7 @@ function addNerv(i,n,why){const p=P(i),x=p.pl;if(!x)return;
   for(let k=0;k<n;k++){if(p.festa>0){p.festa--;log(`${short(i)}: la festa anul·la un nervi.`);continue}x.nerv++;if(p.cid==='capgrossos'&&p.hand.length<6){draw(p,1);log(`${short(i)}: els Capgrossos no defalleixen i roben 1 carta.`)}}
   log(`${short(i)}: +${n} nervi${n>1?'s':''} al ${x.id}${why?' ('+why+')':''}.`)}
 const short=i=>i===0?'Tu':'Rival';
-function toPlaca(i,x){const p=P(i);p.pl=x;x.placed=G.tick;if(p.carry&&p.carry.length){x.att.push(...p.carry);p.carry=[]}
+function toPlaca(i,x){const p=P(i);G.lc=x.id;p.pl=x;x.placed=G.tick;if(p.carry&&p.carry.length){x.att.push(...p.carry);p.carry=[]}
   if(p.cid==='saballuts'){const cara=Math.random()<.5;x.sab=cara?1:0;const rb=!cara&&p.hand.length<4;if(rb)draw(p,1);log(`${short(i)}: moneda dels Saballuts: ${cara?'cara, 1 pinya menys':rb?'creu, roben 1 carta':'creu, res'}.`)}}
 function canPlaceBasic(p){return p.bench.length<5||!p.pl}
 function evoTargets(i,card){const p=P(i),t=C[card.id];if(t.k!=='castell'||t.basic)return[];
@@ -519,17 +525,17 @@ function energyTargets(i,card){const p=P(i),e=C[card.id].e;if(p.energy>=energyMa
 function posTargets(i,card){const p=P(i);return [p.pl,...p.bench].filter(x=>x&&!x.pos.some(q=>q.id===card.id))}
 function removeHand(p,card){p.hand=p.hand.filter(c=>c.u!==card.u)}
 /* accions; retornen text o null si no es pot */
-function actPlace(i,card){const p=P(i);removeHand(p,card);const x=inplay(card);if(!p.pl){toPlaca(i,x);log(`${short(i)}: ${card.id} a plaça.`)}else{p.bench.push(x);log(`${short(i)}: ${card.id} als assajats.`)}}
-function actEvo(i,card,x){const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
-function actEnergy(i,card,x){const p=P(i);removeHand(p,card);x.att.push(card);p.energy++;log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`)}
-function actPos(i,card,x){const p=P(i);removeHand(p,card);x.pos.push(card);log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`);if(C[card.id].hist)histPlayed(i)}
+function actPlace(i,card){G.lc=card.id;const p=P(i);removeHand(p,card);const x=inplay(card);if(!p.pl){toPlaca(i,x);log(`${short(i)}: ${card.id} a plaça.`)}else{p.bench.push(x);log(`${short(i)}: ${card.id} als assajats.`)}}
+function actEvo(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);const old=x.id;p.vest.push({u:UID++,id:old});x.id=card.id;x.u=card.u;x.evo=G.tick;log(`${short(i)}: puja de pis ${old} → ${card.id}.`)}
+function actEnergy(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.att.push(card);p.energy++;log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`)}
+function actPos(i,card,x){G.lc=card.id;const p=P(i);removeHand(p,card);x.pos.push(card);log(`${short(i)}: ${C[card.id].nom} al ${x.id}.`);if(C[card.id].hist)histPlayed(i)}
 function histPlayed(i){const p=P(i);if(p.cid==='vella'){p.hb+=10;log(`${short(i)}: la Vella suma +10 al proper castell per la Històrica.`)}}
 function canPlay(i,card){const p=P(i),c=C[card.id];
   if(c.k==='cap'){if(p.cap)return false;if(card.id==='canvi')return !!p.pl&&p.bench.length>0;if(card.id==='crida')return p.deck.some(d=>d.id==='pinya');if(card.id==='emprenyat')return p.lastLl;return true}
   if(c.k==='material'){if(card.id==='toc')return !!(p.pl&&p.pl.nerv);if(card.id==='faixa')return !!p.pl;return true}
   if(c.k==='temps'){const x=O(i).pl;if(!x)return false;const xc=C[x.id];if(x.pos.some(q=>q.id==='vents'))return false;if(c.weak==='Pilar'&&xc.ty.includes('Folrat'))return false;return xc.ty.includes(c.weak)}
   return false}
-function actPlay(i,card,tgt){const p=P(i),c=C[card.id];removeHand(p,card);p.vest.push(card);
+function actPlay(i,card,tgt){G.lc=card.id;const p=P(i),c=C[card.id];removeHand(p,card);p.vest.push(card);
   if(c.k==='cap')p.cap=true;
   switch(card.id){
    case'assaig':draw(p,3);log(`${short(i)}: Assaig de dijous, roba 3 cartes.`);break;
@@ -571,7 +577,7 @@ async function attempt(i){
     if(p.cid==='minyons'&&!pil&&c.lv>=3){draw(p,1);log(`${short(i)}: festa! Roba 1 carta.`)}}
   if(RULES.keep){p.carry.push(...x.att);p.vest.push(...x.pos,{u:x.u,id:x.id})}else p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;G.lastRes={i,res,id:x.id,pts};
 }
-function desmuntar(i){const p=P(i),x=p.pl;if(!x||!intentOk(p,x))return;if(isPilar(x))p.pi--;else p.ci--;
+function desmuntar(i){const p=P(i),x=p.pl;G.lc=x&&x.id;if(!x||!intentOk(p,x))return;if(isPilar(x))p.pi--;else p.ci--;
   p.sc.push({id:x.id,pts:0,pil:isPilar(x),r:'desmuntat'});x.nerv=0;x.sab=0;
   if(p.cid==='barcelona'){x.tossut=true;log(`${short(i)}: desmunta el ${x.id}, però els tossuts el tornaran a provar.`);return}
   if(p.cid==='capgrossos'){p.minus++;log(`${short(i)}: desmunta el ${x.id} sense perdre pinya.`)}
@@ -580,10 +586,24 @@ function desmuntar(i){const p=P(i),x=p.pl;if(!x||!intentOk(p,x))return;if(isPila
 function retirar(i){const p=P(i),x=p.pl;p.vest.push(...x.att,...x.pos,{u:x.u,id:x.id});p.pl=null;log(`${short(i)}: retira el ${x.id}.`)}
 const done=p=>p.ci===0&&p.pi===0||p.turns>=MAXT;
 
+
+function rivalPanel(lines,cid,ms){return new Promise(res=>{const k=colla(P(1).cid);
+  const txt=lines.map(t=>t.replace(/^Rival: /,'')).filter(t=>!/^torn de/.test(t)||lines.length===1);
+  const main=txt[txt.length-1]||'',m=main.match(/(\d+) punts/),big=/DESCARREGAT|carregat|LLENYA/.test(main);
+  const head=lines[0].startsWith('Rival: torn de')?`<h3 style="color:${k.color}">Juga ${esc(k.nom)}</h3>`:'';
+  const card=cid&&C[cid]&&!head?cardHTML(cid,{col:k.color,r:'C',w:120}):'';
+  const el=document.createElement('div');el.className='rplay';
+  el.innerHTML=`<div class="pn">${head}${card}${big&&m?`<div class="pts">+${m[1]}</div>`:''}${txt.filter(t=>!/^torn de/.test(t)).map(t=>`<p>${esc(t.replace(/, \d+ punts.*$/,''))}</p>`).join('')}<small>${G.quick?'':'Toca per anar més de pressa'}</small></div>`;
+  document.body.appendChild(el);let done=false;const fin=()=>{if(done)return;done=true;el.remove();res()};
+  el.onclick=()=>{G.quick=true;fin()};
+  setTimeout(fin,G.quick?260:(ms||(big?1700:1150)))})}
 /* ---------- IA DEL RIVAL ---------- */
 function cpuDeck(){const d={...STARTER};return d}
 async function cpuTurn(i){
-  const p=P(i),o=O(i),step=async()=>{if(!G.fast){renderGame();await sleep(450)}};
+  const p=P(i),o=O(i);let mark=G.log.length?G.log[0]:null;G.quick=false;
+  const step=async()=>{if(G.fast)return;renderGame();const fresh=[];for(const t of G.log){if(t===mark)break;fresh.push(t)}mark=G.log[0];G.lc0=G.lc;G.lc=null;if(fresh.length)await rivalPanel(fresh.reverse(),G.lc0)};
+  if(toastEl){toastEl.remove();toastEl=null}
+  if(!G.fast)await rivalPanel(['Rival: torn de '+colla(p.cid).nom],null,700);
   if(p.cid==='sants'&&p.deck.length>1){const top=p.deck.splice(0,3),hasC=p.hand.some(c=>C[c.id].k==='castell');const sc=c=>C[c.id].k==='castell'?(hasC?1:3):C[c.id].k==='energia'?2:0;top.sort((a,b)=>sc(b)-sc(a));p.deck.unshift(...top)}
   // treure castell sense intents
   if(p.pl&&!intentOk(p,p.pl)){retirar(i);await step()}
@@ -660,26 +680,31 @@ function ipHTML(i,x,w){const p=P(i),n=x.att.length+x.pos.length;
   return `<div class="inplay">${x.nerv?`<span class="nerv">${effNerv(i,x)} nervi${effNerv(i,x)===1?'':'s'}</span>`:''}${cardHTML(x.id,{mine:i===0,w,uid:'p'+x.u,col:colla(p.cid).color,r:i===0?best(x.id):'C'})}${w&&w<90&&n?`<span class="cnt" style="bottom:4px;right:4px;font-size:10px">${pinyaOf(x)}P</span>`:''}</div>`}
 const intsHTML=p=>`<div class="ints">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i>&nbsp;${p.ci} castell${p.ci===1?'':'s'} + ${p.pi} pilar</div>`;
 const scsHTML=p=>`<div class="scs">${p.sc.map(s=>`<span class="${s.pts?'':'x'}">${s.id}${s.pil?' pilar':''} ${s.r==='llenya'?'llenya':s.r==='desmuntat'?'desm.':s.pts}</span>`).join('')}</div>`;
+function pinyaIcons(i,x){const s=status(i,x),c=C[x.id],h=Math.min(s.h,s.n),ex=Math.max(0,s.h-s.n);
+  return `<div class="pic">${Array.from({length:s.n},(_,k)=>`<i class="${k<h?'on':''}"></i>`).join('')}${ex?`<em>+${ex}</em>`:''}${c.sp.map(sp=>`<b class="${hasSp(x,sp)?'on':''}">${sp}</b>`).join('')}</div>`}
+function rivalLast(){const l=G.log.find(t=>t.startsWith('Rival'));return l?l.replace('Rival: ',''):''}
 function renderGame(){if(!G)return;const me=P(0),rv=P(1),myTurn=G.turn===0&&!G.over,tm=total(me),tr=total(rv),kr=colla(rv.cid),km=colla(me.cid);
-  const rpl=rv.pl?ipHTML(1,rv.pl,58):`<div class="empty" style="width:58px">Plaça buida</div>`;
-  const rst=rv.pl?`<div class="mini">${esc(statusText(1,rv.pl))}</div>`:'';
-  const x=me.pl,s=x?status(0,x):null;
-  const mpl=x?ipHTML(0,x,0):`<div class="empty" style="width:min(31vw,128px)">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`;
-  const slots=Array.from({length:5},(_,k)=>me.bench[k]?ipHTML(0,me.bench[k],60):`<div class="empty">assaig</div>`).join('');
-  $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu">Menú</button><span class="plc" id="plc">${G.placa.nom} ›</span><span style="white-space:nowrap">${myTurn?'Et toca':'Juga el rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</span></div>
-  <div class="rvz"><div class="inf"><b class="who">${kr.nom}</b><div class="num">${tr.t}<small> punts${tr.full?'':' (×½ de moment)'}</small></div>${intsHTML(rv)}${scsHTML(rv)}<div class="mini">Mà ${rv.hand.length} · Mazo ${rv.deck.length}${rv.bench.length?` · ${rv.bench.length} assajats`:''}</div>${(()=>{const l=G.log.find(t=>t.startsWith('Rival'));return l?`<div class="mini" style="color:var(--ink)">${esc(l.replace('Rival: ','Ha fet: '))}</div>`:''})()}</div><div>${rpl}${rst}</div></div>
-  <div class="scene">${hintHTML()}<div class="stage">${mpl}<div class="me-info"><b class="who">${km.nom}</b><div class="num">${tm.t}<small> punts${tm.full?'':' (×½ de moment)'}</small></div>${intsHTML(me)}${scsHTML(me)}${x?`${attHTML(0,x)}<div class="stat ${s.can==='desc'?'ok':''}">${esc(statusText(0,x))}</div>`:me.carry.length?`<div class="stat">${me.carry.length} cartes de pinya t'esperen a plaça per al castell següent</div>`:''}</div></div></div>
-  <div class="benchz"><span class="lab">Assajats</span><div class="slots">${slots}</div></div>
-  <div class="handz"><span class="lab">Mà ${me.hand.length}</span><div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:84,uid:c.u})).join('')}</div></div>
-  <div class="mini" style="text-align:center;padding-bottom:4px">Mazo ${me.deck.length} · pinya unida aquest torn ${me.energy}/${energyMax(me)}${me.festa?' · festa '+me.festa:''}</div>`;
-  $('#bInt').disabled=!myTurn||!s||!s.can;$('#bInt').textContent=s&&s.can==='carr'?'Carregar':'Descarregar';
-  $('#bDes').disabled=!myTurn||!x||!s.intent;$('#bDes').textContent='Desmuntar';
-  if(x&&!s.intent&&myTurn){$('#bDes').disabled=false;$('#bDes').textContent='Retirar'}
-  $('#bFi').disabled=!myTurn;
+  const x=me.pl,s=x?status(0,x):null,ne=x?effNerv(0,x):0;
+  const dots=p=>`<span class="dts">${Array.from({length:5},(_,j)=>`<i class="${j<p.ci?'on':''}"></i>`).join('')}<i class="p ${p.pi?'on':''}"></i></span>`;
+  const rne=rv.pl?effNerv(1,rv.pl):0;
+  const slots=Array.from({length:5},(_,k)=>me.bench[k]?ipHTML(0,me.bench[k],60):`<div class="empty"></div>`).join('');
+  $('#joc').innerHTML=`<div class="tb"><button class="chip" id="gMenu" aria-label="Menú">☰</button><span class="plc" id="plc">${G.placa.nom}</span><span class="tn">${myTurn?'Et toca':'Rival'} · ${Math.min(me.turns,MAXT)}/${MAXT}</span></div>
+  <div class="rvz" id="rvz"><div class="inf"><b class="who">${esc(kr.nom)}</b><div class="row1"><span class="num">${tr.t}</span>${dots(rv)}</div></div>
+   <div class="rvc">${rv.pl?`${rne?`<span class="nerv">${rne}</span>`:''}${cardHTML(rv.pl.id,{w:52,uid:'p'+rv.pl.u,col:kr.color,r:'C'})}`:`<div class="empty" style="width:52px"></div>`}</div></div>
+  <div class="scene"><div class="stage">${x?`<div class="inplay">${ne?`<span class="nerv">${ne} nervi${ne>1?'s':''}</span>`:''}${cardHTML(x.id,{mine:1,uid:'p'+x.u,col:km.color,r:best(x.id)})}</div>`:`<div class="empty big">${me.bench.length?'Toca un assajat per portar-lo a plaça':'Posa un castell de la mà'}</div>`}
+   <div class="me-info"><span class="num">${tm.t}</span><span class="mut">punts</span>${dots(me)}${x?pinyaIcons(0,x):me.carry.length?`<div class="mut">${me.carry.length} pinyes t'esperen</div>`:''}</div></div></div>
+  <div class="benchz">${slots}</div>
+  <div class="hand" id="hand">${me.hand.map(c=>cardHTML(c.id,{mine:1,w:78,uid:c.u})).join('')}</div>
+  ${hintHTML()}`;
+  const b=$('#bInt');b.classList.toggle('hide',!(myTurn&&s&&s.can));b.textContent=s&&s.can==='carr'?'Carregar':'Descarregar';b.disabled=false;
+  $('#bFi').disabled=!myTurn;$('#bFi').textContent=myTurn?'Acabar torn':'Juga el rival…';
   const h=G.hint;if(h&&h.u){const el=h.u[0]==='#'?$(h.u):$(`#joc [data-uid="${h.u}"]`);if(el)el.classList.add('glow')}
 }
+function rivalSheet(){const rv=P(1),kr=colla(rv.cid),tr=total(rv);
+  sheet(`<h3 style="color:${kr.color}">${esc(kr.nom)}</h3><p><b>${tr.t} punts</b>${tr.full?'':' (de moment, meitat: encara no té 3 castells i 1 pilar)'}<br>Li queden ${rv.ci} intents de castell i ${rv.pi} de pilar.<br>Mà: ${rv.hand.length} cartes · Mazo: ${rv.deck.length} · Assajats: ${rv.bench.length}</p>${scsHTML(rv)}${rv.pl?`<p style="margin-top:10px">Castell a plaça: <b>${rv.pl.id}</b> · ${esc(statusText(1,rv.pl))}</p>`:''}<p class="mut" style="font-size:13px;margin-top:10px"><b>Habilitat:</b> ${kr.hab}</p><div class="acts"><button id="xC">Tancar</button></div>`);$('#xC').onclick=closeSheet}
 $('#joc').addEventListener('click',e=>{if(!G)return;
   if(e.target.closest('#gMenu'))return $('#bHome').onclick();
+  if(e.target.closest('#rvz')&&!e.target.closest('.card'))return rivalSheet();
   if(e.target.closest('#hOff')){S.hints=false;save();toast('Consells amagats. Els pots tornar a activar al Tutorial.');return renderGame()}
   if(e.target.closest('#plc'))return sheet(`<h3>${G.placa.nom}</h3><p>${G.placa.tx}</p><h3 style="margin-top:12px">Últimes jugades</h3><p class="mut" style="font-size:14px">${G.log.map(esc).join('<br>')}</p><div class="acts"><button id="xC">Tancar</button></div>`),$('#xC').onclick=closeSheet;
   const el=e.target.closest('.card');if(!el)return;const uid=el.dataset.uid;
@@ -688,8 +713,10 @@ $('#joc').addEventListener('click',e=>{if(!G)return;
 function inplayMenu(i,x){const p=P(i),my=i===0&&G.turn===0&&!G.over,acts=[];
   if(my&&!p.pl&&p.bench.includes(x)&&intentOk(p,x))acts.push(['Portar a plaça',()=>{p.bench=p.bench.filter(b=>b!==x);toPlaca(0,x);log(`Tu: ${x.id} a plaça.`)}]);
   if(my&&p.cid==='gracia'&&(p.grac||0)<3&&x===p.pl)acts.push([`Demanar 1 pinya prestada (Gràcia, et queden ${3-(p.grac||0)})`,()=>{p.grac=(p.grac||0)+1;x.att.push(mk('pinya'));log('Tu: el rival et deixa 1 pinya.')}]);
+  if(my&&x===p.pl){if(intentOk(p,x))acts.push(['Desmuntar (gasta l\'intent, perds la meitat de la pinya)',()=>desmuntar(0)]);else acts.push(['Retirar aquest castell',()=>retirar(0)])}
+  if(x.att.length||x.pos.length)acts.unshift(null);
   const c=C[x.id];
-  sheet(`<div class="big">${cardHTML(x.id,{mine:i===0,w:140,col:colla(p.cid).color})}<div><p><b>${i?'Castell del rival':x===p.pl?'El teu castell a plaça':'Castell assajat'}</b></p><p class="stat">${statusText(i,x)}</p><p class="mut" style="font-size:14px">${c.pin} pinya base${c.sp.length?' + '+c.sp.join(' + '):''} · Desc. ${c.lv*10} · Carr. ${c.lv*6}${x.nerv?`<br>Nervis: ${x.nerv} (en compten ${effNerv(i,x)})`:''}${placaAgainst(i,x)?'<br>La plaça hi va en contra: +1 pinya':''}</p></div></div><div class="acts">${acts.map((a,j)=>`<button class="pri" data-a="${j}">${a[0]}</button>`).join('')}<button id="xC">Tancar</button></div>`);
+  sheet(`<div class="big">${cardHTML(x.id,{mine:i===0,w:140,col:colla(p.cid).color})}<div><p><b>${i?'Castell del rival':x===p.pl?'El teu castell a plaça':'Castell assajat'}</b></p><p class="stat">${statusText(i,x)}</p><p class="mut" style="font-size:14px">${c.pin} pinya base${c.sp.length?' + '+c.sp.join(' + '):''} · Desc. ${c.lv*10} · Carr. ${c.lv*6}${x.nerv?`<br>Nervis: ${x.nerv} (en compten ${effNerv(i,x)})`:''}${placaAgainst(i,x)?'<br>La plaça hi va en contra: +1 pinya':''}</p></div></div>${x.att.length||x.pos.length?`<p class="mut" style="font-size:14px">Té unides:</p>${attHTML(i,x)}`:''}<div class="acts">${acts.map((a,j)=>a?`<button class="${/Desmuntar|Retirar/.test(a[0])?'':'pri'}" data-a="${j}">${a[0]}</button>`:'').join('')}<button id="xC">Tancar</button></div>`);
   $('#xC').onclick=closeSheet;$('#ovl .acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){acts[+b.dataset.a][1]();closeSheet();renderGame()}})}
 function handMenu(card){const i=0,p=P(0),c=C[card.id],my=G.turn===0&&!G.over,acts=[];
   if(my){
@@ -723,10 +750,10 @@ function tutSteps(){const k=colla(S.colla)||COLLES[0],cw=96;const cc=id=>cardHTM
  {t:'La carta de castell',h:`<div class="tv">${cardHTML('3de9f',{w:150,r:'C',col:k.color})}</div><ul><li><b>N10</b>: el nivell (el subgrup de la taula del concurs).</li><li>Els <b>punts</b> de sota: descarregat / carregat (100 / 60).</li><li>Les <b>boletes</b>: quantes cartes de pinya necessita.</li><li>La <b>F</b> vol dir que també necessita Folre (M = manilles, P = puntals).</li></ul>`},
  {t:'La pinya',h:`<div class="tv">${cc('pinya')}${cc('folre')}</div><p>A cada torn pots unir <b>1 sola carta de pinya</b> (o folre, manilles o puntals) a un castell teu, a plaça o assajat.</p><p>Toca la carta a la mà i tria a quin castell la uneixes.</p>`},
  {t:'Pujar de pis',h:`<div class="tv">${cc('3de7')}<span class="ar">→</span>${cc('3de8')}<span class="ar">→</span>${cc('3de9f')}</div><p>Si tens a la mà el castell següent de la mateixa família, pots <b>pujar de pis</b> un castell que ja era en joc el torn anterior.</p><p>La pinya que ja tenia <b>s'hi queda</b>, i el castell val més punts.</p>`},
- {t:'Descarregar o carregar',h:`<p>Quan el castell a plaça té tota la pinya que demana, toca <b>Descarregar</b>: sumes els punts de descarregat.</p><p>Si només li falta <b>1 pinya</b>, el pots <b>Carregar</b>: sumes menys punts, però no perds l'intent.</p><p><b>Desmuntar</b> gasta l'intent sense puntuar i perds la meitat de la pinya.</p><p>Després tries un castell assajat i el portes a plaça. <b>La pinya es queda a plaça</b> i ajuda el castell següent, com a la realitat.</p>`},
+ {t:'Descarregar o carregar',h:`<p>Quan el castell a plaça té tota la pinya que demana, toca <b>Descarregar</b>: sumes els punts de descarregat.</p><p>Si només li falta <b>1 pinya</b>, el pots <b>Carregar</b>: sumes menys punts, però no perds l'intent.</p><p>Si toques el castell, el pots <b>desmuntar</b>: gasta l'intent sense puntuar i perds la meitat de la pinya.</p><p>Després tries un castell assajat i el portes a plaça. <b>La pinya es queda a plaça</b> i ajuda el castell següent, com a la realitat.</p>`},
  {t:'Els nervis',h:`<p>Cada cop que <b>descarregues</b>, el castell rival a plaça rep <b>1 nervi</b>: necessita 1 pinya més.</p><p>Al rival li passa el mateix amb tu. Pots treure nervis amb el <b>Toc de castells</b>, i els <b>Baixos sòlids</b> n'ignoren un.</p>`},
  {t:'La moneda de risc',h:`<div class="coin">CARA</div><p>Els castells de <b>9 i 10</b> (nivell 10 o més) tiren una moneda per descarregar.</p><ul><li><b>Cara</b>: descarregat.</li><li><b>Creu</b>: només carregat.</li><li><b>Creu amb algun nervi</b>: fa <b>llenya</b>, 0 punts.</li></ul><p>Decidir quan arriscar-te és la gràcia del joc.</p>`},
- {t:'Les altres cartes',h:`<div class="tv">${cc('baixos')}${cc('assaig')}${cc('aigua')}</div><ul><li><b>Posicions</b>: s'uneixen a un castell i l'ajuden.</li><li><b>Cap de colla</b>: només 1 per torn.</li><li><b>Material</b> i <b>temps</b>: tantes com vulguis.</li><li>La <b>plaça</b> (a dalt de tot) té una norma per a les dues colles. Toca-la per llegir-la, i també hi veuràs les últimes jugades.</li></ul>`},
+ {t:'Les altres cartes',h:`<div class="tv">${cc('baixos')}${cc('assaig')}${cc('aigua')}</div><ul><li><b>Posicions</b>: s'uneixen a un castell i l'ajuden.</li><li><b>Cap de colla</b>: només 1 per torn.</li><li><b>Material</b> i <b>temps</b>: tantes com vulguis.</li><li>La <b>plaça</b> (a dalt de tot) té una norma per a les dues colles. Toca-la per llegir-la i veure les últimes jugades. Si toques la franja del rival, en veuràs tots els detalls.</li></ul>`},
  {t:'La teva colla',h:`<p><b>${k.nom}</b></p><p><b>${k.tret}:</b> ${k.hab}</p><p>Cada colla té una habilitat diferent. Durant la partida, la barra de <b>consells</b> et dirà què pots fer a cada moment. La pots amagar quan ja en sàpigues.</p><p>Els <b>sobres</b> són per col·leccionar: totes les cartes es poden fer servir al mazo encara que no les tinguis.</p>`}
  ]}
 function tutorial(i=0){const st=tutSteps(),x=st[i];
@@ -739,7 +766,7 @@ function computeHint(){const p=P(0);if(G.over||G.turn!==0)return null;
  if(!p.pl){const b=p.bench.find(x=>intentOk(p,x));if(b)return H(`Toca el ${b.id} assajat i porta'l a plaça.`,'p'+b.u);
    const okk=c=>C[c.id].ty.includes('Pilar')?p.pi>0:p.ci>0;const bc=p.hand.find(c=>C[c.id].k==='castell'&&C[c.id].basic&&okk(c));if(bc)return H(`Toca el ${bc.id} de la mà i posa'l a plaça.`,String(bc.u));}
  const x=p.pl;
- if(x&&!intentOk(p,x))return H(`Aquest castell ja no es pot intentar. Toca «Retirar» per treure'l.`,'#bDes');
+ if(x&&!intentOk(p,x))return H(`Aquest castell ja no es pot intentar: toca'l i retira'l.`,'p'+x.u);
  if(x){for(const c of p.hand){if(C[c.id].k==='castell'&&evoTargets(0,c).includes(x))return H(`Pots pujar de pis el ${x.id} a ${c.id}: toca la carta. La pinya s'hi queda.`,String(c.u))}}
  if(x&&p.energy<energyMax(p)){const s=status(0,x);
    const sp=s.miss.length&&p.hand.find(c=>C[c.id].e===s.miss[0]&&energyTargets(0,c).includes(x));if(sp)return H(`Al ${x.id} li falta ${C[sp.id].nom}: toca-la i uneix-la.`,String(sp.u));
@@ -750,8 +777,7 @@ function computeHint(){const p=P(0);if(G.over||G.turn!==0)return null;
  if(p.energy<energyMax(p)){const py=p.hand.find(c=>C[c.id].k==='energia'&&energyTargets(0,c).length);if(py)return H(`Encara pots unir una carta de pinya a un castell assajat.`,String(py.u))}
  const pl=p.hand.find(c=>['cap','material','temps'].includes(C[c.id].k)&&canPlay(0,c));if(pl)return H(`Pots jugar ${C[pl.id].nom}: toca-la per veure què fa.`,String(pl.u));
  return H('Ja has fet tot el que podies. Toca «Acabar torn».','#bFi')}
-function hintHTML(){G.hint=null;if(S.hints===false){return ''}const h=computeHint();G.hint=h;if(!h)return '';
- return `<div class="hint"><b>${esc(h.t)}</b><button id="hOff">Amaga</button></div>`}
+function hintHTML(){G.hint=null;if(S.hints===false||G.turn!==0)return '';const h=computeHint();G.hint=h;if(!h)return '';return `<div class="hint"><b>${esc(h.t)}</b><button id="hOff" aria-label="Amaga els consells">✕</button></div>`}
 
 /* ---------- NORMES ---------- */
 function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
