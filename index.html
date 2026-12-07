@@ -1182,7 +1182,7 @@ function startGame(){
   G={p:[newPlayer(S.colla,S.deck,false),newPlayer(rival.id,cpuDeck(rival.id),true)],turn:0,tick:0,log:[],placa:pick(PLACES),rival,over:false,fast:false,faixa:-1};
   document.documentElement.style.setProperty('--rc',rival.color);
   for(const k of [0,1]){const p=P(k);let tries=0;do{p.deck.push(...p.hand);p.hand=[];shuffle(p.deck);draw(p,p.cid==='marrecs'?8:7);tries++}while(!p.hand.some(c=>C[c.id].k==='castell'&&C[c.id].basic)&&tries<20);
-    const b=p.hand.filter(c=>C[c.id].k==='castell'&&C[c.id].basic).sort((a,b)=>C[b.id].lv-C[a.id].lv)[0];if(b){removeHand(p,b);toPlaca(k,inplay(b))}
+    /* no es comença amb cap castell a plaça: cada colla tria quin hi posa */
     if(p.cid==='vella'){const h=mk(pick(HIST));p.hand.push(h)}
     if(p.cid==='jovetgn'){const k2=p.deck.findIndex(d=>d.id==='pinya');if(k2>=0)p.hand.push(...p.deck.splice(k2,1))}}
   log(`Actuació a la ${G.placa.nom}. Comences tu.`);show('vJoc');beginTurn();
