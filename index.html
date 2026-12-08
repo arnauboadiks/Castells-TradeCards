@@ -47,6 +47,9 @@ button.hbtn{border:0;background:none;padding:0;min-width:44px;min-height:44px;di
 .pre .pcol svg{width:52px;height:56px;flex:none}.pre .pcol div{flex:1;min-width:0}.pre .pcol b{display:block;font:400 18px "Russo One",sans-serif}.pre .pcol span{font-size:13px;color:var(--mut);display:block}
 .pre .pcol button{min-height:40px;padding:0 14px;font-size:14px;flex:none}
 .pre .hab{font-size:14px;color:var(--mut);margin:6px 2px 0}.pre .seg{justify-content:center}
+.stp{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 2px}.stp button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;font:400 28px/1 "Russo One",sans-serif}
+.stp div{min-width:150px;text-align:center}.stp b{display:block;font:400 40px/1 "Russo One",sans-serif}.stp span{font-size:13px;color:var(--mut)}
+.ndk{max-height:62dvh;overflow:auto;padding-right:2px}.ndk .fl{margin:10px 0 0;font-weight:700;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.ndk .seg{margin:6px 0}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .wrap{max-width:620px;margin:0 auto;padding:28px 22px 60px}
@@ -416,7 +419,8 @@ body.ingame .top h1{font-size:30px}body.ingame .top small{display:none}body.inga
 <section id="vMazo" class="wrap hide">
   <h2>La teva baralla</h2>
   <p class="mut">Totes les cartes existeixen en versió Comuna, així que pots fer servir qualsevol carta sense haver-la trobat. Les Històriques només si les tens (màxim 2). Màxim 4 còpies de cada carta, excepte la Pinya.</p>
-  <div class="decktop"><b id="deckTot"></b><button id="bReset" class="link">Torna a la baralla inicial</button></div>
+  <div id="deckTabs"></div>
+  <div class="decktop"><b id="deckTot"></b><button id="bReset" class="link"></button></div>
   <div id="deckList"></div>
 </section>
 
@@ -465,7 +469,7 @@ for(const n in LV){
   const sp=[];if(suf.startsWith('f')||suf==='sm')sp.push('F');if(suf.startsWith('fm'))sp.push('M');if(suf==='fmp')sp.push('P');
   C[n]={id:n,k:'castell',nom:n,fam,w0,pis,suf,lv:l,gr:GRUP(l),pin:PINYA(l),sp,ty,basic:BASICS.includes(n),branch:/a|s/.test(suf)};
 }
-{const cs=Object.values(C),ok=new Set(BASICS);let ch=true;const ce=(f,t)=>f.fam===t.fam&&f.id!==t.id&&!t.basic&&t.lv>=f.lv&&(f.pis===t.pis-1||(f.pis===t.pis&&t.branch));
+{const cs=Object.values(C),ok=new Set(BASICS);let ch=true;const ce=(f,t)=>f.fam===t.fam&&f.ty.includes('Pilar')===t.ty.includes('Pilar')&&f.id!==t.id&&!t.basic&&t.lv>=f.lv&&(f.pis===t.pis-1||(f.pis===t.pis&&t.branch));
  while(ch){ch=false;for(const t of cs)if(!ok.has(t.id)&&cs.some(f=>ok.has(f.id)&&ce(f,t))){ok.add(t.id);ch=true}}
  for(const c of cs)c.ret=!ok.has(c.id)}
 const X=(id,k,nom,tx,o={})=>C[id]=Object.assign({id,k,nom,tx},o);
@@ -617,7 +621,7 @@ const KEY='castells-joc-v1';
 let S={};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-  S.col=S.col||{};S.sob=S.sob??3;S.deck=S.deck||{...STARTER};S.st=S.st||{w:0,l:0,t:0};S.hd=S.hd||[];
+  S.col=S.col||{};S.sob=S.sob??3;S.deck=S.deck||{...STARTER};if(!Array.isArray(S.decks)||!S.decks.length){S.decks=[{nom:'Baralla inicial',d:S.deck}];S.dk=0}S.dk=Math.min(S.dk||0,S.decks.length-1);S.deck=S.decks[S.dk].d;S.st=S.st||{w:0,l:0,t:0};S.hd=S.hd||[];
   if(S.day!==today()){if(S.day)S.sob+=2;S.day=today()}if(!S.g14){S.g14=1;S.sob+=5}
   /* baralles antigues: 2 pinyes passen a ser 2 folres més */
   /* base nova: els castells retirats de les baralles es canvien pel bàsic de la seva família */
@@ -797,7 +801,7 @@ const DIFN={1:'Fàcil',2:'Mitjana',3:'Difícil'};const stars=n=>`<i class="st">$
 function camisa(k,sx=''){const f=k.ratlles?'url(#rt'+k.id+sx+')':k.color;return `<svg viewBox="0 0 52 56">${k.ratlles?`<defs><pattern id="rt${k.id}${sx}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><rect width="2.6" height="5" fill="${RAT}"/></pattern></defs>`:''}<path d="M16 4 L26 9 L36 4 L50 13 L44 24 L39 21 L39 36 L13 36 L13 21 L8 24 L2 13 Z" fill="${f}" stroke="#1d1a1f" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 41 L39 41 L39 55 L28 55 L26 48 L24 55 L13 55 Z" fill="#fff" stroke="#1d1a1f" stroke-width="1.5" stroke-linejoin="round"/><rect x="12" y="34" width="28" height="7" fill="#1d1a1f"/><path d="M20 6 L26 14 L32 6" fill="none" stroke="#1d1a1f" stroke-width="1.5"/></svg>`}
 const CURT={minyons:'Minyons',vella:'Vella de Valls',joves:'Joves de Valls',verds:'Vilafranca',sants:'Sants',capgrossos:'Capgrossos',jovetgn:'Jove de Tarragona',barcelona:'Barcelona',gracia:'Gràcia',reus:'Xiquets de Reus',xtgn:'Xiquets de Tarragona',moixi:'Moixiganguers',spsp:'Sant Pere i Sant Pau',saballuts:'Saballuts',marrecs:'Marrecs de Salt'};
 function renderColles(){$('#collaList').innerHTML=[...COLLES].sort((a,b)=>CURT[a.id].localeCompare(CURT[b.id],'ca')).map(k=>`<button class="colla ${S.colla===k.id?'sel':''}" data-c="${k.id}" style="--k:${k.color}">${camisa(k)}<b>${CURT[k.id]}</b><span class="dif" title="Dificultat ${DIFN[k.dif]}">${stars(k.dif)}</span></button>`).join('')}
-function pickColla(id){S.colla=id;for(const i in S.deck)if(C[i]&&C[i].co&&C[i].co!==S.colla){S.deck.pinya=(S.deck.pinya||0)+S.deck[i];delete S.deck[i]}save();applyColor();menu();if(!S.tut){S.tut=1;save();tutorial()}else if(PRE)preGame();PRE=false}
+function pickColla(id){S.colla=id;cleanDeck();save();applyColor();menu();if(!S.tut){S.tut=1;save();tutorial()}else if(PRE)preGame();PRE=false}
 $('#collaList').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=colla(b.dataset.c);
   sheet(`<div class="cdet">${camisa(k,"d")}<h3>${esc(k.nom)}</h3><p class="dif">${stars(k.dif)} Dificultat ${DIFN[k.dif].toLowerCase()}</p><p><b>${k.tret}.</b> ${k.hab}</p></div><div class="acts"><button class="pri" id="cOk">Tria aquesta colla</button><button id="xC">Mira'n una altra</button></div>`);
   $('#cOk').onclick=()=>{closeSheet();pickColla(k.id)};$('#xC').onclick=closeSheet});
@@ -823,8 +827,8 @@ $('#bMazo').onclick=()=>{show('vMazo');renderDeck()};
 $('#bSobres').onclick=()=>{show('vSobres');$('#pack').innerHTML='';sobInfo()};
 let PRE=false;
 function preGame(){const k=colla(S.colla);if(!k){renderColles();return show('vColla')}
-  sheet(`<div class="pre"><h3>Preparem l'actuació</h3><div class="pcol">${camisa(k,'p')}<div><b>${esc(CURT[k.id])}</b><span>${stars(k.dif)} ${esc(k.tret)}</span></div><button id="pCan">Canvia de colla</button></div><p class="hab">${k.hab}</p><p style="margin:14px 0 0"><b>Quantes colles hi actuen?</b></p><div class="seg"><button data-nco="2">1 contra 1</button><button data-nco="3">Diada de 3</button><button data-nco="4">Diada de 4</button></div></div><div class="acts"><button class="pri" id="pGo">A plaça!</button><button id="xC">Ara no</button></div>`);
-  ncoUI();$('#pGo').onclick=()=>{closeSheet();startGame()};$('#xC').onclick=closeSheet;$('#pCan').onclick=()=>{closeSheet();PRE=true;renderColles();show('vColla')}}
+  sheet(`<div class="pre"><h3>Preparem l'actuació</h3><div class="pcol">${camisa(k,'p')}<div><b>${esc(CURT[k.id])}</b><span>${stars(k.dif)} ${esc(k.tret)}</span></div><button id="pCan">Canvia de colla</button></div><p class="hab">${k.hab}</p><p style="margin:14px 0 0"><b>Quantes colles hi actuen?</b></p><div class="stp"><button id="ncM" aria-label="Menys colles">−</button><div><b id="ncV"></b><span id="ncT"></span></div><button id="ncP" aria-label="Més colles">+</button></div>${S.decks.length>1?`<p style="margin:14px 0 0"><b>Amb quina baralla?</b></p><div class="seg">${S.decks.map((x,i)=>`<button data-dk="${i}" class="${i===S.dk?'on':''}">${esc(x.nom)}</button>`).join('')}</div>`:''}</div><div class="acts"><button class="pri" id="pGo">A plaça!</button><button id="xC">Ara no</button></div>`);
+  const nc=v=>{S.nco=Math.min(4,Math.max(2,v));save();$('#ncV').textContent=S.nco;$('#ncT').textContent=S.nco===2?'colles · 1 contra 1':'colles · diada';$('#ncM').disabled=S.nco<=2;$('#ncP').disabled=S.nco>=4};nc(S.nco||2);$('#ncM').onclick=()=>nc(S.nco-1);$('#ncP').onclick=()=>nc(S.nco+1);$('#pGo').onclick=()=>{closeSheet();startGame()};$('#xC').onclick=closeSheet;$('#pCan').onclick=()=>{closeSheet();PRE=true;renderColles();show('vColla')}}
 $('#bJugar').onclick=()=>navigator.webdriver&&!window.__pre?startGame():preGame();
 $('#bConf').onclick=()=>{sheet(`<h3>Configuració</h3>${spdHTML()}<div class="conf"><button id="gTut">Com es juga (tutorial)</button><button id="gNor">Normes completes</button><button id="gCre">Crèdits de les fotos</button></div><div class="acts"><button id="xC">Tanca</button></div>`);
   $('#xC').onclick=closeSheet;$('#gTut').onclick=()=>{closeSheet();tutorial()};$('#gNor').onclick=()=>{closeSheet();show('vNormes');renderNormes()};$('#gCre').onclick=()=>{closeSheet();show('vCredits');renderCredits()}};
@@ -993,6 +997,9 @@ function renderCredits(){const ks=Object.keys(FOTOS).sort((a,b)=>{const [ca,ia]=
     const t=e.target.closest('[data-k]');if(t){const [co,id]=t.dataset.k.split('|');foto.all=1;cromoInfo(id,co,1);foto.all=0}};
   $('#cpBad').onclick=()=>{const txt='Fotos que no valen: '+(Object.keys(S.bad).filter(k=>FOTOS[k]).join(', ')||'cap');const ta=$('#taBad');ta.value=txt;ta.classList.remove('hide');ta.select();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Llista copiada: enganxa-la al xat')).catch(()=>toast('Copia el text del quadre i enganxa\'l al xat',2600))}}
 function renderDeck(){
+  {const k=S.decks[S.dk];$('#deckTabs').innerHTML=`<div class="seg">${S.decks.map((x,i)=>`<button data-dk="${i}" class="${i===S.dk?'on':''}">${esc(x.nom)}</button>`).join('')}<button id="dkNew">＋ Nova</button></div><p class="mut" style="margin:2px 0 0;font-size:14px">${k.t?`En cartera: <b>${k.t.join(', ')}</b> i ${k.pil}.`:'La baralla de sortida de tothom.'}${S.decks.length>1?' <button class="link" id="dkDel">Esborra-la</button>':''}</p>`;
+   $('#dkNew').onclick=newDeck;$('#bReset').textContent=k.t?'Torna-la a generar':'Torna a la baralla inicial';
+   const dl=$('#dkDel');if(dl)dl.onclick=()=>{sheet(`<h3>Vols esborrar «${esc(k.nom)}»?</h3><p class="mut">No es pot desfer.</p><div class="acts"><button class="pri" id="dY">Esborra-la</button><button id="xC">No</button></div>`);$('#xC').onclick=closeSheet;$('#dY').onclick=()=>{S.decks.splice(S.dk,1);S.dk=0;S.deck=S.decks[0].d;cleanDeck();save();closeSheet();renderDeck()}}}
   const d=S.deck,n=deckN(d),h=HIST.reduce((a,i)=>a+(d[i]||0),0);
   $('#deckTot').textContent=`${n} de 40 cartes${n!==40?' (cal que en siguin 40 per jugar)':''} · ${h}/2 Històriques`;
   const cs=Object.values(C).filter(c=>c.k==='castell'&&!c.ret).sort((a,b)=>a.fam.localeCompare(b.fam)||a.lv-b.lv).map(c=>c.id);
@@ -1010,10 +1017,39 @@ $('#deckList').addEventListener('click',e=>{const b=e.target.closest('button');i
     if(c.hist&&q>=1)return toast('Només 1 còpia de cada Històrica.');
     d[i]=q+1}
   save();renderDeck()});
-$('#bReset').onclick=()=>{S.deck={...STARTER};save();renderDeck()};
+$('#bReset').onclick=()=>{const k=S.decks[S.dk];setDeck(k.t?genDeck(k.t,k.pil):{...STARTER});save();renderDeck()};
+function setDeck(d){S.decks[S.dk].d=d;S.deck=d;cleanDeck()}
+function cleanDeck(){const d=S.deck;for(const i in d)if(!C[i]||(C[i].co&&C[i].co!==S.colla)){d.pinya=(d.pinya||0)+d[i];delete d[i]}}
+/* camí d'un castell bàsic fins al castell que es vol portar en cartera */
+function pathTo(id){const t=C[id];if(!t)return null;if(t.basic)return [id];const q=BASICS.filter(b=>C[b].fam===t.fam&&PIL(C[b])===PIL(t)).map(b=>[b]),seen=new Set();
+  while(q.length){const pa=q.shift(),l=C[pa[pa.length-1]];if(seen.has(l.id))continue;seen.add(l.id);if(l.id===id)return pa;
+    for(const n of Object.values(C))if(n.k==='castell'&&canEvo(l,n)&&n.lv<=t.lv)q.push([...pa,n.id])}return null}
+/* la baralla es munta sola: els castells triats, tot el que cal per arribar-hi, el pilar i l'energia */
+function genDeck(ts,pil){const use={},d={},all=[...ts,pil||'Pde6'];
+  for(const id of all){const pa=pathTo(id);if(!pa)continue;pa.forEach(x=>use[x]=(use[x]||0)+1)}
+  for(const id in use){const c=C[id],u=use[id];d[id]=c.basic?Math.min(4,u>=3?4:u===2?3:2):Math.min(2,u)}
+  const tg=all.map(i=>C[i]).filter(Boolean),en=e=>Object.values(C).find(c=>c.k==='energia'&&c.e===e),nF=tg.filter(c=>c.sp.includes('F')).length,nM=tg.filter(c=>c.sp.includes('M')).length,nP=tg.filter(c=>c.sp.includes('P')).length;
+  if(nF&&en('F'))d[en('F').id]=Math.min(6,2+nF);if(nM&&en('M'))d[en('M').id]=Math.min(4,1+nM);if(nP&&en('P'))d[en('P').id]=2;
+  d.pinya=12;const sup=['baixos','segons','enxaneta','assaig','crida','toc','aigua','vent'].filter(i=>C[i]);sup.forEach(i=>d[i]=1);
+  for(let k=sup.length-1;k>=3&&deckN(d)>40;k--)delete d[sup[k]];
+  while(deckN(d)>40&&d.pinya>10)d.pinya--;
+  for(const id of Object.keys(use))if(!C[id].basic)while(deckN(d)>40&&d[id]>1)d[id]--;
+  while(deckN(d)>40&&d.folre>4)d.folre--;
+  for(const id of Object.keys(use))while(deckN(d)>40&&d[id]>1)d[id]--;
+  for(const i of sup)if(deckN(d)>40&&d[i])delete d[i];
+  while(deckN(d)>40&&d.pinya>6)d.pinya--;
+  if(deckN(d)<40)d.pinya+=40-deckN(d);return d}
+function newDeck(){if(S.decks.length>=6)return toast('Pots tenir fins a 6 baralles. Esborra\'n una primer.');
+  const cs=Object.values(C).filter(c=>c.k==='castell'&&!c.ret&&pathTo(c.id)).sort((a,b)=>a.lv-b.lv),pils=cs.filter(c=>c.ty.includes('Pilar')),rest=cs.filter(c=>!c.ty.includes('Pilar'));
+  const fams=[...new Set(rest.map(c=>c.fam))].sort((a,b)=>FAMN[a].localeCompare(FAMN[b]));let sel=[],pil='Pde6';
+  sheet(`<div class="ndk"><h3>Nova baralla</h3><p class="mut">Tria fins a 5 castells que vols portar en cartera. La baralla es munta sola amb tot el que cal per arribar-hi. El pilar hi és sempre.</p>${fams.map(f=>`<p class="fl">${FAMN[f]}</p><div class="seg">${rest.filter(c=>c.fam===f).map(c=>`<button data-tg="${c.id}">${c.id}</button>`).join('')}</div>`).join('')}<p class="fl">Pilar</p><div class="seg">${pils.map(c=>`<button data-tp="${c.id}">${c.id}</button>`).join('')}</div></div><div class="acts"><button class="pri" id="ndOk"></button><button id="xC">Ara no</button></div>`);
+  const up=()=>{document.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('on',sel.includes(b.dataset.tg)));document.querySelectorAll('[data-tp]').forEach(b=>b.classList.toggle('on',b.dataset.tp===pil));$('#ndOk').textContent=sel.length<3?`Tria'n almenys 3 (${sel.length}/5)`:`Genera la baralla (${sel.length}/5)`;$('#ndOk').disabled=sel.length<3};up();
+  $('#ovl .ndk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tp)pil=b.dataset.tp;if(b.dataset.tg){const i=b.dataset.tg;if(sel.includes(i))sel=sel.filter(x=>x!==i);else if(sel.length>=5)return toast('Ja en tens 5: treu-ne un primer.');else sel.push(i)}up()};
+  $('#xC').onclick=closeSheet;$('#ndOk').onclick=()=>{let n=S.decks.length+1;while(S.decks.some(x=>x.nom==='Baralla '+n))n++;S.decks.push({nom:'Baralla '+n,t:sel,pil,d:{}});S.dk=S.decks.length-1;setDeck(genDeck(sel,pil));save();closeSheet();renderDeck();toast('Baralla generada. La pots retocar a mà.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;S.dk=+b.dataset.dk;S.deck=S.decks[S.dk].d;cleanDeck();save();b.parentNode.querySelectorAll('[data-dk]').forEach(x=>x.classList.toggle('on',x===b));if(!$('#vMazo').classList.contains('hide'))renderDeck()});
 
 /* ---------- MOTOR DE JOC ---------- */
-function canEvo(f,t){return f.k==='castell'&&t.k==='castell'&&f.fam===t.fam&&f.id!==t.id&&!t.basic&&t.lv>=f.lv&&(f.pis===t.pis-1||(f.pis===t.pis&&t.branch))}
+const PIL=c=>c.ty.includes('Pilar');function canEvo(f,t){return f.k==='castell'&&t.k==='castell'&&f.fam===t.fam&&PIL(f)===PIL(t)&&f.id!==t.id&&!t.basic&&t.lv>=f.lv&&(f.pis===t.pis-1||(f.pis===t.pis&&t.branch))}
 let G=null,UID=1;
 /* atzar de la partida: normal, o amb llavor per al repte diari (tothom juga la mateixa) */
 let RND=Math.random;const seeded=s0=>{let a=s0>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},gpick=a=>a[Math.floor(RND()*a.length)];
@@ -1455,7 +1491,7 @@ function renderNormes(){$('#vNormes').innerHTML=`<h2>Com es juga</h2>
 
 /* ---------- INICI ---------- */
 load();applyColor();if(S.colla)menu();else{renderColles();show('vColla')}
-window.__castells={C,renderGame,handMenu,energyTargets,castellArt,cardHTML,get G(){return G},S:()=>S,cpuDeck,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
+window.__castells={C,genDeck,pathTo,renderGame,handMenu,energyTargets,castellArt,cardHTML,get G(){return G},S:()=>S,cpuDeck,cpuTurn,attempt,endTurn,setFast(v){if(G)G.fast=v}};
 /* per provar: cinc tocs seguits al logo regalen 10 sobres */
 {let n=0,t=0;$('.logo').addEventListener('click',()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;S.sob+=10;save();$('#nSob').innerHTML=`<span class="n">${S.sob}</span>`;snd('rar');toast('Mode de prova: +10 sobres')}})}
 /* la versió nova s'aplica sola: es comprova en obrir i en tornar a la pestanya */
